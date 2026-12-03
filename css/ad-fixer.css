@@ -1,0 +1,132 @@
+/* ad-fixer.css (spec 7.4). Scoped to #ad-fixer-mount, prefix af-. The ad is sized in cqw of .af-frame, so it scales as one picture; its state lives in data attributes on .af-ad. */
+#ad-fixer-mount .af-card{padding:clamp(.75rem,3vw,2rem);color:var(--ink)}
+#ad-fixer-mount .af-grid{display:grid;gap:var(--sp-6);align-items:start}
+
+/* the ad: a fixed 4:5 frame */
+#ad-fixer-mount .af-figure{width:100%;max-width:420px;margin:0 auto}
+#ad-fixer-mount .af-illus{display:block;width:fit-content;max-width:calc(100% - 12px);margin-left:12px;border:var(--bw) solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+#ad-fixer-mount .af-frame{position:relative;container-type:inline-size}
+#ad-fixer-mount .af-ad{--af-ls:4.3;--af-push:39.9;--af-bottom:82;--af-hs:6.4;--af-ss:4;--af-grey:#CDCDCD;--af-f-head:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;--af-f-sub:"Comic Sans MS","Chalkboard SE",cursive;--af-f-cta:"Courier New",monospace;--af-f-adv:Georgia,serif;position:relative;aspect-ratio:4/5;overflow:hidden;color:var(--ink);background:var(--white);border:var(--bw) solid var(--ink);border-radius:4px}
+#ad-fixer-mount .af-ad[data-logo="1"]{--af-ls:1;--af-push:0}
+#ad-fixer-mount .af-ad[data-logo="2"]{--af-ls:1.3;--af-push:.9}
+#ad-fixer-mount .af-ad[data-logo="3"]{--af-ls:2.1;--af-push:11.3}
+#ad-fixer-mount .af-ad[data-logo="4"]{--af-ls:3.2;--af-push:25.6}
+#ad-fixer-mount .af-ad[data-photo="off"]{--af-bottom:95}
+#ad-fixer-mount .af-ad[data-msg="2"]{--af-hs:9;--af-ss:5.2}
+#ad-fixer-mount .af-ad[data-msg="1"]{--af-hs:11;--af-ss:5.6}
+/* 4 odd fonts; the body face takes over one group at a time */
+#ad-fixer-mount .af-ad[data-fonts="3"]{--af-f-cta:var(--font-body);--af-f-adv:var(--font-body)}
+#ad-fixer-mount .af-ad[data-fonts="2"]{--af-f-sub:var(--font-body);--af-f-cta:var(--font-body);--af-f-adv:var(--font-body)}
+#ad-fixer-mount .af-ad[data-fonts="1"]{--af-f-head:var(--font-body);--af-f-sub:var(--font-body);--af-f-cta:var(--font-body);--af-f-adv:var(--font-body)}
+#ad-fixer-mount .af-logo{position:absolute;z-index:2;left:4cqw;top:4cqw;display:flex;align-items:center;justify-content:center;gap:1.2cqw;width:22cqw;height:13cqw;font:700 2.3cqw/1 var(--af-f-adv);letter-spacing:.06em;white-space:nowrap;color:var(--on-ink);background:var(--ink);border-radius:1.2cqw;transform:scale(var(--af-ls));transform-origin:0 0;transition:transform var(--dur-2) var(--ease-out)}
+#ad-fixer-mount .af-logo::before{content:"";flex:none;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--marigold)}
+#ad-fixer-mount .af-msg{position:absolute;left:4cqw;right:4cqw;top:23cqw;height:calc((var(--af-bottom) - 23 - var(--af-push)) * 1cqw);transform:translateY(calc(var(--af-push) * 1cqw));transition:transform var(--dur-2) var(--ease-out)}
+#ad-fixer-mount .af-msg-in{font-size:calc(var(--af-k,1) * 1cqw)}
+#ad-fixer-mount .af-head{font:400 calc(var(--af-hs) * 1em)/1.04 var(--af-f-head);text-wrap:balance}
+#ad-fixer-mount .af-ad[data-fonts="1"] .af-head{font-weight:600;letter-spacing:-.02em}
+#ad-fixer-mount .af-sub{margin-top:.55em;font:400 calc(var(--af-ss) * 1em)/1.25 var(--af-f-sub);color:var(--ink-2)}
+#ad-fixer-mount .af-photo{position:absolute;z-index:1;left:0;right:0;bottom:0;height:33.4%;display:flex;justify-content:center;padding-top:3cqw;--af-x:transparent calc(50% - 1px),var(--ink-2) 0,var(--ink-2) calc(50% + 1px),transparent 0;background:linear-gradient(to top right,var(--af-x)),linear-gradient(to bottom right,var(--af-x)),var(--af-grey);border-top:var(--bw) solid var(--ink-2);transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out),visibility 0s}
+#ad-fixer-mount .af-photo span{align-self:flex-start;padding:.8cqw 1.6cqw;font:500 2.8cqw/1.2 var(--font-mono);letter-spacing:.06em;background:var(--af-grey)}
+#ad-fixer-mount .af-ad[data-photo="off"] .af-photo{opacity:0;transform:translateY(35%);visibility:hidden;transition-delay:0s,0s,var(--dur-2)}
+#ad-fixer-mount .af-cta{position:absolute;z-index:3;left:4cqw;top:98cqw;display:inline-flex;align-items:center;gap:1.6cqw;white-space:nowrap;padding:1.2cqw 2.6cqw;font:400 3.4cqw/1.1 var(--af-f-cta);color:var(--ink-2);background:var(--white);border:.4cqw solid var(--ink-2);border-radius:.6cqw}
+#ad-fixer-mount .af-ad[data-cta="clear"] .af-cta{padding:2.2cqw 3.6cqw;font-size:4.2cqw;font-weight:600;color:var(--white);background:var(--hot);border:.5cqw solid var(--ink);border-radius:1.6cqw;box-shadow:.9cqw .9cqw 0 var(--ink)}
+#ad-fixer-mount .af-ad[data-cta="clear"] .af-cta::before{content:"";border:solid transparent;border-left-color:currentColor;border-width:1.4cqw 0 1.4cqw 2.2cqw}
+#ad-fixer-mount .af-adv{position:absolute;z-index:3;left:3cqw;bottom:4cqw;padding:0 1cqw;font:400 3.4cqw/1.3 var(--af-f-adv);background:var(--white)}
+#ad-fixer-mount .af-ad:not([data-fonts="4"]) .af-adv{font-weight:600}
+
+/* the stamp sits in the frame, outside the clipped ad */
+#ad-fixer-mount .af-stamp{position:absolute;z-index:4;right:5cqw;top:59%;padding:1.4cqw 3.4cqw;font:800 8.6cqw/1 var(--font-display);font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:.04em;color:var(--good);background:var(--card);border:.9cqw solid var(--good);border-radius:1.4cqw;box-shadow:inset 0 0 0 .6cqw var(--card),inset 0 0 0 1cqw var(--good);transform:rotate(-8deg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur-1) linear,visibility 0s linear var(--dur-1)}
+#ad-fixer-mount .af-approved .af-stamp{opacity:1;visibility:visible;transition:none}
+#ad-fixer-mount .af-land{animation:af-stamp var(--dur-3) var(--ease-spring) both}
+#ad-fixer-mount .af-thud{animation:af-thud 320ms var(--ease-out) 220ms both}
+#ad-fixer-mount .af-swap,#ad-fixer-mount .is-fixed .af-note{animation:af-in var(--dur-2) var(--ease-out)}
+#ad-fixer-mount .af-pop,#ad-fixer-mount .af-block.is-on,#ad-fixer-mount .is-fixed .af-badge{animation:af-pop var(--dur-2) var(--ease-out)}
+
+/* meter */
+#ad-fixer-mount .af-panel{display:grid;gap:var(--sp-5);min-width:0;container-type:inline-size}
+#ad-fixer-mount .af-meter{padding:var(--sp-4) clamp(1rem,2.5vw,1.5rem) var(--sp-5);background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-2)}
+#ad-fixer-mount .af-blocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-4)}
+#ad-fixer-mount .af-block,#ad-fixer-mount .af-badge{display:grid;place-items:center;font:500 .75rem/1 var(--font-mono);background:var(--card);border:var(--bw) solid var(--ink);border-radius:4px}
+#ad-fixer-mount .af-block{height:32px}
+#ad-fixer-mount .af-block.is-on,#ad-fixer-mount .is-fixed .af-badge{color:var(--on-ink);background:var(--ink)}
+#ad-fixer-mount .af-saybox{display:grid}
+#ad-fixer-mount .af-saybox>*{grid-area:1/1;min-width:0}
+#ad-fixer-mount .af-sizer{visibility:hidden}
+#ad-fixer-mount .af-line{margin-top:var(--sp-2);font:800 clamp(1.5rem,1.2rem + 1.1vw,2.125rem)/1.04 var(--font-display);font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:-.01em;text-wrap:balance}
+#ad-fixer-mount .af-approved .af-say .af-line span{background:linear-gradient(transparent 58%,var(--marigold) 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#ad-fixer-mount .af-again-wrap{align-self:end}
+#ad-fixer-mount .af-again{display:flex;width:fit-content;margin-top:var(--sp-4);visibility:hidden}
+#ad-fixer-mount .af-approved .af-again-wrap .af-again{visibility:visible}
+
+/* controls */
+#ad-fixer-mount .af-ctl{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--sp-2);padding:var(--sp-4) 0 var(--sp-2);border-top:var(--bw) dashed var(--line)}
+#ad-fixer-mount .af-ctl:first-child{padding-top:0;border-top:0}
+#ad-fixer-mount .af-ctl-head{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+#ad-fixer-mount .af-ctl-body{min-width:0}
+#ad-fixer-mount .af-badge{flex:none;width:28px;height:28px;font-size:.8125rem}
+#ad-fixer-mount .af-lab{font-weight:600;line-height:1.25}
+#ad-fixer-mount label.af-lab{cursor:pointer}
+#ad-fixer-mount .af-note{display:flex;align-items:baseline;gap:var(--sp-2);font-size:var(--fs-small);font-weight:600;line-height:1.35;color:var(--good)}
+#ad-fixer-mount .af-note::before{content:"";flex:none;width:.75em;height:.4em;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-.25em) rotate(-45deg)}
+#ad-fixer-mount .af-ctl:not(.is-fixed) .af-note{visibility:hidden}
+#ad-fixer-mount .af-ctl--check{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#ad-fixer-mount .af-ctl--check .af-note{grid-column:1/-1}
+
+/* range: the thumb is a little logo block */
+#ad-fixer-mount .af-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+#ad-fixer-mount .af-range::-webkit-slider-runnable-track{box-sizing:border-box;height:12px;border:var(--bw) solid var(--ink);border-radius:var(--r-pill);background:linear-gradient(90deg,var(--ink) calc(13px + (100% - 26px) * var(--af-p,1)),var(--card) 0)}
+#ad-fixer-mount .af-range::-moz-range-track{box-sizing:border-box;height:12px;border:var(--bw) solid var(--ink);border-radius:var(--r-pill);background:var(--card)}
+#ad-fixer-mount .af-range::-moz-range-progress{height:8px;background:var(--ink);border-radius:var(--r-pill)}
+#ad-fixer-mount .af-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:30px;height:30px;margin-top:-11px;background:var(--marigold);border:var(--bw) solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink)}
+#ad-fixer-mount .af-range::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;background:var(--marigold);border:var(--bw) solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink)}
+#ad-fixer-mount .af-range:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#ad-fixer-mount .af-ends{display:flex;justify-content:space-between}
+
+/* number field with minus and plus buttons */
+#ad-fixer-mount .af-step{display:flex;align-items:center;gap:var(--sp-2)}
+#ad-fixer-mount .af-stepbtn{width:48px;padding:0;font-size:1.375rem}
+#ad-fixer-mount .af-stepbtn[aria-disabled="true"]{color:var(--ink-2);background:var(--paper);box-shadow:none;cursor:default;transform:none}
+#ad-fixer-mount .af-num{width:4.5rem;height:48px;margin:0;padding:0 .25rem;text-align:center;font:500 1.25rem/1 var(--font-mono);color:var(--ink);background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-1);-moz-appearance:textfield;appearance:textfield}
+#ad-fixer-mount .af-num::-webkit-inner-spin-button,#ad-fixer-mount .af-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* radio chips: the native radio stays focusable; the chip shows hollow or solid */
+#ad-fixer-mount .af-opts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+#ad-fixer-mount .af-opt{position:relative;display:flex;min-width:0}
+#ad-fixer-mount .af-rad{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0}
+#ad-fixer-mount .af-chip{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:48px;padding:.5rem 1rem .5rem .75rem;font:600 var(--fs-small)/1.2 var(--font-body);background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);cursor:pointer;transition:transform var(--dur-1) var(--ease-out)}
+#ad-fixer-mount .af-chip::before{content:"";flex:none;width:14px;height:14px;border:var(--bw) solid currentColor;border-radius:50%}
+#ad-fixer-mount .af-rad:checked+.af-chip{color:var(--on-ink);background:var(--ink)}
+#ad-fixer-mount .af-rad:checked+.af-chip::before{background:var(--marigold);border-color:var(--marigold)}
+#ad-fixer-mount .af-opt:hover .af-chip,#ad-fixer-mount .af-rad:focus-visible+.af-chip{transform:translate(-2px,-2px);box-shadow:var(--shadow-hard-sm)}
+#ad-fixer-mount .af-rad:focus-visible+.af-chip{outline:3px solid var(--focus);outline-offset:3px}
+
+/* checkbox: solid with a tick while the photo is in */
+#ad-fixer-mount .af-box{-webkit-appearance:none;appearance:none;display:grid;place-content:center;width:48px;height:48px;margin:0;background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-1);box-shadow:var(--shadow-hard-sm);cursor:pointer;transition:transform var(--dur-1) var(--ease-out)}
+#ad-fixer-mount .af-box::before{content:"";width:18px;height:9px;border:solid var(--on-ink);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+#ad-fixer-mount .af-box:checked{background:var(--ink)}
+#ad-fixer-mount .af-box:checked::before{opacity:1}
+#ad-fixer-mount .af-box:hover,#ad-fixer-mount .af-box:focus-visible{transform:translate(-2px,-2px)}
+
+/* wide panel: two columns (1 | 2, 3 across, 4 | 5), so it stays near the ad's height */
+@container (min-width:560px){
+  #ad-fixer-mount .af-ctls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-6)}
+  #ad-fixer-mount .af-ctl:nth-child(2){padding-top:0;border-top:0}
+  #ad-fixer-mount .af-ctl:nth-child(3){grid-column:1/-1}
+  #ad-fixer-mount .af-ctl:nth-child(5) .af-opt{flex:1 1 100%}
+}
+@container (max-width:559px){#ad-fixer-mount .af-opt{flex:1 1 100%}}
+
+@media (min-width:720px){#ad-fixer-mount .af-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:var(--sp-6) clamp(1.5rem,3.5vw,3.5rem)}}
+@media (min-width:1024px){
+  #ad-fixer-mount .af-grid{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+  #ad-fixer-mount .af-figure{position:sticky;top:calc(var(--header-h) + var(--sp-5))}
+}
+
+@keyframes af-stamp{from{opacity:0;transform:rotate(-8deg) scale(1.5)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes af-thud{40%{transform:translateY(4px)}}
+@keyframes af-in{from{opacity:0;transform:translateY(-4px)}}
+@keyframes af-pop{from{transform:scale(.82)}}
+
+/* still mode twice: ?flat=1 or reduced motion via the card class, and the OS setting directly */
+#ad-fixer-mount .af-still *,#ad-fixer-mount .af-still ::before,#ad-fixer-mount .af-still ::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){#ad-fixer-mount *,#ad-fixer-mount ::before,#ad-fixer-mount ::after{transition:none!important;animation:none!important}}

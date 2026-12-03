@@ -1,0 +1,99 @@
+/* Real work samples, added in the integration pass (2 Dec 2026).
+   1. The Kytes ad reel inside #work.  2. The About "attachments" strip.
+   Images come from LinkedIn's public Ad Library and Harsh's public posts; sources are listed in Portfolio/collected/work-not-published/manifest.json (outside the site). */
+
+/* ---------- 1. Kytes ad reel ---------- */
+#work .reel-wrap { margin-top: var(--sp-8); }
+#work .reel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-5); }
+#work .reel-head .sub-title { margin-top: 0; }
+
+/* All seven frames on screen at every width: a wrapping grid, never a sideways scroller (spec 0.1).
+   Seven always fill whole rows: 1 + 2 + 2 + 2 below 1024px (the first frame spans both columns),
+   3 + 4 on desktop (a 12-column grid: spans of 4, then 3). */
+#work .reel {
+  position: relative;   /* contains the absolutely positioned .sr-only link text */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-4);
+  margin: var(--sp-4) 0 0; padding: var(--sp-2) 0 0; list-style: none;
+}
+#work .reel > li { min-width: 0; }
+#work .reel > li:first-child { grid-column: span 2; }
+
+#work .reel-item { margin: 0; }
+#work .reel-item a {
+  display: block;
+  overflow: hidden;
+  background: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+#work .reel-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+#work .reel-item a:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
+#work .reel-item a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+#work .reel-item figcaption { display: flex; gap: var(--sp-2); align-items: baseline; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+#work .reel-n { flex: none; font: 500 var(--fs-mono)/1.3 var(--font-mono); letter-spacing: var(--track-mono); color: var(--hot); }
+
+@media (min-width: 720px) {
+  #work .reel-item a { border-radius: var(--r-3); box-shadow: var(--shadow-hard); }
+  #work .reel-item a:hover { box-shadow: 8px 8px 0 var(--ink); }
+  #work .reel-item figcaption { margin-top: var(--sp-3); font-size: inherit; }
+}
+@media (min-width: 1024px) {
+  #work .reel { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-6) 24px; }
+  #work .reel > li, #work .reel > li:first-child { grid-column: span 3; }
+  #work .reel > li:nth-child(-n+3) { grid-column: span 4; }
+}
+
+/* ---------- 2. About attachments ---------- */
+#about .about-attach { padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: var(--bw) solid var(--ink); background: var(--paper); }
+#about .about-attach-label { margin: 0 0 var(--sp-3); }
+#about .about-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+#about .about-photos figure { margin: 0; }
+#about .about-photos img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border: var(--bw) solid var(--ink); border-radius: var(--r-2); background: var(--card);
+}
+#about .about-photos figcaption { margin-top: var(--sp-2); font: 500 var(--fs-mono)/1.3 var(--font-mono); letter-spacing: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+
+@media (max-width: 419px) {
+  #about .about-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #about .about-photos li:last-child { grid-column: 1 / -1; }
+  #about .about-photos li:last-child img { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- 3. Side channel (#channels) ---------- */
+#channels .channels-intro { max-width: var(--measure); font-size: var(--fs-lead); }
+#channels .channels-grid { display: grid; gap: var(--sp-6); margin-top: var(--sp-7); }
+@media (min-width: 880px) { #channels .channels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+#channels .channel { display: flex; flex-direction: column; overflow: hidden; }
+#channels .channel-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2);
+  margin: 0; padding: var(--sp-3) var(--sp-5);
+  font: 500 var(--fs-mono)/1.3 var(--font-mono); letter-spacing: var(--track-mono); text-transform: uppercase;
+  color: var(--marigold); background: var(--ink);
+}
+#channels .channel-bar span:last-child { color: var(--on-ink); text-transform: none; letter-spacing: 0; }
+#channels .channel-body { display: flex; flex: 1; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); }
+#channels .channel-title { margin: 0; font: 800 var(--fs-h3)/var(--lh-snug) var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; letter-spacing: -0.01em; text-wrap: balance; }
+#channels .channel-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-3); margin: 0; }
+#channels .channel-big .num { color: var(--hot); }
+#channels .channel-big .proof-lab { font-weight: 600; }
+#channels .channel-stats { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--bw) solid var(--ink); }
+#channels .channel-stats li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--sp-3); align-items: baseline; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+#channels .channel-stats strong { font: 800 1.375rem/1.1 var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; }
+#channels .channel-stats span { line-height: 1.4; }
+#channels .channel-link { align-self: flex-start; margin-top: auto; }
+#channels .channel-points { margin-top: var(--sp-5); }
+#channels .channels-note { margin-top: var(--sp-6); }
+
+@media (max-width: 419px) {
+  #channels .channel-stats li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #work .reel-item a, #work .reel-item a:hover { transition: none; transform: none; }
+}

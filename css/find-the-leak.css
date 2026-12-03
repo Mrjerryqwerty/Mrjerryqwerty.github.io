@@ -1,0 +1,146 @@
+/* find-the-leak.css (spec 7.3). Scoped to #find-the-leak-mount, prefix fl-. Hatched = before/lost, solid = now/kept. */
+#find-the-leak-mount {
+  --fl-hatch: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 8px);
+  --fl-row-h: 80px; --fl-track-h: 30px; --fl-ghost-h: 12px; --fl-solid-h: 14px;
+}
+#find-the-leak-mount .fl-card { padding: clamp(1rem, 3vw, 2rem); color: var(--ink); }
+
+/* ---- header ---- */
+#find-the-leak-mount .fl-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5); padding-bottom: var(--sp-4); border-bottom: var(--bw) solid var(--ink);
+}
+#find-the-leak-mount .fl-q {
+  max-width: 24ch;
+  font: 800 clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem)/1.02 var(--font-display);
+  font-stretch: 75%; font-variation-settings: "wdth" 75; letter-spacing: -0.015em; text-wrap: balance;
+}
+#find-the-leak-mount .fl-illus { flex: none; }
+#find-the-leak-mount .fl-body { display: grid; gap: var(--sp-6); padding-top: var(--sp-5); }
+
+/* ---- funnel: four fixed-height rows ---- */
+#find-the-leak-mount .fl-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin-bottom: var(--sp-3); }
+#find-the-leak-mount .fl-legend-item { display: inline-flex; align-items: center; gap: var(--sp-2); }
+#find-the-leak-mount .fl-key { flex: none; width: 24px; height: 12px; }
+#find-the-leak-mount .fl-key--ghost, #find-the-leak-mount .fl-ghost { background: var(--fl-hatch), var(--card); box-shadow: inset 0 0 0 2px var(--ink); border-radius: 2px; }
+#find-the-leak-mount .fl-key--solid { height: 14px; background: var(--ink); }
+#find-the-leak-mount .fl-row {
+  display: grid; height: var(--fl-row-h); align-content: start; align-items: center; column-gap: var(--sp-3);
+  grid-template-columns: minmax(0, 1fr) 2.5rem 36px;
+  grid-template-rows: 24px var(--fl-track-h) 22px;
+  grid-template-areas: "name name name" "track count slot" "loss loss loss";
+}
+#find-the-leak-mount .fl-name { grid-area: name; font-size: var(--fs-small); font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* track = 150 buyers: ghost (base) upper lane, solid (now) lower lane */
+#find-the-leak-mount .fl-track { grid-area: track; position: relative; height: var(--fl-track-h); }
+#find-the-leak-mount .fl-track::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--fl-solid-h) / 2 - 1px); border-top: 2px dotted var(--line); }
+#find-the-leak-mount .fl-ghost { position: absolute; left: 0; top: 0; height: var(--fl-ghost-h); }
+#find-the-leak-mount .fl-solid {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: var(--fl-solid-h); background: var(--ink);
+  transform-origin: left center; transition: transform var(--dur-4) var(--ease-out);
+}
+#find-the-leak-mount .fl-row--good .fl-solid { background: var(--good); }
+#find-the-leak-mount .fl-snap .fl-solid { transition: none; }
+#find-the-leak-mount .fl-count { grid-area: count; justify-self: end; font: 500 0.9375rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+#find-the-leak-mount .fl-row--moved .fl-count { padding: 0 2px; background: linear-gradient(transparent 55%, var(--marigold) 55%); }
+#find-the-leak-mount .fl-slot { grid-area: slot; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
+
+/* loss note between rows */
+#find-the-leak-mount .fl-loss {
+  grid-area: loss; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 1px 6px; margin-left: -6px;
+  font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--ink-2); border-radius: 4px;
+}
+#find-the-leak-mount .fl-loss-key { flex: none; width: 14px; height: 9px; background: var(--fl-hatch); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#find-the-leak-mount .fl-loss--leak { color: var(--ink); background: var(--hot-tint); }
+#find-the-leak-mount .fl-loss--fixed { color: var(--ink); background: var(--good-tint); }
+
+/* ---- output numeral ---- */
+#find-the-leak-mount .fl-numeral {
+  display: flex; align-items: baseline; gap: 0.14em; height: 0.92em;
+  font: 800 clamp(3.25rem, 2.4rem + 3vw, 4.75rem)/0.92 var(--font-display);
+  font-stretch: 75%; font-variation-settings: "wdth" 75; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+#find-the-leak-mount .fl-was { color: var(--ink-2); }
+@supports (-webkit-text-stroke: 1px black) { /* stroke under fill: clean outline */
+  #find-the-leak-mount .fl-was { color: var(--card); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+}
+#find-the-leak-mount .fl-arrow { align-self: center; font: 400 0.45em/1 var(--font-body); }
+#find-the-leak-mount .fl-now { display: inline-block; }
+#find-the-leak-mount .fl-now--win { color: var(--good); }
+#find-the-leak-mount .fl-pop { animation: fl-pop var(--dur-3) var(--ease-spring) both; }
+#find-the-leak-mount .fl-out-label { display: block; margin-top: var(--sp-2); }
+
+/* ---- purse and coin ---- */
+#find-the-leak-mount .fl-purse { display: flex; align-items: center; gap: var(--sp-3); }
+#find-the-leak-mount .fl-slot--purse { border: 2px dashed transparent; border-radius: 50%; }
+#find-the-leak-mount .fl-slot--empty { border-color: var(--ink-2); }
+#find-the-leak-mount .fl-purse-label { font-weight: 600; }
+#find-the-leak-mount .fl-coin { position: relative; z-index: 2; display: block; flex: none; width: 32px; height: 32px; transition: transform 300ms var(--ease-in-out); }
+#find-the-leak-mount .fl-coin-face {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  font: 600 1rem/1 var(--font-body); color: var(--ink); background: var(--marigold);
+  border: var(--bw) solid var(--ink); border-radius: 50%; box-shadow: 2px 2px 0 var(--ink);
+}
+#find-the-leak-mount .fl-hop { animation: fl-hop 300ms var(--ease-in-out); }
+
+/* ---- choices ---- */
+#find-the-leak-mount .fl-choices { display: grid; gap: var(--sp-3); }
+#find-the-leak-mount .fl-choice { width: 100%; justify-content: flex-start; gap: var(--sp-3); text-align: left; }
+#find-the-leak-mount .fl-choice[aria-pressed="true"] { color: var(--on-ink); background: var(--ink); }
+#find-the-leak-mount .fl-won .fl-choice[aria-pressed="true"] { color: var(--white); background: var(--good); }
+#find-the-leak-mount .fl-glyph { flex: none; display: grid; gap: 3px; width: 20px; }
+#find-the-leak-mount .fl-glyph i { display: block; height: 6px; border: 1.5px solid currentColor; border-radius: 1px; }
+#find-the-leak-mount .fl-glyph i:nth-child(2) { width: 70%; }
+#find-the-leak-mount .fl-glyph i:nth-child(3) { width: 40%; }
+#find-the-leak-mount .fl-glyph .fl-on { background: currentColor; }
+
+/* ---- foot: verdict (all variants share one cell: fixed height) and reset ---- */
+#find-the-leak-mount .fl-foot {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-2) var(--sp-6);
+  margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: var(--bw) dashed var(--line);
+}
+#find-the-leak-mount .fl-verdict { display: grid; flex: 1 1 22rem; max-width: 60ch; }
+#find-the-leak-mount .fl-verdict > * { grid-area: 1 / 1; }
+#find-the-leak-mount .fl-sizer { visibility: hidden; }
+#find-the-leak-mount .fl-tagline { margin-bottom: var(--sp-3); }
+#find-the-leak-mount .fl-tag { background: var(--good-tint); transform: rotate(-2deg); }
+#find-the-leak-mount .fl-stamp { animation: fl-stamp var(--dur-3) var(--ease-spring) both; }
+#find-the-leak-mount .fl-say { font-size: var(--fs-lead); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+#find-the-leak-mount .fl-say--hint { color: var(--ink-2); }
+#find-the-leak-mount .fl-reset { flex: none; }
+#find-the-leak-mount .fl-is-idle .fl-reset { visibility: hidden; }
+
+/* ---- 600px and up: stage name beside its bar ---- */
+@media (min-width: 600px) {
+  #find-the-leak-mount { --fl-row-h: 62px; }
+  #find-the-leak-mount .fl-row {
+    grid-template-columns: minmax(9.5rem, 36%) minmax(0, 1fr) 2.5rem 36px;
+    grid-template-rows: 36px 22px; grid-template-areas: "name track count slot" ". loss . .";
+  }
+  #find-the-leak-mount .fl-name { font-size: 1rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #find-the-leak-mount .fl-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr; gap: var(--sp-4) var(--sp-6); align-items: start; }
+  #find-the-leak-mount .fl-choices { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 639px) { #find-the-leak-mount .fl-side > * + * { margin-top: var(--sp-4); } }
+
+/* ---- desktop: two columns; taller rows so they match ---- */
+@media (min-width: 1024px) {
+  #find-the-leak-mount { --fl-row-h: 82px; --fl-track-h: 38px; --fl-ghost-h: 14px; --fl-solid-h: 18px; }
+  #find-the-leak-mount .fl-row { grid-template-columns: minmax(10.5rem, 34%) minmax(0, 1fr) 2.5rem 36px; grid-template-rows: 40px 26px; }
+  #find-the-leak-mount .fl-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  #find-the-leak-mount .fl-side { display: grid; gap: var(--sp-4); }
+}
+
+/* ---- motion ---- */
+@keyframes fl-hop { 45% { transform: translateY(-16px) scale(1.15) rotate(-14deg); } }
+@keyframes fl-pop { from { opacity: 0; transform: translateY(0.2em) scale(0.7); } }
+@keyframes fl-stamp { from { opacity: 0; transform: scale(1.7) rotate(-8deg); } }
+
+/* still mode, twice: card class (flat or reduced motion) and the OS setting */
+#find-the-leak-mount .fl-still *, #find-the-leak-mount .fl-still *::before, #find-the-leak-mount .fl-still *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #find-the-leak-mount *, #find-the-leak-mount *::before, #find-the-leak-mount *::after { transition: none !important; animation: none !important; }
+}
