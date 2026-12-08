@@ -230,3 +230,42 @@ html.has-ball input, html.has-ball textarea, html.has-ball select { cursor: auto
 #jerry .j-bubble.is-on { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) { #jerry { display: none; } }
+
+/* v18 (8 Dec 2026): Jerry gels with the palette (Harsh: "Jerry is not gelling up with the overall colour theme").
+   His clothes and rides are recoloured in js/jerry.js; here: a soft light rim so his dark hair and jeans read on the dark page,
+   and speech bubbles drawn as site cards (dark card, accent border) instead of white stickers. */
+#jerry .j-svg, .cs-svg { filter: drop-shadow(0 0 1.2px color-mix(in srgb, var(--ink) 70%, transparent)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
+#jerry .j-bubble, .cs-bubble { color: var(--ink); background: var(--card); border: 1.5px solid var(--pop); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pop) 25%, transparent), 0 10px 26px rgba(0, 0, 0, 0.5); }
+#jerry .j-bubble { transition: opacity 0.2s, transform 0.32s cubic-bezier(0.3, 1.5, 0.6, 1); }
+.cs-bubble::after { border-right: 1.5px solid var(--pop); border-bottom: 1.5px solid var(--pop); }
+.cs-bubble.is-last { color: var(--on-ink); background: var(--pop); }
+.cs-plane path { fill: var(--pop); }
+.cs-plane path[fill="none"] { fill: none; }
+
+/* v19 (8 Dec 2026): the two channel cards wear their platform's colours and a large logo
+   (Harsh: "it doesn't look like it's for YouTube... colour it in a YouTube colour and give a huge YouTube icon"). */
+#channels .channel { position: relative; isolation: isolate; }
+#channels .channel--yt { --brand: #FF0000; --brand-ink: #FF4D45; --brand-bar: #FF0000; }
+#channels .channel--ig { --brand: #E1306C; --brand-ink: #FF6BA8; --brand-bar: linear-gradient(45deg, #F58529 0%, #DD2A7B 45%, #8134AF 75%, #515BD4 100%); }
+#channels .channel[class*="channel--"] { border-color: var(--brand-ink); }
+#channels .channel[class*="channel--"] .channel-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--sp-4); row-gap: 2px; padding: var(--sp-4) var(--sp-5); color: #fff; background: var(--brand-bar); }
+#channels .channel-ico { grid-row: 1 / span 2; }
+#channels .channel-ico { flex: none; width: clamp(54px, 7vw, 78px); height: auto; color: #fff; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3)); }
+#channels .channel-ico .yt-play { fill: #FF0000; }
+/* v20: the handle is the headline of the bar; the platform name is the small label above it (Harsh: "my username is not looking very prominent") */
+#channels .channel-name { align-self: end; font: 600 var(--fs-mono)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; opacity: 0.92; }
+#channels .channel[class*="channel--"] .channel-bar .channel-handle { align-self: start; min-width: 0; font: 400 clamp(1.6rem, 1rem + 2.6vw, 2.75rem)/1.05 var(--font-display); letter-spacing: 0.01em; text-transform: none; color: #fff; overflow-wrap: anywhere; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
+#channels .channel-mark { position: absolute; right: -34px; bottom: -30px; z-index: -1; width: min(62%, 300px); height: auto; color: var(--brand); opacity: 0.13; transform: rotate(-12deg); pointer-events: none; }
+#channels .channel-mark .yt-play { fill: var(--card); }
+#channels .channel[class*="channel--"] .channel-big .num { color: var(--brand-ink); }
+#channels .channel[class*="channel--"] .channel-stats { border-top-color: var(--brand-ink); }
+#channels .channel[class*="channel--"] .channel-stats strong { color: var(--ink); }
+#channels .channel[class*="channel--"] .channel-link { color: #fff; background: var(--brand-bar); border-color: transparent; box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 40%, transparent); }
+@media (hover: hover) {
+  #channels .channel[class*="channel--"]:hover { background-color: color-mix(in srgb, var(--brand) 9%, var(--card)); border-color: var(--brand-ink); box-shadow: 0 0 0 1px var(--brand-ink), 0 14px 40px color-mix(in srgb, var(--brand) 28%, transparent); }
+  #channels .channel[class*="channel--"]:hover .channel-mark { opacity: 0.22; }
+}
+#channels .channel-mark { transition: opacity 0.2s ease; }
+
+/* v21 (8 Dec 2026): the line above the headline is Geist bold caps, not the mono font (Harsh chose option 2). */
+.hero-meta .mono-label { font: 600 0.95rem/1.2 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }

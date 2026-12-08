@@ -53,42 +53,68 @@ html { font-synthesis: none; }   /* Impact and Anton have one weight: never fake
 .h2-line { line-height: 1; }
 .hero-record { display: none !important; }   /* the "Name: didn't ask" card read as empty fields */
 
-/* ---------- 2. Trailer ---------- */
-html.trailer-pending body::before { content: ""; position: fixed; inset: 0; z-index: 998; background: #000; }
+/* ---------- 2. Trailer ----------
+   v18 (8 Dec 2026): the trailer takes its colours from the site palette (it used to be fixed black + green),
+   and when the shutter closes Jerry's two hands pry it open again. */
+html.trailer-pending body::before { content: ""; position: fixed; inset: 0; z-index: 998; background: var(--paper, #0A1020); }
 html.trailer-on { overflow: hidden; }
-#trailer { position: fixed; inset: 0; z-index: 999; color: #F2F2EA; font-family: var(--font-display); cursor: pointer; }
-#trailer .tr-screen { position: absolute; inset: 0; background: #000; overflow: hidden; }
-#trailer .tr-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(0.7); }
-#trailer .tr-grain { position: absolute; inset: -50%; opacity: 0.16; pointer-events: none;
+#trailer { --tr-bar: color-mix(in srgb, var(--paper) 62%, #000); position: fixed; inset: 0; z-index: 999; color: var(--ink); font-family: var(--font-display); cursor: pointer; }
+#trailer .tr-screen { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 46%, var(--card) 0%, var(--paper) 72%); overflow: hidden; }
+#trailer .tr-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(0.7); mix-blend-mode: luminosity; opacity: 0.55; }
+#trailer .tr-grain { position: absolute; inset: -50%; opacity: 0.1; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: tr-grain 0.5s steps(4) infinite; }
 @keyframes tr-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -2%); } 100% { transform: translate(3%, 3%); } }
-#trailer .tr-hud { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 4vw, 3rem); font: 500 clamp(0.6875rem, 0.6rem + 0.3vw, 0.875rem)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; z-index: 3; color: #B9BDB2; }
+#trailer .tr-hud { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 4vw, 3rem); font: 500 clamp(0.6875rem, 0.6rem + 0.3vw, 0.875rem)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; z-index: 3; color: var(--ink-2); }
 #trailer .tr-hud--top { top: calc(13vh + 14px); }
 #trailer .tr-hud--bot { bottom: calc(13vh + 14px); }
-#trailer .tr-rec::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.5em; border-radius: 50%; background: #3BE27E; animation: tr-blink 1s steps(2) infinite; }
+#trailer .tr-rec { color: var(--hot); }
+#trailer .tr-rec::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.5em; border-radius: 50%; background: var(--hot); box-shadow: 0 0 10px var(--hot); animation: tr-blink 1s steps(2) infinite; }
 @keyframes tr-blink { 50% { opacity: 0.15; } }
 #trailer .tr-cards { position: absolute; inset: 13vh 0; display: grid; place-items: center; text-align: center; padding: 0 clamp(1rem, 5vw, 4rem); }
 #trailer .tr-card { grid-area: 1 / 1; opacity: 0; transform: scale(1.04); }
 #trailer .tr-card.is-on { opacity: 1; transform: scale(1); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 #trailer .tr-big { display: block; font-size: clamp(3.25rem, 15vw, 13rem); line-height: 0.92; text-transform: uppercase; letter-spacing: 0.005em; }
-#trailer .tr-big em { font-style: normal; color: #3BE27E; }
-#trailer .tr-sub { display: block; margin-top: clamp(0.75rem, 2vh, 1.5rem); font: 400 clamp(0.75rem, 0.65rem + 0.5vw, 1.0625rem)/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #C9CDC2; }
+#trailer .tr-big em { font-style: normal; color: var(--pop, var(--hot)); }
+#trailer .tr-sub { display: block; margin-top: clamp(0.75rem, 2vh, 1.5rem); font: 400 clamp(0.75rem, 0.65rem + 0.5vw, 1.0625rem)/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 #trailer .tr-card--title .tr-big { font-size: clamp(2.75rem, 12.5vw, 11rem); }
-#trailer .tr-card--title .tr-hollow { color: transparent; -webkit-text-stroke: 2px #F2F2EA; }
-#trailer .tr-bar { position: absolute; left: 0; right: 0; height: 50.5vh; background: #000; z-index: 2; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); will-change: transform; }
-#trailer .tr-bar--top { top: 0; transform: translateY(-74%); }      /* 13vh letterbox */
-#trailer .tr-bar--bot { bottom: 0; transform: translateY(74%); }
+#trailer .tr-card--title .tr-hollow { color: transparent; -webkit-text-stroke: 2px var(--hot); }
+#trailer .tr-card--title .tr-sub { color: var(--hot); }
+#trailer .tr-bar { position: absolute; left: 0; right: 0; height: 50.5vh; background: var(--tr-bar); z-index: 2; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); will-change: transform; }
+#trailer .tr-bar--top { top: 0; transform: translateY(-74%); border-bottom: 2px solid var(--pop, var(--hot)); }      /* 13vh letterbox */
+#trailer .tr-bar--bot { bottom: 0; transform: translateY(74%); border-top: 2px solid var(--pop, var(--hot)); }
 #trailer.is-shut .tr-bar--top, #trailer.is-shut .tr-bar--bot { transform: translateY(0); }
-#trailer.is-slit .tr-bar--top { transform: translateY(-9%); }
-#trailer.is-slit .tr-bar--bot { transform: translateY(9%); }
+#trailer.is-slit .tr-bar { transition: transform 0.5s cubic-bezier(0.34, 1.5, 0.64, 1); }
+#trailer.is-slit .tr-bar--top { transform: translateY(-13%); }
+#trailer.is-slit .tr-bar--bot { transform: translateY(13%); }
+#trailer.is-open .tr-bar { transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1); }
 #trailer.is-open .tr-bar--top { transform: translateY(-101%); }
 #trailer.is-open .tr-bar--bot { transform: translateY(101%); }
-#trailer.is-shut .tr-screen, #trailer.is-slit .tr-screen, #trailer.is-open .tr-screen { visibility: hidden; }
+#trailer.is-slit .tr-screen, #trailer.is-open .tr-screen { visibility: hidden; }   /* the last card stays behind the closing shutter; the page shows once the hands open it */
 #trailer.is-slit, #trailer.is-open { pointer-events: none; }
-#trailer .tr-skip { position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: clamp(0.75rem, 4vh, 2rem); z-index: 4; min-height: 44px; padding: 0.5rem 0.875rem; font: 500 0.8125rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #F2F2EA; background: transparent; border: 1px solid #5C6158; border-radius: 999px; cursor: pointer; }
-#trailer .tr-skip:hover, #trailer .tr-skip:focus-visible { border-color: #3BE27E; color: #3BE27E; outline: none; }
+#trailer .tr-skip { position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: clamp(0.75rem, 4vh, 2rem); z-index: 4; min-height: 44px; padding: 0.5rem 0.875rem; font: 500 0.8125rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+#trailer .tr-skip:hover, #trailer .tr-skip:focus-visible { border-color: var(--hot); color: var(--hot); outline: none; }
 #trailer.is-shut .tr-skip, #trailer.is-slit .tr-skip, #trailer.is-open .tr-skip, #trailer.is-shut .tr-hud, #trailer.is-slit .tr-hud, #trailer.is-open .tr-hud { display: none; }
+
+/* Jerry's hands: fingers slide out of the seam and curl over each half of the shutter, strain, then pull it apart.
+   Each hand is a child of its bar, so it travels with the bar. */
+#trailer .tr-hand { --hw: clamp(84px, min(17vh, 24vw), 156px); position: absolute; width: var(--hw); pointer-events: none; visibility: hidden; }
+#trailer.is-grab .tr-hand { visibility: visible; }
+#trailer .tr-bar--top .tr-hand { left: 27%; bottom: 0; }
+#trailer .tr-bar--bot .tr-hand { right: 27%; top: 0; transform: scaleY(-1); }
+#trailer .tr-hand svg { display: block; width: 100%; height: auto; }
+#trailer .tr-fingers { overflow: hidden; }
+#trailer .tr-f { transform: translateY(105%); }
+#trailer.is-grab .tr-f { transform: none; transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.6, 1); transition-delay: calc(var(--i) * 55ms + var(--d, 0ms)); }
+#trailer .tr-bar--bot .tr-f { --d: 190ms; }
+#trailer.is-strain .tr-f { animation: tr-grip 0.38s ease-in-out; animation-delay: calc(var(--i) * 25ms); }
+@keyframes tr-grip { 50% { transform: translateY(8%); } }
+#trailer .tr-wrist { position: absolute; left: 0; top: 100%; opacity: 0; -webkit-mask-image: linear-gradient(#000 45%, transparent 96%); mask-image: linear-gradient(#000 45%, transparent 96%); }
+#trailer.is-slit .tr-wrist { opacity: 1; transition: opacity 0.18s 0.08s; }
+#trailer.is-strain .tr-bar--top { animation: tr-strain-t 0.38s linear; }
+#trailer.is-strain .tr-bar--bot { animation: tr-strain-b 0.38s linear; }
+@keyframes tr-strain-t { 0%, 100% { translate: 0 0; } 20% { translate: 0 -3px; } 40% { translate: 1px 1px; } 60% { translate: -1px -5px; } 80% { translate: 0 1px; } }
+@keyframes tr-strain-b { 0%, 100% { translate: 0 0; } 20% { translate: 0 3px; } 40% { translate: -1px -1px; } 60% { translate: 1px 5px; } 80% { translate: 0 -1px; } }
 
 /* ---------- 3. The handwritten note ---------- */
 #note { position: relative; padding-block: clamp(5rem, 14vw, 11rem); overflow: hidden; }

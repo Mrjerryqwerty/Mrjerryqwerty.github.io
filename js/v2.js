@@ -37,7 +37,7 @@
     { big: "Nearly <em>7</em> years.", sub: "hotels · phones · creators · software · nutraceuticals" },
     { big: "<em>5</em> markets.", sub: "India · UAE · Philippines · Singapore · United States" },
     { big: "<em>₹7 lakh,</em> rebuilt.", sub: "one ad campaign · seven short videos · one first lead" },
-    { big: "<em>499K</em> views.", sub: "one reel · shot after hours" }
+    { big: "<em>6.2M</em> views.", sub: "one reel · shot after hours" }
   ];
   var trailerTimer = 0, trailerEl = null, lastFocus = null;
 
@@ -56,10 +56,36 @@
       if (hashEl) hashEl.scrollIntoView({ behavior: "instant", block: "start" });   /* reloaded on a section link: go there after the trailer */
     }
     if (fast) { t.classList.add("is-shut"); w.setTimeout(function () { t.classList.add("is-open"); w.setTimeout(gone, 720); }, 30); return; }
-    t.classList.add("is-shut");                                   /* shutter closes over the last card */
-    w.setTimeout(function () { t.classList.add("is-slit"); }, 520);   /* a slit opens on the page */
-    w.setTimeout(function () { t.classList.add("is-open"); }, 1150);  /* then the bars leave */
-    w.setTimeout(gone, 1900);
+    /* v18: the shutter closes over the last card, then Jerry's hands open it again */
+    t.classList.add("is-shut");
+    w.setTimeout(function () { t.classList.add("is-grab"); }, 640);     /* fingers slide out of the seam, top hand then bottom hand */
+    w.setTimeout(function () { t.classList.add("is-strain"); }, 1330);  /* he strains: the shutter rattles */
+    w.setTimeout(function () { t.classList.add("is-slit"); }, 1700);    /* it gives: a slit opens on the page */
+    w.setTimeout(function () { t.classList.add("is-open"); }, 2380);    /* one last shove and the halves leave, hands and all */
+    w.setTimeout(gone, 3120);
+  }
+  /* One of Jerry's hands, seen from the front: four fingers curled over the shutter's edge, and below the edge the palm,
+     the steel watch (his left wrist only) and the rolled check cuff. Colours match js/jerry.js and follow the palette. */
+  var handN = 0;
+  function trailerHand(watch) {
+    var id = "trh" + (++handN), OL = "#0B1430", F = [[8, 22, 30], [41, 7, 32], [76, 10, 32], [111, 26, 30]];
+    var fingers = F.map(function (f, i) {
+      var x = f[0], y = f[1], wd = f[2];
+      return '<g class="tr-f" style="--i:' + i + '"><rect x="' + x + '" y="' + y + '" width="' + wd + '" height="80" rx="' + (wd / 2) + '" fill="url(#' + id + 's)" stroke="' + OL + '" stroke-width="3"/>' +
+        '<rect x="' + (x + 7) + '" y="' + (y + 6) + '" width="' + (wd - 14) + '" height="14" rx="6.5" fill="#F4D3B4" opacity="0.8"/>' +
+        '<path d="M' + (x + 8) + ' ' + (y + 34) + ' q' + (wd / 2 - 8) + ' 5 ' + (wd - 16) + ' 0" fill="none" stroke="#A8693F" stroke-width="2.5" stroke-linecap="round"/></g>';
+    }).join("");
+    var h = el("div", "tr-hand");
+    h.innerHTML =
+      '<svg class="tr-fingers" viewBox="0 0 150 66" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDA47A"/><stop offset="1" stop-color="#B8784E"/></linearGradient></defs>' + fingers + '</svg>' +
+      '<svg class="tr-wrist" viewBox="0 0 150 74" aria-hidden="true" focusable="false"><defs>' +
+        '<linearGradient id="' + id + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98C62"/><stop offset="1" stop-color="#9E6240"/></linearGradient>' +
+        '<pattern id="' + id + 'c" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" style="fill:var(--pop,#FFC857)"/><rect width="16" height="5" fill="#0A1020" opacity="0.22"/><rect width="5" height="16" fill="#0A1020" opacity="0.22"/><rect x="10" width="1.5" height="16" fill="#fff" opacity="0.45"/></pattern></defs>' +
+        '<path d="M6 -4 H144 L130 34 H20Z" fill="url(#' + id + 'p)" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' +
+        (watch ? '<rect x="17" y="24" width="116" height="11" rx="3" fill="#9AA3AE" stroke="' + OL + '" stroke-width="2.5"/><circle cx="75" cy="29.5" r="9" fill="#111A30" stroke-width="3" style="stroke:var(--hot,#5CCBFF)"/>' : '') +
+        '<rect x="10" y="' + (watch ? 37 : 32) + '" width="130" height="60" rx="10" fill="url(#' + id + 'c)" stroke="' + OL + '" stroke-width="3"/>' +
+      '</svg>';
+    return h;
   }
   function onTrailerKey(e) {
     if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); endTrailer(true); }
@@ -91,7 +117,9 @@
     var title = el("p", "tr-card tr-card--title"); var tb = el("span", "tr-big"); tb.innerHTML = "<em>Pipeline,</em><br>not <span class=\"tr-hollow\">impressions.</span>";
     title.appendChild(tb); title.appendChild(el("span", "tr-sub", "Now showing")); cards.appendChild(title); nodes.push(title);
     screen.appendChild(hudT); screen.appendChild(hudB); screen.appendChild(cards);
-    t.appendChild(screen); t.appendChild(el("div", "tr-bar tr-bar--top")); t.appendChild(el("div", "tr-bar tr-bar--bot"));
+    var barT = el("div", "tr-bar tr-bar--top"), barB = el("div", "tr-bar tr-bar--bot");
+    barT.appendChild(trailerHand(true)); barB.appendChild(trailerHand(false));
+    t.appendChild(screen); t.appendChild(barT); t.appendChild(barB);
     var skip = el("button", "tr-skip", "Skip trailer"); skip.type = "button"; t.appendChild(skip);
     d.body.appendChild(t);
     trailerEl = t;

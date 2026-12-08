@@ -549,7 +549,7 @@
       if (!t || !t.closest) return;
       var opener = t.closest("[data-open-record]");
       if (opener) { emit("record:open", { opener: opener }); return; }
-      if (t.closest("[data-resume-link]")) award(15, "Opened the résumé.", "resume");
+      if (t.closest("[data-resume-link]")) award(15, "Opened the resume.", "resume");
       var c = t.closest("[data-contact]");
       if (!c) return;
       var channel = c.getAttribute("data-contact");
