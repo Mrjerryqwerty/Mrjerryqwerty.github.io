@@ -1,0 +1,232 @@
+/* v3 (8 Dec 2026): trim pass after the UI review. Loaded last; every rule here overrides an earlier sheet.
+   Remove this file's <link> (and undo the small edits marked "v3" in index.html and js/v2.js) to go back.
+   The trailer is not touched by anything here. */
+
+/* ---------- 1. Content shows at once; small labels get bigger ---------- */
+:root { --fs-mono: clamp(0.8125rem, 0.78rem + 0.16vw, 0.9375rem); --fastlane-h: 0px; }
+html.reveal-on .reveal:not(.is-in) { opacity: 1; transform: none; }
+html.fx-on .fx-rise { opacity: 1; transform: none; }
+html.js.reveal-on #note:not(.is-in) .note-quote .w { opacity: 1; transform: none; }
+#note .note-quote .w { transition: none; }
+.certs a { display: inline-block; padding-block: 0.55rem; }
+
+/* ---------- 2. Lead score lives in the header counter and the visit report only ---------- */
+#funnel-rail, #nurture, .sec-tag, .hero-meta .tag { display: none !important; }
+
+/* ---------- 3. First screen: headline, one line, two buttons, photo, four results ---------- */
+#fast-lane, .hero-impr, .hero-links, .portrait figcaption { display: none !important; }
+.hero-meta { margin-bottom: var(--sp-2); }
+@media (max-width: 719px) {
+  .hero-grid { row-gap: var(--sp-4); }
+  .hero-proof { order: 3; }
+  .hero-side { order: 4; }
+  .hero-intro { font-size: 1.0625rem; }
+  .portrait { justify-content: center; }
+}
+
+/* ---------- 4. Shorter page ---------- */
+/* 4a. The handwritten question: same line, less empty space */
+#note { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+#note .note-quote { font-size: clamp(1.75rem, 1rem + 2.6vw, 3rem); }
+#note .note-by { margin-top: var(--sp-4); font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+
+/* 4b. What I do: the blur-to-sharp list is back exactly as it was (Harsh, 8 Dec 2026: "i liked the animations at this part keep it") */
+
+/* 4c. Work cards: a plain grid on large screens (the scroll lock is switched off in js/v2.js) */
+@media (min-width: 900px) {
+  #picks { padding-block: calc(var(--section-y) * 0.6); overflow: visible; }
+  #picks .picks-h { font-size: clamp(2.5rem, 1rem + 4.6vw, 5rem); }
+  #picks .picks-scroller { overflow: visible; }
+  #picks .picks-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 24px; width: auto; max-width: var(--maxw); margin-inline: auto; padding-block: var(--sp-6) 0; }
+  #picks .picks-row > li, #picks .picks-row > li:nth-child(even) { margin: 0; }
+  #picks .pick { width: auto; height: 100%; min-height: 21rem; transform: rotate(calc(var(--tilt, 0deg) * 0.3)); }
+  #picks .pick:hover, #picks .pick:focus-visible { transform: translateY(-8px); }
+  #picks .picks-hint { display: none; }
+}
+
+/* 4d. Data wall: the 12 headline figures at every width, with the button for the rest */
+html.js:not(.is-flat) #proof .wall:not(.is-open) > li:not(.wall-top) { display: none; }
+html.js:not(.is-flat) #proof .wall-more-row { display: block; }
+
+/* 4e. Fold-away blocks (targets, "in motion now") */
+.fold { margin-top: var(--sp-6); border-top: var(--bw) solid var(--ink); border-bottom: 1px solid var(--line); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 60px; padding: var(--sp-3) 0; font: 600 var(--fs-lead)/1.3 var(--font-body); list-style: none; }
+.fold > summary:hover { color: var(--hot); }
+.fold[open] { padding-bottom: var(--sp-6); }
+.fold .fold-sub { display: block; margin-top: 2px; font: 400 var(--fs-small)/1.4 var(--font-body); color: var(--ink-2); }
+.fold > .targets { margin-top: var(--sp-4) !important; }
+.motion.fold { margin-top: var(--sp-7); }
+.motion.fold .motion-list li:last-child { border-bottom: 0; }
+
+/* 4f. Word band: the one line that says something */
+#wordwall { padding-block: clamp(1.5rem, 4vw, 3rem); }
+#wordwall .ww-row:not(.ww-key) { display: none; }
+
+/* 4g. Phones: picture rows scroll sideways instead of stacking */
+@media (max-width: 719px) {
+  #work .reel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--sp-3); scrollbar-width: thin; }
+  #work .reel > li { flex: 0 0 84%; scroll-snap-align: center; }
+}
+
+/* ==================== v4 (8 Dec 2026): declutter pass, at Harsh's request: "very clear and easy to understand" ====================
+   One idea per section, plain headings, no games, no lead score. The trailer is untouched. */
+
+/* 5a. Sections and widgets switched off */
+.x-off, #note, #short, #targets, #freelance, #wordwall, .receipt, #cursor-tag, .career-tools, .tool-status, .foot-ghost, .hero .h1-lead + .x, .picks-hint { display: none !important; }
+
+/* 5b. Same rhythm for every section; a small label above each heading */
+.v4-kicker { margin-bottom: var(--sp-2); color: var(--hot); }
+.h2-plain { color: var(--hot); }
+#picks .wrap { text-align: left; }
+
+/* 5c. Calmer shapes: nothing tilted */
+#picks .pick, #picks .pick:hover, #picks .pick:focus-visible { transform: none; }
+#picks .pick:hover, #picks .pick:focus-visible { box-shadow: 0 0 0 2px var(--hot), 0 24px 50px rgba(0, 0, 0, 0.5); }
+#picks .pick-img { filter: none; }
+.nurture-card, .portrait-frame { transform: none !important; }
+
+/* 5d. Five rules: just the rule, no struck-out word */
+.fix del { display: none; }
+.fix ins { margin: 0; padding: 0; color: var(--hot); background: none; border: 0; border-radius: 0; box-shadow: none; transform: none !important; opacity: 1 !important; }
+.fixes { gap: clamp(1.25rem, 2.4vw, 2rem); }
+.fix { font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem); }
+
+/* 5e. Tools: plain name tiles */
+.tools li { min-height: 0; justify-content: center; padding: var(--sp-3); }
+
+/* 5f. Contact: one column, email first */
+.contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* 5g. Headline: "pipeline," is simply green (it used to fill up with the lead score) */
+.gauge { display: none !important; }
+.h1-solid { color: var(--hot); }
+
+/* 5h. Phone bottom bar: two items, evenly spaced */
+@media (max-width: 719px) { #site-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }   /* v10: three items again now the score chip is back */
+
+/* ==================== v6 (8 Dec 2026): a small real flag beside each country name in "Where the work ran" (Harsh chose "Small real flags").
+   The two multi-country regions (Europe and Africa, Latin America) have no single flag, so they get a plain globe. Text colours unchanged. */
+#proof .market-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.36em; }
+#proof .market-name .flag { flex: none; width: 1.2em; height: 0.8em; border-radius: 3px; box-shadow: 0 0 0 1px rgba(238, 240, 228, 0.35); }
+#proof .market-name .flag--globe { width: 0.8em; border-radius: 50%; box-shadow: none; color: var(--hot); }
+
+/* ==================== v7 (8 Dec 2026): three more palettes, at Harsh's request: "use diff colour for highlighting stuffs".
+   Each palette has two accents. --hot = things you can act on (links, buttons, section labels). --pop = results (numbers, dates, figures).
+   The original black + green is unchanged (there --pop is the same green). Switch with ?theme=amber|midnight|ember or the footer button. */
+:root { --pop: var(--hot); --pick-a: #14532F; --pick-b: #0D3B22; }
+html[data-theme="amber"] { --pop: #FFB938; }
+html[data-theme^="midnight"] {
+  --paper: #0A1020; --card: #111A30; --line: #25324F; --ink: #EEF2FA; --ink-2: #A6B1C8;
+  --hot: #5CCBFF; --hot-tint: #10283C; --pop: #C9F560; --marigold: #1E40AF; --good: #9BE7FF; --good-tint: #0F2233;
+  --on-ink: #0A1020; --on-ink-2: #3A4560; --white: #0A1020; --focus: #EEF2FA; --pick-a: #17307A; --pick-b: #10224F;
+}
+/* v8: Harsh liked midnight + cyan but not the lime, so four other highlight colours on the same base */
+html[data-theme="midnight-gold"] { --pop: #FFC857; }
+html[data-theme="midnight-coral"] { --pop: #FF8A70; }
+html[data-theme="midnight-pink"] { --pop: #FF7AC6; }
+html[data-theme="midnight-violet"] { --pop: #B9A3FF; }
+html[data-theme="ember"] {
+  --paper: #120C0A; --card: #1C1411; --line: #3A2A23; --ink: #F5EEE6; --ink-2: #BDAFA3;
+  --hot: #FF7A59; --hot-tint: #3A1A12; --pop: #FFD166; --marigold: #7A2415; --good: #FFC9A8; --good-tint: #2A1712;
+  --on-ink: #120C0A; --on-ink-2: #4D3D36; --white: #120C0A; --focus: #F5EEE6; --pick-a: #6B2413; --pick-b: #47170C;
+}
+html[data-theme^="midnight"][data-tone="green"] { --paper: #0A1020; --card: #111A30; --line: #25324F; }
+html[data-theme="ember"][data-tone="green"] { --paper: #120C0A; --card: #1C1411; --line: #3A2A23; }
+html[data-theme="amber"][data-tone="green"] { --paper: #0A0D0B; --card: #121813; --line: #27322A; }
+.proof-tiles li:not(:first-child) .num, .short-tiles .num, .audit-tiles li:not(:last-child) .num, .role-results .num,
+#work .reel-n, #channels .channel-big .num, #proof .wall-n, .b3-facts strong, .b3-shows .mono-label { color: var(--pop); }
+#picks .pick { background-color: var(--pick-a); }
+#picks .picks-row > li:nth-child(3n) .pick { background-color: var(--pick-b); }
+.b3-bar button.is-on { color: var(--on-ink); }
+/* comparison picker, only with ?palettes=1 */
+.pal-pick { position: fixed; right: 12px; bottom: 84px; z-index: 60; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: rgba(0, 0, 0, 0.8); border: 1px solid var(--line); border-radius: 12px; }
+.pal-pick button { min-height: 40px; padding: 0 12px; font: 600 0.8125rem/1 var(--font-body); text-align: left; color: #eef0e4; background: transparent; border: 1px solid #444; border-radius: 8px; cursor: pointer; }
+.pal-pick button[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: #000; }
+/* ==================== v9 (8 Dec 2026): every tile lights up on hover, at Harsh's request.
+   Dark tiles take the accent tint and an accent outline; the two light tiles turn fully accent-coloured. No size change, so nothing shifts. */
+.proof-tiles > li, .audit-tiles > li, .markets > li, .roles > li, .tools > li, .channel, #proof .wall > li, .b3-facts > li, .about-card {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+@media (hover: hover) {
+  .proof-tiles > li:hover, .audit-tiles > li:hover, .markets > li:hover, .roles > li:hover, .tools > li:hover, .channel:hover, #proof .wall > li:hover, .about-card:hover {
+    background-color: var(--hot-tint); border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot), 0 14px 36px rgba(0, 0, 0, 0.45); }
+  .b3-facts > li:hover { border-top-color: var(--hot); }
+  .b3-facts > li:hover strong { color: var(--hot); }
+  #proof .wall > li:hover .wall-n, .markets > li:hover .market-name, .tools > li:hover { color: var(--hot); }
+  .proof-tiles > li:first-child:hover, .audit-tiles > li:last-child:hover { background-color: var(--hot); }
+  .proof-tiles > li:first-child:hover .num, .audit-tiles > li:last-child:hover .num { color: var(--on-ink); }
+}
+/* ==================== v11 (8 Dec 2026): the lead record's name, company and email are fields now, with a Submit. */
+.lr-input { width: 100%; min-height: 44px; padding: 8px 12px; font: 500 1rem/1.3 var(--font-body); color: var(--ink); background: var(--paper); border: 1px dashed var(--ink-2); border-radius: 10px; }
+.lr-input::placeholder { color: var(--ink-2); opacity: 0.8; }
+.lr-input:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; border-style: solid; border-color: var(--hot); }
+.lr-input:not(:placeholder-shown):valid { border-style: solid; border-color: var(--pop); }
+.lr-send { margin-top: var(--sp-4, 1rem); padding-bottom: var(--sp-4, 1rem); border-bottom: 1px solid var(--line); }
+.lr-consent { margin: 0 0 12px; color: var(--ink-2); font-size: var(--fs-small); }
+.lr-send-msg { margin: 10px 0 0; min-height: 1.4em; color: var(--pop); font-size: var(--fs-small); }
+/* v12 (8 Dec 2026): the floating mail icon is back at Harsh's request; it follows the palette, and opens a pre-written email. */
+/* v13 (8 Dec 2026): floating paper-plane mail button, replaces the tilted envelope drawing */
+#mail-fab { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; color: #0A1020;
+  background: linear-gradient(135deg, var(--pop), #FF9F45); filter: none; overflow: visible;
+  box-shadow: 0 0 26px color-mix(in srgb, var(--pop) 45%, transparent), 0 12px 26px rgba(0, 0, 0, 0.5);
+  transform: translateY(var(--my, 0px)); transition: transform 0.25s var(--ease-out), box-shadow 0.2s, opacity 0.3s; cursor: pointer;
+  animation: fab-float 3.2s ease-in-out infinite; }
+@keyframes fab-float { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -10px; rotate: 3deg; } }
+#mail-fab svg { width: 28px; height: 28px; animation: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease-out), opacity 0.3s; }
+#mail-fab:hover, #mail-fab:focus-visible { box-shadow: 0 0 44px color-mix(in srgb, var(--pop) 80%, transparent), 0 12px 26px rgba(0, 0, 0, 0.5); }
+#mail-fab:hover svg { transform: translate(3px, -3px); }
+#mail-fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+#mail-fab:focus-visible svg { outline: none; }
+#mail-fab.is-sent { transform: translateY(var(--my, 0px)); opacity: 1; transition: none; }
+#mail-fab.is-sent svg { transform: translate(70px, -70px) scale(0.6); opacity: 0; transition: transform 0.6s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.5s 0.1s; }
+@media (prefers-reduced-motion: reduce) { #mail-fab { animation: none; } }
+
+/* v14 (8 Dec 2026): header name in the headline font, gold full stop (Harsh chose style B) */
+.wordmark .wm-mark { display: none; }
+.wordmark .wm-name { display: inline-block; font: 400 clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem)/1 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); white-space: nowrap; transform: none; }
+.wordmark .wm-name::after { content: "."; color: var(--pop); }
+
+/* v15 (8 Dec 2026): ball cursor with a trail, drawn by js/cursor.js on mouse devices only */
+#ball-cursor { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483001; pointer-events: none; }
+html.has-ball, html.has-ball * { cursor: none !important; }
+html.has-ball input, html.has-ball textarea, html.has-ball select { cursor: auto !important; }
+
+/* v16 (8 Dec 2026): contact scroll story. Character drawn in index.html, posed by js/contact-story.js. */
+.cs-track { min-width: 0; }
+.cs-stage { position: relative; display: grid; align-items: end; justify-items: center; height: 340px; }
+.cs-svg { position: absolute; left: 0; top: 76px; display: block; width: 100%; height: calc(100% - 76px); overflow: visible; }
+.cs-bubble { position: absolute; left: 50%; top: 0; z-index: 2; margin: 0; padding: 0.55em 0.9em; max-width: 15em; font: 600 clamp(1.25rem, 1rem + 1vw, 1.75rem)/1.15 var(--font-hand); text-align: center; color: #0A1020; background: #fff; border: 2px solid #0A1020; border-radius: 18px;
+  opacity: 0; transform: translate(-50%, 8px) rotate(-2deg); transition: opacity 0.25s, transform 0.3s var(--ease-out), background-color 0.25s; }
+.cs-bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; margin-left: -7px; background: inherit; border-right: 2px solid #0A1020; border-bottom: 2px solid #0A1020; transform: rotate(45deg); }
+.cs-bubble.is-on { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); }
+.cs-bubble.is-last { background: #FFC857; }
+.cs-plane { position: fixed; left: 0; top: 0; z-index: 30; width: 48px; height: 48px; opacity: 0; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 8px rgba(10, 16, 32, 0.3)); }
+#contact .btn.is-hit { animation: cs-hit 0.7s var(--ease-out); box-shadow: 0 0 0 5px rgba(255, 200, 87, 0.55); }
+@keyframes cs-hit { 0% { transform: scale(1); } 30% { transform: scale(1.12) rotate(-2deg); } 100% { transform: scale(1); } }
+
+/* phones and small windows: the character has its own tall track above the contact details */
+#contact.has-story .cs-track { height: 300vh; height: 300svh; }
+#contact.has-story .cs-stage { position: sticky; top: 76px; height: calc(100vh - 190px); height: calc(100svh - 190px); overflow: hidden; }
+
+
+/* desktop: the whole section pins, character on the left, contact details on the right */
+@media (min-width: 900px) and (min-height: 560px) {
+  #contact.has-story { height: 380vh; padding: 0; }
+  #contact.has-story .contact-grid { position: sticky; top: 0; height: 100vh; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) !important; grid-template-rows: minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 60px; overflow: hidden; }
+  #contact.has-story .cs-track { align-self: stretch; height: auto; }
+  #contact.has-story .cs-stage { position: relative; top: auto; height: calc(100% - 24px); overflow: visible; }
+  #contact.has-story .cs-bubble { top: 14px; }
+}
+
+/* v17 (8 Dec 2026): Jerry, the guide who follows the scroll (js/jerry.js).
+   Free on every screen, bottom-left (above the dock on phones); he may walk over text (Harsh's call). */
+#jerry { --j-top: 64px; --j-floor: 14px; --j-bw: 150px; position: fixed; left: 6px; top: 0; z-index: 24; width: 110px; height: 143px; pointer-events: none; will-change: transform; transition: opacity 0.3s; }
+#jerry.is-hidden { opacity: 0 !important; }
+#jerry .j-win { position: absolute; inset: 0; }
+#jerry .j-svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 133%; overflow: visible; }
+#jerry .j-bubble { position: absolute; left: 0; bottom: calc(133% + 6px); z-index: 2; margin: 0; padding: 0.45em 0.7em; width: var(--j-bw); font: 600 0.8125rem/1.25 var(--font-body); color: #0A1020; background: #fff; border: 2px solid #0A1020; border-radius: 14px 14px 14px 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(6px) scale(0.92); transform-origin: 20% 100%; transition: opacity 0.2s, transform 0.25s var(--ease-out); }
+#jerry.is-up .j-bubble { bottom: auto; top: calc(100% + 8px); border-radius: 4px 14px 14px 14px; transform-origin: 20% 0; }
+#jerry.is-narrow .j-bubble { font-size: 0.75rem; padding: 0.4em 0.55em; }
+#jerry .j-bubble.is-on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) { #jerry { display: none; } }

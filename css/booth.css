@@ -1,0 +1,71 @@
+/* Booth 3D (8 Dec 2026). Styles for the CSS-3D model built by js/booth.js. */
+.booth { margin-top: var(--sp-8, 4rem); }
+.b3 { margin-top: var(--sp-5, 1.5rem); }
+.b3-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+  background: radial-gradient(120% 90% at 50% 100%, #1b1f1c 0%, #0b0d0c 55%, #050605 100%);
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; contain: layout paint; }
+.b3-stage.is-drag { cursor: grabbing; }
+.b3-stage:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+.b3-world, .b3-scene, .b3-g, .b3-sub { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.b3-world { left: 50%; top: 56%; will-change: transform; }
+.b3-g { transform-origin: 0 0; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+.b3-scene:not(.is-built) .b3-g { transform: scale3d(1, 0.001, 1); }
+.b3-scene:not(.is-built) .b3-g--drop { transform: translate3d(0, -700px, 0); }
+.b3-f { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: 100% 100%; background-repeat: no-repeat; }
+.b3-two { backface-visibility: visible; -webkit-backface-visibility: visible; }
+.b3-round { border-radius: 50%; }
+
+.b3-hall { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03) 45%, transparent 70%); }
+.b3-wood { background: repeating-linear-gradient(90deg, #dcbd90 0 58px, #c9a674 58px 60px), #dcbd90; }
+.b3-seat { border-radius: 34%; }
+.b3-back { border-radius: 46% 46% 22% 22%; }
+.b3-legs { border-left: 3px solid #b98a55; border-right: 3px solid #b98a55; box-sizing: border-box; }
+.b3-bloom { background:
+  radial-gradient(circle at 30% 45%, #f6e9e6 0 16%, transparent 17%), radial-gradient(circle at 52% 30%, #fff 0 18%, transparent 19%),
+  radial-gradient(circle at 70% 50%, #f1dcd8 0 16%, transparent 17%), radial-gradient(circle at 42% 66%, #fff 0 15%, transparent 16%),
+  radial-gradient(circle at 62% 72%, #ecd9d2 0 13%, transparent 14%), radial-gradient(circle at 18% 70%, #f4e6e0 0 11%, transparent 12%),
+  radial-gradient(circle at 84% 72%, #fff 0 10%, transparent 11%); }
+.b3-lamp { border-radius: 50% 50% 46% 46%; background: radial-gradient(circle at 50% 62%, #fff6d8 0 18%, rgba(255, 214, 130, 0.75) 34%, rgba(190, 150, 80, 0.5) 62%, rgba(120, 95, 50, 0.35) 100%); }
+.b3-logo { background-color: transparent !important; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35)); }
+.b3-ring { background-color: #fff; background-repeat: repeat-x; }
+.b3-glow { background: radial-gradient(circle, #ffffff 0 60%, #f3f2ea 100%); box-shadow: 0 0 60px 10px rgba(255, 255, 255, 0.35); }
+
+/* merch corner: LED panel and five brochure pockets, drawn rather than photographed */
+.b3-merch { background: radial-gradient(circle at 20% 55%, #fff 0 0.4px, transparent 0.9px), radial-gradient(circle at 78% 48%, #fff 0 0.4px, transparent 0.9px), radial-gradient(circle at 64% 82%, #fff 0 0.4px, transparent 0.9px), #050505; }
+.b3-led { position: absolute; left: 3.3%; right: 3.3%; top: 3.2%; height: 42.5%; overflow: hidden; background: #03130d;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 25% 33.4%; box-shadow: 0 0 22px rgba(59, 226, 126, 0.35); }
+.b3-led i { position: absolute; left: -30%; right: -30%; top: 55%; height: 160%; border-radius: 50%;
+  background: radial-gradient(closest-side, #0c3a22 0 78%, #2fbf6c 96%, #e9fff1 100%); animation: b3-rise 7s ease-in-out infinite alternate; }
+@keyframes b3-rise { from { transform: translateY(22%); } to { transform: translateY(-14%); } }
+.b3-pockets { position: absolute; left: 11%; right: 11%; top: 60%; height: 8.6%; display: flex; justify-content: space-between; }
+.b3-pockets b { width: 15%; border: 1px solid rgba(255, 255, 255, 0.85); }
+
+/* booth tabs and controls */
+.b3-scene[hidden] { display: none; }
+.b3-views { display: contents; }
+.b3-tabs { margin-top: 0; margin-bottom: 12px; }
+.b3[data-scene="vfa"] ~ [data-b3-for="ssg"], .b3[data-scene="ssg"] ~ [data-b3-for="vfa"], .b3:not([data-scene]) ~ [data-b3-for="vfa"] { display: none; }
+.b3-note { margin: var(--sp-5, 1.5rem) 0 0; color: var(--ink-2); font-size: var(--fs-small); }
+.b3-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.b3-bar button { min-height: 44px; padding: 0 16px; font: 600 var(--fs-small)/1 var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+.b3-bar button:hover { border-color: var(--hot); color: var(--hot); }
+.b3-bar button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.b3-bar button.is-on { background: var(--hot); border-color: var(--hot); color: #06120b; }
+.b3-bar .b3-gap { flex: 1 1 auto; }
+.b3-bar .b3-sq { width: 44px; padding: 0; font-size: 1.25rem; }
+.b3-hint { position: absolute; left: 14px; bottom: 12px; margin: 0; padding: 6px 10px; font: 500 0.8125rem/1 var(--font-body); color: #eef0e4; background: rgba(0, 0, 0, 0.55); border-radius: 999px; pointer-events: none; }
+.b3:not(.is-ready) .b3-bar, .b3:not(.is-ready) .b3-hint { display: none; }
+.b3-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 12px 24px; margin: var(--sp-5, 1.5rem) 0 0; padding: 0; list-style: none; }
+.b3-facts li { padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-small); }
+.b3-facts strong { display: block; color: var(--ink); font: 600 1.25rem/1.2 var(--font-body); }
+.b3-shows { margin: var(--sp-5, 1.5rem) 0 0; color: var(--ink); }
+.b3-shows .mono-label { display: block; margin-bottom: 4px; color: var(--hot); }
+@media (max-width: 719px) {
+  .b3-stage { aspect-ratio: 4 / 4.4; }
+  .b3-bar .b3-gap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b3-g { transition: none; }
+  .b3-led i { animation: none; }
+}
