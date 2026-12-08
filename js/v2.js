@@ -11,15 +11,25 @@
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   function el(tag, cls, text) { var e = d.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  /* ---------- Theme: ?theme=green|black, or the footer button. Not stored. ---------- */
+  /* ---------- Theme: ?theme=<name>, or the footer button. Not stored.
+     v7 (8 Dec 2026): three more palettes (amber, midnight, ember), each with a second highlight colour. ?palettes=1 shows a picker for comparing them. ---------- */
   var themeBtn = $("#theme-toggle");
+  var THEMES = [["black", "Black + green", "#0A0D0B"], ["amber", "Green + amber", "#0A0D0B"], ["midnight-gold", "Midnight: cyan + gold", "#0A1020"], ["midnight-coral", "Midnight: cyan + coral", "#0A1020"], ["midnight-pink", "Midnight: cyan + pink", "#0A1020"], ["midnight-violet", "Midnight: cyan + violet", "#0A1020"], ["midnight", "Midnight: cyan + lime", "#0A1020"], ["ember", "Ember: coral + gold", "#120C0A"], ["green", "Deep green + lime", "#0B2A1C"]];
+  function themeIndex(t) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === t) return i; return 2; }
   function setTheme(t) {
-    if (t === "green") root.setAttribute("data-theme", "green"); else root.removeAttribute("data-theme");
-    if (themeBtn) themeBtn.textContent = "Colours: " + (t === "green" ? "green" : "black") + ". Switch";
-    var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "green" ? "#0B2A1C" : "#0A0D0B");
+    var th = THEMES[themeIndex(t)];
+    if (th[0] === "black") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", th[0]);
+    if (themeBtn) themeBtn.textContent = "Colours: " + th[1] + ". Switch";
+    var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", th[2]);
+    $$(".pal-pick button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pal") === th[0] ? "true" : "false"); });
   }
-  setTheme(qs.get("theme") === "green" ? "green" : "black");
-  if (themeBtn) themeBtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "green" ? "black" : "green"); });
+  if (qs.get("palettes") === "1") {
+    var pp = el("div", "pal-pick"); pp.setAttribute("role", "group"); pp.setAttribute("aria-label", "Colour palette");
+    THEMES.forEach(function (th) { var b = el("button", "", th[1]); b.type = "button"; b.setAttribute("data-pal", th[0]); b.addEventListener("click", function () { setTheme(th[0]); }); pp.appendChild(b); });
+    d.body.appendChild(pp);
+  }
+  setTheme(qs.get("theme") || "midnight-gold");   // default since 8 Dec 2026: Harsh picked midnight cyan + gold
+  if (themeBtn) themeBtn.addEventListener("click", function () { setTheme(THEMES[(themeIndex(root.getAttribute("data-theme") || "black") + 1) % THEMES.length][0]); });
 
   /* ---------- Trailer ---------- */
   var CARDS = [
@@ -42,6 +52,8 @@
       root.classList.remove("trailer-on");
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
       w.dispatchEvent(new Event("resize"));
+      var hashEl = w.location.hash.length > 1 && d.getElementById(decodeURIComponent(w.location.hash.slice(1)));
+      if (hashEl) hashEl.scrollIntoView({ behavior: "instant", block: "start" });   /* reloaded on a section link: go there after the trailer */
     }
     if (fast) { t.classList.add("is-shut"); w.setTimeout(function () { t.classList.add("is-open"); w.setTimeout(gone, 720); }, 30); return; }
     t.classList.add("is-shut");                                   /* shutter closes over the last card */
@@ -250,7 +262,9 @@
 
   /* ---------- Work cards pinned: vertical scroll moves the row sideways. Word band drifts. ---------- */
   var picks = $("#picks"), pRow = picks && $(".picks-row", picks), header = $("#site-header"), band = $("#wordwall");
-  var pinMQ = w.matchMedia ? w.matchMedia("(min-width: 900px) and (min-height: 640px) and (hover: hover) and (pointer: fine)") : null;
+  /* v3 (8 Dec 2026): scroll lock switched off; the cards are a plain grid (css/v3.css). To bring it back, restore the line below.
+  var pinMQ = w.matchMedia ? w.matchMedia("(min-width: 900px) and (min-height: 640px) and (hover: hover) and (pointer: fine)") : null; */
+  var pinMQ = null;
   var pinOn = false, pinTravel = 0, pinStart = 0, fxRaf = 0;
   function headH() { return header && w.getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0; }
   function paintFx() {

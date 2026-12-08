@@ -51,7 +51,7 @@
 
   /* ---- lead score (memory only) ---- */
   var total = 0, enabled = true, used = {}, entries = [], crossed = {};
-  var THRESHOLDS = [[20, "lead"], [45, "mql"], [70, "sql"]];
+  var THRESHOLDS = [[20, "lead"], [45, "mql"], [70, "sql"]], TIME_ONLY = true;
   function status() {
     var o = total >= 70 ? ["hot", "Hot", "sql", "SQL", "Sales-qualified lead: ready for a human."]
       : total >= 45 ? ["warm", "Warm", "mql", "MQL", "Marketing-qualified lead: marketing thinks you're interested."]
@@ -62,6 +62,7 @@
   function add(points, reason, key) {
     if (!enabled) return total;
     key = key == null ? "" : String(key);
+    if (TIME_ONLY && key.indexOf("time:") !== 0 && key.indexOf("form:") !== 0) return total;   /* v10 (8 Dec 2026): Harsh asked for the score to come from time on the site */
     if (key && used[key]) return total;
     points = Math.round(Number(points));
     if (!isFinite(points)) points = 0;
@@ -140,6 +141,21 @@
     setTimeout(run, 400);
   }
   var hasIO = "IntersectionObserver" in w;
+
+  /* ---- v10: time on the page is the score. +5 for every 15 seconds the tab is in view, up to 100. ---- */
+  safe("time score", function () {
+    if (flags.flat) return;
+    var secs = 0, n = 0;
+    on("score:reset", function () { secs = 0; n = 0; });
+    setInterval(function () {
+      if (d.hidden || !enabled || n >= 20) return;
+      secs++;
+      if (secs % 15 !== 0) return;
+      n++;
+      var m = Math.floor(secs / 60), s = secs % 60;
+      add(5, (m ? m + " min " : "") + (s ? s + " s " : "") + "on the page.", "time:" + n);
+    }, 1000);
+  });
 
   /* ---- ?flat=1: open every core <details> before anything is measured ---- */
   safe("flat", function () {
@@ -305,7 +321,7 @@
       off: "No pitch at the end. Just the ways to reach me.",
       cold: "Skipped most of the funnel? Good. Buyers who know what they want usually do.",
       warm: "You've read enough to have opinions. I'd like to hear them.",
-      hot: "Your score says sales-ready. In my CRM, this is where the follow-up goes out on its own. I don't have your email, and this page isn't going to ask. Your move."
+      hot: "Your score says sales-ready. In my CRM, this is where the follow-up goes out on its own. Open your score in the header, leave your details, and I will reply."
     };
     if (box) {
       rc = { time: $('[data-rc="time"]', box), toys: $('[data-rc="toys"]', box), score: $('[data-rc="score"]', box), pipe: $('[data-rc="pipe"]', box), close: $('[data-rc="close"]', box) };

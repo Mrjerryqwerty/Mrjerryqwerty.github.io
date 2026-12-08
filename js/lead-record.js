@@ -31,31 +31,21 @@
   var NEXT = {
     visitor: ["Keep reading. Or don't. I can't follow up either way.", ""],
     lead: ["The Kytes case study, if you haven't seen it.", "#work"],
-    mql: ["Put a rupee on a leaky funnel.", "#method"],
+    mql: ["The two trade-show booths, in 3D.", "#work-booth"],
     sql: ["Talk to a human.", "#contact"]
   };
   var GATES = { 20: ["Lead", "You've shown interest."],
     45: ["MQL", "Marketing-qualified lead: marketing thinks you're interested."],
     70: ["SQL", "Sales-qualified lead: ready for a human."] };
   /* [rule, points, keys that earn it ("x:*" = any key starting "x:"), only when résumé is ready] */
-  var RULES = [
-    ["Showing up", "+5", ["visit"]],
-    ["Scrolling past the headline", "+5", ["scroll"]],
-    ["Reaching each funnel stage", "+5 each, +10 for the last", ["stage:*"]],
-    ["Taking the fast lane", "+25", ["fastlane"]],
-    ["Betting on the Kytes rebuild", "+10, or +5 for skipping the game", ["kytes:reveal"]],
-    ["Flipping Before and After", "+5", ["kytes:switch"]],
-    ["Reading the audit", "+5", ["case:audit"]],
-    ["Opening a career row", "+3 each", ["career:*"]],
-    ["Filtering the career by skill", "+2", ["filter"]],
-    ["Unsubscribing from the one nudge", "+5", ["nurture:unsub"]],
-    ["Spending a rupee on the funnel", "+5, and +10 more on the leak", ["leak:*"]],
-    ["Fixing the bad ad", "+5 to start, +10 when approved", ["adfix:*"]],
-    ["Opening a question", "+2 each", ["faq:*"]],
-    ["Reading this record", "+5", ["record:open"]],
-    ["Opening the résumé", "+15", ["resume"], true],
-    ["Starting a conversation", "+20", ["contact"]],
-    ["Leaving the tab for over a minute", "−1", ["away"]]
+  var RULES = [   /* v10: time-based scoring only */
+    ["Every 15 seconds on this page", "+5", ["time:*"]],
+    ["Telling me your name", "+10", ["form:name"]],
+    ["Telling me your company", "+10", ["form:company"]],
+    ["Leaving an email", "+15", ["form:email"]],
+    ["Pressing Submit", "+20", ["form:submit"]],
+    ["Tab in the background", "clock pauses", ["none"]],
+    ["Five minutes of reading", "100, the maximum", ["none"]]
   ];
   var LOCK_SVG = '<svg viewBox="0 0 16 18" width="13" height="15" aria-hidden="true" focusable="false"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="8" width="13" height="9" rx="2" fill="currentColor"/></svg>';
 
@@ -166,7 +156,7 @@
     closeBtn.type = "button";
     add(head, title, closeBtn);
     var body = el("div", "lr-body");
-    var sub = el("p", "lr-sub", "Scored in this tab. Nothing is stored, nothing is sent. Refresh and it's gone.");
+    var sub = el("p", "lr-sub", "Scored in this tab. Nothing leaves it unless you press Submit. Refresh and it's gone.");
     sub.id = "lr-sub";
     add(dlg, head, add(body, sub));
 
@@ -177,7 +167,23 @@
       add(dl, add(el("div", "lr-field"), el("dt", null, label), dd));
       return dd;
     };
-    ["Name", "Company", "Email"].forEach(function (l) { field(l).appendChild(el("span", "lr-empty", "didn't ask")); });
+    /* v11 (8 Dec 2026): the three blanks are now fields the visitor can fill. Each one scores; Submit saves and opens their mail app. */
+    var inputs = {}, EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var FIELDS = [["name", "Name", "text", "name", "Your name", 10, "Told me your name."],
+      ["company", "Company", "text", "organization", "Where you work", 10, "Told me your company."],
+      ["email", "Email", "email", "email", "you@company.com", 15, "Left an email I can reply to."]];
+    var fieldOk = function (f) {
+      var v = inputs[f[0]].value.replace(/^\s+|\s+$/g, "");
+      return f[0] === "email" ? EMAIL_RE.test(v) : v.length >= 2;
+    };
+    FIELDS.forEach(function (f) {
+      var inp = el("input", "lr-input");
+      inp.type = f[2]; inp.name = f[0]; inp.id = "lr-in-" + f[0]; inp.autocomplete = f[3]; inp.placeholder = f[4]; inp.maxLength = 120;
+      inp.setAttribute("aria-label", f[1]);
+      inp.addEventListener("input", function () { if (fieldOk(f)) score(f[5], f[6], "form:" + f[0]); });
+      field(f[1]).appendChild(inp);
+      inputs[f[0]] = inp;
+    });
     var fScore = field("Score", "lr-score"), fTemp = field("Temperature"), fStage = field("Stage"),
       fPos = field("Funnel position"), fNext = field("Next step");
     var swatch = hide(el("span", "lr-swatch")), tempText = d.createTextNode("");
@@ -187,8 +193,34 @@
     var sales = el("div", "lr-sales");
     var goContact = el("a", "link", "Go to contact");
     goContact.href = "#contact";
-    add(sales, el("p", null, "Sales-ready. In my CRM, this is where the follow-up goes out on its own. I don't have your email, and this page isn't going to ask. Your move."), add(el("p"), goContact));
-    add(body, dl, offLine, sales);
+    add(sales, el("p", null, "Sales-ready. In my CRM, this is where the follow-up goes out on its own. Leave your details above and I will reply."), add(el("p"), goContact));
+    var sendBox = el("div", "lr-send"), sendBtn = el("button", "btn btn--primary", "Submit"), sendMsg = el("p", "lr-send-msg");
+    sendBtn.type = "button";
+    sendMsg.setAttribute("role", "status");
+    add(sendBox, el("p", "lr-consent", "Filling these in raises your score. Press Submit and your name, company, email and score go to Harsh so he can reply. Nothing else is collected."), sendBtn, sendMsg);
+    sendBtn.addEventListener("click", function () {
+      var val = function (k) { return inputs[k].value.replace(/^\s+|\s+$/g, ""); };
+      if (!EMAIL_RE.test(val("email"))) { sendMsg.textContent = "Add an email so I can reply."; inputs.email.focus(); return; }
+      score(20, "Submitted your details.", "form:submit");
+      var s = st(), cfg = w.HK_LEADS || {}, who = val("name") || "A visitor", co = val("company");
+      var row = { name: val("name"), company: co, email: val("email"), score: s.score, stage: s.stageLabel, page: w.location.pathname };
+      var mail = "mailto:" + (cfg.to || "hkanojiya007@gmail.com") + "?subject=" + encodeURIComponent("Enquiry from " + who + (co ? ", " + co : "")) +
+        "&body=" + encodeURIComponent("Hi Harsh,\n\nI was on your portfolio and would like to talk.\n\nName: " + row.name + "\nCompany: " + row.company + "\nEmail: " + row.email + "\n\n");
+      var opened = "Your email app should have opened with a note to me. Send it and I will reply.";
+      if (cfg.url && cfg.key && w.fetch) {
+        sendBtn.disabled = true; sendMsg.textContent = "Saving…";
+        w.fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/" + (cfg.table || "leads"), {
+          method: "POST", keepalive: true,
+          headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key, Prefer: "return=minimal" },
+          body: JSON.stringify(row)
+        }).then(function (r) {
+          sendMsg.textContent = r.ok ? "Saved. " + opened : "That did not save, but " + opened.charAt(0).toLowerCase() + opened.slice(1);
+          sendBtn.disabled = false; if (r.ok) sendBtn.textContent = "Sent";
+        }).catch(function () { sendMsg.textContent = "That did not save, but " + opened.charAt(0).toLowerCase() + opened.slice(1); sendBtn.disabled = false; });
+      } else { sendMsg.textContent = opened; }
+      w.location.href = mail;
+    });
+    add(body, dl, sendBox, offLine, sales);
 
     var block = function (id, heading) {
       var b = el("div", "lr-sec lr-sec--" + id), h = el("h3", "lr-h3", heading);
