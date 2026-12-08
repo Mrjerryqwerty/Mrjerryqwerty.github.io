@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en-IN" data-resume="ready">
+<html lang="en-IN" data-resume="ready" data-theme="midnight-gold">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harsh Kanojiya · B2B marketer focused on pipeline, not impressions</title>
   <meta name="description" content="Harsh Kanojiya is a B2B marketer in Mumbai focused on pipeline, not impressions. Demand generation, paid media, marketing automation, and creative he builds himself.">
   <meta name="author" content="Harsh Kanojiya">
-  <meta name="theme-color" content="#0A0D0B">
+  <meta name="theme-color" content="#0A1020">
   <meta name="color-scheme" content="light">
   <meta property="og:title" content="Harsh Kanojiya · Pipeline, not impressions">
   <meta property="og:description" content="B2B marketer in Mumbai. This portfolio scores you like a lead while you read. In the open, in your browser, and nowhere else.">
@@ -49,13 +49,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>
-/* Trailer: hold the page black until js/v2.js starts it. Skipped on reload, back/forward, deep links,
+/* Trailer: hold the page black until js/v2.js starts it. Plays on every load, reload, back/forward and section link (Harsh, 8 Dec 2026). Skipped only for
    reduced motion and ?flat=1. If the script never arrives, the page shows itself after 3 seconds. */
 (function (d, w) {
   try {
     var q = new URLSearchParams(w.location.search), nav = (w.performance.getEntriesByType && w.performance.getEntriesByType("navigation")[0]) || {};
     var reduce = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var play = q.get("trailer") === "1" || (q.get("trailer") !== "0" && q.get("flat") !== "1" && !reduce && !w.location.hash && nav.type !== "reload" && nav.type !== "back_forward");
+    var play = q.get("trailer") === "1" || (q.get("trailer") !== "0" && q.get("flat") !== "1" && !reduce);
     if (play) {
       d.documentElement.classList.add("trailer-pending");
       w.setTimeout(function () { if (!w.__trailerStarted) d.documentElement.classList.remove("trailer-pending"); }, 3000);
@@ -71,6 +71,8 @@
   <link rel="stylesheet" href="css/ad-fixer.css">
   <link rel="stylesheet" href="css/work-samples.css">
   <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/v3.css">
+  <link rel="stylesheet" href="css/booth.css">
 </head>
 <!-- data-trailer-video: put a short muted clip here (for example assets/trailer.mp4) and it plays behind the trailer cards. Empty = type-only trailer. -->
 <body data-trailer-video="">
@@ -92,11 +94,11 @@
     <a class="wordmark" href="#top"><span class="wm-mark" aria-hidden="true"></span><span class="wm-name">Harsh Kanojiya</span></a>
     <nav id="site-nav" aria-label="Sections">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#career">Career</a></li>
-        <li><a href="#method">How I work</a></li>
+        <li><a href="#picks">Work</a></li>
+        <li><a href="#proof">Results</a></li>
+        <li><a href="#career">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#faq">Questions</a></li>
       </ul>
     </nav>
     <div id="lead-record-mount" class="mount" data-module="lead-record">
@@ -114,6 +116,7 @@
     <p class="rail-now mono-label js-only" aria-hidden="true">Stage 1 of 5 · Awareness</p>
   </nav>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="fl-star" viewBox="-1 -1 2 2"><polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"/></symbol></svg><!-- v6: star shape reused by the small flags in #proof -->
   <main id="main">
 
     <!-- 1. Hero -->
@@ -132,12 +135,12 @@
         <div class="hero-copy hero-body">
           <p class="hero-role">Senior Deputy Manager – Marketing at Nutriventia. Mumbai.</p>
           <p class="hero-intro">I'm Harsh. I do B2B demand generation, and I spent two years as a graphic designer, so I build my own creative.</p>
-          <p class="hero-scoring js-only">This page scores you like a lead while you read. In the open, in your browser, and nowhere else. <button type="button" class="btn btn--text" data-open-record>Why this score?</button></p>
+          <p class="hero-scoring js-only">This page scores you like a lead: +5 for every 15 seconds you stay. Nothing is sent unless you submit your details. <button type="button" class="btn btn--text" data-open-record>Why this score?</button></p>
           <p class="hero-scoring no-js-only">With scripts on, this page scores you like a lead while you read. They're off, so nobody's counting.</p>
           <div class="hero-actions">
             <div class="hero-cta">
-              <a class="btn btn--primary" href="#work">See the work</a>
-              <a class="btn" href="#contact">Let's talk</a>
+              <a class="btn btn--primary" href="#picks">See the work</a>
+              <a class="btn" href="assets/Harsh-Kanojiya-Resume.pdf" target="_blank" rel="noopener" type="application/pdf" data-resume-link>Résumé (PDF)<span class="sr-only"> (opens in a new tab)</span></a><!-- v3: was "Let's talk", which the header already has -->
             </div>
             <p class="hero-links">
               <a class="link" href="mailto:hkanojiya007@gmail.com?subject=Hello%20from%20your%20portfolio" data-contact="email">hkanojiya007@gmail.com</a>
@@ -211,6 +214,7 @@
     <section id="person" data-stage="1" aria-labelledby="person-title">
       <div class="wrap person-grid">
         <div class="person-pin">
+          <p class="mono-label v4-kicker">What I do</p>
           <h2 id="person-title" class="person-h">I find where the money leaks.</h2>
           <p class="person-p">I audit the funnel before I touch the creative. I've rebuilt a ₹7&nbsp;lakh campaign as seven short videos, found a cost per lead four times the reported one, and I make my own ads. Start from the funnel, not the channel.</p>
           <a class="bracket-link" href="#contact">Put me on the brief</a>
@@ -282,7 +286,7 @@
     <!-- 2b. Tilted work cards: an index of the work, each card jumps to its story (v2) -->
     <section id="picks" data-stage="2" aria-labelledby="picks-title">
       <div class="picks-stage">
-      <div class="wrap"><h2 id="picks-title" class="picks-h">Work I'd defend in a budget meeting.</h2></div>
+      <div class="wrap"><p class="mono-label v4-kicker">Selected work</p><h2 id="picks-title" class="picks-h">Eight projects, one result each.</h2></div>
       <div class="picks-scroller" role="region" aria-label="Selected work. Scroll sideways for more." tabindex="0">
         <ol class="picks-row">
           <li><a class="pick" href="#work" style="--tilt:-4deg">
@@ -327,6 +331,12 @@
             <strong class="pick-big"><em>499K</em> views on one reel.</strong>
             <span class="pick-cap">13K followers on Instagram · 1.19K subscribers on YouTube</span>
           </a></li>
+          <li><a class="pick" href="#work-booth" style="--tilt:3deg">
+            <span class="pick-n">08 · Nutriventia · booths</span>
+            <span class="pick-img"><img src="assets/work/booth-vitafoods-render-01.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="" style="object-position:50% 55%"></span>
+            <strong class="pick-big"><em>Two</em> trade-show booths, designed in 3D.</strong>
+            <span class="pick-cap">SupplySide Global, Las Vegas · Vitafoods Asia, Bangkok. Pictured: the Vitafoods render</span>
+          </a></li>
         </ol>
       </div>
       <p class="picks-hint mono-label" aria-hidden="true"><span class="hint-side">Scroll sideways</span><span class="hint-pin">Keep scrolling</span> · each card opens its story</p>
@@ -339,7 +349,7 @@
         <div class="sec-head reveal">
           <p class="tag sec-tag">Stage 2 of 5 · Interest</p>
           <h2 id="work-title" class="h2">
-            <span class="h2-plain">Work<span class="sr-only">:</span></span>
+            <span class="h2-plain">Case study 1 · Kytes<span class="sr-only">:</span></span>
             <span class="h2-line">₹7&nbsp;lakh, seven videos, one first lead.</span>
           </h2>
         </div>
@@ -352,7 +362,7 @@
           </div>
         </div>
 
-        <h3 class="h3 mount-title">The rebuild, playable.</h3>
+        <h3 class="h3 sub-title">Before and after</h3>
         <div id="kytes-rebuild-mount" class="mount" data-module="kytes-rebuild">
           <figure class="mount-fallback">
             <table>
@@ -377,8 +387,8 @@
           <li class="reveal" data-d="2"><span class="step-n" aria-hidden="true">03</span><p><strong>New story.</strong> The narratives were built around named industry problems instead of feature lists.</p></li>
         </ol>
 
-        <h3 class="h3 sub-title">The named problems</h3>
-        <ul class="problems">
+        <h3 class="h3 sub-title x-off">The named problems</h3>
+        <ul class="problems x-off">
           <li class="card"><span class="mono-label">Problem, not feature</span> <span class="problem-name">First-to-file timelines</span></li>
           <li class="card"><span class="mono-label">Problem, not feature</span> <span class="problem-name">CMC dossier readiness</span></li>
           <li class="card"><span class="mono-label">Problem, not feature</span> <span class="problem-name">CDMO and CRO project control</span></li>
@@ -430,11 +440,8 @@
             <li class="card"><span class="num">4×</span> <span class="proof-lab">the reported cost per lead</span></li>
           </ul>
 
-          <div class="motion">
-            <div class="motion-head">
-              <h4 class="h3">In motion now</h4>
-              <p class="mono-label">Audits, plans and builds. Results so far are in the data wall. The US ad campaign has no results yet.</p>
-            </div>
+          <details class="motion fold"><!-- v3: folded -->
+            <summary><span><span class="h3">In motion now: five current projects</span><span class="fold-sub">Audits, plans and builds. Results so far are in the data wall. The US ad campaign has no results yet.</span></span><span class="plus" aria-hidden="true"></span></summary>
             <ul class="motion-list">
               <li><strong>Ashwanova, US lead generation.</strong> <span>A LinkedIn campaign for sports-nutrition brands and contract manufacturers, with a new peer-reviewed clinical trial gated behind a work-email form. An account list of about 61,000 decision makers, tested against a cost-capped control audience. 25 ad variants. ₹1.24&nbsp;lakh budget.</span></li>
               <li><strong>SupplySide Global 2026, Las Vegas.</strong> <span>Ran pre-show demand generation: Zoho CRM target lists, LinkedIn boosts, HeyReach outreach and a four-touch email sequence to book booth meetings. Plus the RSVP invite for the evening event and a booth quiz app that captured visitor registrations.</span></li>
@@ -442,7 +449,41 @@
               <li><strong><abbr title="search engine optimisation">SEO</abbr> and <abbr title="answer engine optimisation">AEO</abbr>.</strong> <span>A website audit: 21 pages, 15 without meta descriptions, 10 without an H1. A 35-topic US blog keyword plan and a 42-keyword US Google Ads search plan.</span></li>
               <li><strong>Positioning and spend.</strong> <span>A SWOT recommending a move from ingredient catalogue to delivery-technology partner. A list of 50+ US trade-media editors. And advice against a €3,000 directory membership that offered no SEO value.</span></li>
             </ul>
+          </details>
+        </article>
+
+        <!-- Booth 3D (8 Dec 2026). Harsh said he designed this trade-show booth and supplied the graphics layout PDF. The model is built from his wall artwork at the PDF's dimensions; the fabricator's name, logo and renders are not shown. Local only until he says to publish. -->
+        <article id="work-booth" class="audit booth" aria-labelledby="booth-title">
+          <p class="mono-label work-context">Work samples · Nutriventia · Trade-show booths · 2026</p>
+          <h3 id="booth-title" class="audit-title">Two trade-show booths I designed, in 3D.</h3>
+          <p class="standfirst">Every wall below is my artwork. Pick a booth, then drag to look around.</p>
+          <div id="booth3d" class="b3">
+            <div class="b3-bar b3-tabs" role="group" aria-label="Choose a booth">
+              <button type="button" data-b3-scene="ssg" class="is-on" aria-pressed="true">SupplySide Global · Las Vegas</button>
+              <button type="button" data-b3-scene="vfa" aria-pressed="false">Vitafoods Asia · Bangkok</button>
+            </div>
+            <div class="b3-stage" tabindex="0" role="img" aria-label="Rotating 3D model of the Nutriventia stand: a 6 by 9 metre island with dark space-themed graphic walls, a front desk, a merchandise corner with an LED wall, a café counter, meeting tables with white chairs, and a round white logo ring hanging above. Use the arrow keys to turn it.">
+              <div class="b3-world"></div>
+              <p class="b3-hint" aria-hidden="true">Drag to rotate</p>
+              <noscript><p style="position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:1rem;text-align:center;color:#eef0e4">The 3D model needs JavaScript.</p></noscript>
+            </div>
+            <div class="b3-bar" role="group" aria-label="Booth views">
+              <span class="b3-views"></span>
+              <span class="b3-gap"></span>
+              <button type="button" data-b3="out" class="b3-sq" aria-label="Zoom out">−</button>
+              <button type="button" data-b3="in" class="b3-sq" aria-label="Zoom in">+</button>
+              <button type="button" data-b3="play" aria-pressed="true">Pause</button>
+            </div>
           </div>
+          <ul class="b3-facts" data-b3-for="ssg">
+            <li><strong>6 × 9 m</strong> island stand</li>
+            <li><strong>3.5 m</strong> graphic walls</li>
+            <li><strong>3 m</strong> hanging logo ring</li>
+            <li><strong>4 zones</strong> front desk, merch corner, meeting tables, café</li>
+          </ul>
+          <p class="b3-note" data-b3-for="vfa">Vitafoods Asia 2026, Bangkok, 2–4 September. An L-shaped stand: one long graphic wall, a stats panel and six product circles. Rebuilt from my render, so sizes are approximate.</p>
+          <!-- 8 Dec 2026: Harsh said he worked on SSG 2026 and Vitafoods Asia. Dates and cities are the organisers' public ones. His role at Vitafoods Asia is not stated here because he has not said what it was. -->
+          <p class="b3-shows"><span class="mono-label">Trade shows I worked on at Nutriventia in 2026</span> Vitafoods Asia, Bangkok, 2–4 September · SupplySide Global, Las Vegas, 28–30 October</p>
         </article>
 
         <!-- Work samples: SimpleWorks. On 3 Dec 2026 Harsh said he made every post on the SimpleWorks LinkedIn page during his time there, and approved showing the Shining Star award. Graphics captured from the public page; dates are the post dates. -->
@@ -480,11 +521,11 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 id="proof-title" class="h2">
-            <span class="h2-plain">The data<span class="sr-only">:</span></span>
-            <span class="h2-line">Every number, in one place.</span>
+            <span class="h2-plain">Results<span class="sr-only">:</span></span>
+            <span class="h2-line">The numbers, by company.</span>
           </h2>
         </div>
-        <p class="proof-intro">No adjectives in this section. Each figure names the company it came from.</p>
+        <p class="proof-intro">Each figure names the company it came from.</p>
 
         <ul class="wall" id="wall-list">
           <li class="wall-top"><span class="wall-n" data-count="44" data-prefix="−" data-suffix="%">−44%</span><span class="wall-l">CPM in week one</span><span class="wall-s">Kytes · LinkedIn Ads</span></li>
@@ -561,7 +602,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 01</span> <span>South Asia</span></p>
             <div class="market-body">
-              <p class="market-name">India</p>
+              <p class="market-name"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Flag of India"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><g fill="none" stroke="#000080"><circle cx="30" cy="20" r="5" stroke-width="0.9"/><g stroke-width="0.45"><line x1="25" y1="20" x2="35" y2="20"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(15 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(30 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(45 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(60 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(75 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(90 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(105 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(120 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(135 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(150 30 20)"/><line x1="25" y1="20" x2="35" y2="20" transform="rotate(165 30 20)"/></g></g></svg><span>India</span></p>
               <p class="market-for">Kytes · Youthbeat · OPPO India · Lemon Tree Hotels</p>
               <ul class="market-list">
                 <li>Rebuilt a ₹7 lakh LinkedIn Ads campaign for pharma buyers: generics companies, CDMOs and CROs. <strong>−44% CPM, −32% CPC</strong>, the account's first inbound lead.</li>
@@ -573,7 +614,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 02</span> <span>Middle East</span></p>
             <div class="market-body">
-              <p class="market-name">UAE</p>
+              <p class="market-name"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the United Arab Emirates"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#009739"/><rect y="26.66" width="60" height="13.34" fill="#000"/><rect width="15" height="40" fill="#EF3340"/></svg><span>UAE</span></p>
               <p class="market-for">SimpleWorks · B2B technology services</p>
               <ul class="market-list">
                 <li>SEO, AEO and geo-targeted campaigns for the UAE market.</li>
@@ -585,7 +626,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 03</span> <span>Asia-Pacific</span></p>
             <div class="market-body">
-              <p class="market-name">Philippines and Singapore</p>
+              <p class="market-name"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the Philippines"><rect width="60" height="20" fill="#0038A8"/><rect y="20" width="60" height="20" fill="#CE1126"/><polygon points="0,0 34.6,20 0,40" fill="#fff"/><circle cx="11.5" cy="20" r="3.6" fill="#FCD116"/><g stroke="#FCD116" stroke-width="1.2"><line x1="16.1" y1="20" x2="18.5" y2="20"/><line x1="6.9" y1="20" x2="4.5" y2="20"/><line x1="11.5" y1="15.4" x2="11.5" y2="13"/><line x1="11.5" y1="24.6" x2="11.5" y2="27"/><line x1="14.75" y1="16.75" x2="16.45" y2="15.05"/><line x1="8.25" y1="16.75" x2="6.55" y2="15.05"/><line x1="14.75" y1="23.25" x2="16.45" y2="24.95"/><line x1="8.25" y1="23.25" x2="6.55" y2="24.95"/></g><g fill="#FCD116"><use href="#fl-star" x="1.8" y="2.6" width="3.2" height="3.2"/><use href="#fl-star" x="1.8" y="34.2" width="3.2" height="3.2"/><use href="#fl-star" x="27.4" y="18.4" width="3.2" height="3.2"/></g></svg><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Flag of Singapore"><rect width="60" height="40" fill="#fff"/><rect width="60" height="20" fill="#EE2536"/><circle cx="13" cy="10" r="6.5" fill="#fff"/><circle cx="15.6" cy="10" r="6" fill="#EE2536"/><g fill="#fff"><use href="#fl-star" x="17.8" y="5.4" width="2.4" height="2.4"/><use href="#fl-star" x="21.03" y="7.75" width="2.4" height="2.4"/><use href="#fl-star" x="19.8" y="11.55" width="2.4" height="2.4"/><use href="#fl-star" x="15.8" y="11.55" width="2.4" height="2.4"/><use href="#fl-star" x="14.57" y="7.75" width="2.4" height="2.4"/></g></svg><span>Philippines and Singapore</span></p>
               <p class="market-for">SimpleWorks · B2B technology services</p>
               <ul class="market-list">
                 <li>Geo-targeted campaigns, SEO and AEO for both markets.</li>
@@ -596,7 +637,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 04</span> <span>North America</span></p>
             <div class="market-body">
-              <p class="market-name">United States</p>
+              <p class="market-name"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the United States"><defs><pattern id="fl-us" width="4" height="4.3" patternUnits="userSpaceOnUse"><circle cx="2" cy="2.15" r="0.75" fill="#fff"/></pattern></defs><rect width="60" height="40" fill="#B22234"/><g fill="#fff"><rect y="3.08" width="60" height="3.08"/><rect y="9.23" width="60" height="3.08"/><rect y="15.38" width="60" height="3.08"/><rect y="21.54" width="60" height="3.08"/><rect y="27.69" width="60" height="3.08"/><rect y="33.85" width="60" height="3.08"/></g><rect width="24" height="21.54" fill="#3C3B6E"/><rect width="24" height="21.5" fill="url(#fl-us)"/></svg><span>United States</span></p>
               <p class="market-for">Nutriventia · B2B nutraceutical ingredients</p>
               <ul class="market-list">
                 <li>A LinkedIn campaign for sports-nutrition brands and contract manufacturers: about <strong>61,000</strong> decision makers, <strong>25</strong> ad variants.</li>
@@ -609,7 +650,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 05</span> <span>Europe and Africa</span></p>
             <div class="market-body">
-              <p class="market-name">Europe and Africa</p>
+              <p class="market-name"><svg class="flag flag--globe" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="7" ry="16"/><path d="M4 20H36M6.5 11.5H33.5M6.5 28.5H33.5"/></g></svg><span>Europe and Africa</span></p>
               <p class="market-for">Nutriventia · email</p>
               <ul class="market-list">
                 <li>White-paper email to 597 contacts: <strong>25.6%</strong> open rate.</li>
@@ -620,7 +661,7 @@
           <li class="card market">
             <p class="market-bar"><span>Region 06</span> <span>Latin America</span></p>
             <div class="market-body">
-              <p class="market-name">Latin America</p>
+              <p class="market-name"><svg class="flag flag--globe" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="7" ry="16"/><path d="M4 20H36M6.5 11.5H33.5M6.5 28.5H33.5"/></g></svg><span>Latin America</span></p>
               <p class="market-for">Nutriventia · email</p>
               <ul class="market-list">
                 <li>A small list of 66 contacts, and the best rates of the four regions: <strong>33.9%</strong> open, 9.5% click-to-open.</li>
@@ -642,6 +683,8 @@
           </h2>
         </div>
         <p class="proof-intro">The wall above is what happened. This is the scorecard I set at the start of a quarter: the range I call healthy for each metric. Targets, not results.</p>
+        <details class="fold"><!-- v3: folded -->
+        <summary><span>Open the six scorecards<span class="fold-sub">SEO, AI answers, Google Ads, Meta Ads, LinkedIn Ads, automation and CRM</span></span><span class="plus" aria-hidden="true"></span></summary>
         <ul class="targets">
           <li class="card target">
             <p class="market-bar"><span>01</span> <span>SEO</span></p>
@@ -715,6 +758,7 @@
           </li>
         </ul>
         <p class="mono-label proof-note"><abbr title="marketing-qualified lead">MQL</abbr> and <abbr title="sales-qualified lead">SQL</abbr>: marketing-qualified and sales-qualified lead. Ranges move with the industry and the deal size.</p>
+        </details>
       </div>
     </section>
 
@@ -724,11 +768,11 @@
         <div class="sec-head reveal">
           <p class="tag sec-tag">Stage 3 of 5 · Consideration</p>
           <h2 id="career-title" class="h2">
-            <span class="h2-plain">Career<span class="sr-only">:</span></span>
-            <span class="h2-line">From hotel promos to B2B pipeline.</span>
+            <span class="h2-plain">Experience<span class="sr-only">:</span></span>
+            <span class="h2-line">Six roles since 2020.</span>
           </h2>
         </div>
-        <p class="sec-intro">Titles and dates are exact. Every row shows its headline; open one for the rest.</p>
+        <p class="sec-intro">Newest first. Open a row for the details.</p>
 
         <div class="career-tools js-only">
           <div class="chips" role="group" aria-label="Filter the career by skill">
@@ -756,7 +800,7 @@
                 <span class="plus" aria-hidden="true"></span><span class="sr-only">Details</span>
               </summary>
               <div class="role-body">
-                <p>B2B demand generation for clinically studied nutraceutical ingredients sold to supplement brands, US-led. LinkedIn and search campaigns, trade-show marketing (SupplySide Global 2026, Las Vegas), <abbr title="search engine optimisation">SEO</abbr> and <abbr title="answer engine optimisation">AEO</abbr>, lead scoring and nurture, and the content calendar.</p>
+                <p>B2B demand generation for clinically studied nutraceutical ingredients sold to supplement brands, US-led. LinkedIn and search campaigns, trade-show marketing (SupplySide Global 2026, Las Vegas, and Vitafoods Asia 2026, Bangkok), <abbr title="search engine optimisation">SEO</abbr> and <abbr title="answer engine optimisation">AEO</abbr>, lead scoring and nurture, and the content calendar.</p>
                 <p>Audited six years of LinkedIn Ads (15 campaigns, ₹4.91&nbsp;lakh). Only 24% of leads carried a work email, so the real cost per sales-ready lead was ₹21,883. Results so far are in the data wall. The US ad campaign has no results yet, so none are here.</p>
                 <p><a class="link" href="#work-audit">Read the case study</a></p>
               </div>
@@ -881,7 +925,7 @@
           <p class="tag sec-tag">Stage 4 of 5 · Evaluation</p>
           <h2 id="method-title" class="h2">
             <span class="h2-plain">How I work<span class="sr-only">:</span></span>
-            <span class="h2-line">In five corrections.</span>
+            <span class="h2-line">Five rules I work by.</span>
           </h2>
         </div>
 
@@ -913,13 +957,13 @@
           </li>
         </ol>
 
-        <figure class="pull reveal">
+        <figure class="pull reveal x-off">
           <blockquote><p>“Good media buying isn’t about being louder. It’s about standing in the right place before the moment arrives.”</p></blockquote>
           <figcaption class="mono-label">Harsh, on media buying</figcaption>
         </figure>
 
-        <h3 class="h3 mount-title">Correction one, playable: find the leak.</h3>
-        <div id="find-the-leak-mount" class="mount" data-module="find-the-leak">
+        <h3 class="h3 mount-title x-off">Correction one, playable: find the leak.</h3>
+        <div id="find-the-leak-mount" class="mount x-off" data-module="find-the-leak">
           <div class="mount-fallback">
             <p><strong>Where does the next rupee go?</strong> Made-up numbers, real method.</p>
             <p>100 imaginary buyers reach the page. 80 start the form. 16 finish it. 8 get a follow-up in time. That is 8 conversations.</p>
@@ -963,7 +1007,7 @@
 
           <div class="skills-col">
             <h3 class="h3">Tools</h3>
-            <p class="mono-label tools-sub">Integrations. All connected (to me, not to this page).</p>
+            
             <div class="tool-groups">
               <div class="tool-group">
                 <h4 class="tool-head">Find buyers:</h4>
@@ -1021,9 +1065,9 @@
           </div>
         </div>
 
-        <h3 class="h3 mount-title">The design half, playable: fix this ad.</h3>
-        <p class="mount-lead">I spent two years as a graphic designer. Here's a bad ad. You have five controls.</p>
-        <div id="ad-fixer-mount" class="mount" data-module="ad-fixer">
+        <h3 class="h3 mount-title x-off">The design half, playable: fix this ad.</h3>
+        <p class="mount-lead x-off">I spent two years as a graphic designer. Here's a bad ad. You have five controls.</p>
+        <div id="ad-fixer-mount" class="mount x-off" data-module="ad-fixer">
           <div class="mount-fallback">
             <p><strong>Fix this ad</strong> needs JavaScript. The short version:</p>
             <ol>
@@ -1035,7 +1079,7 @@
             </ol>
           </div>
         </div>
-        <p class="mount-after">The point: campaigns ship with creative I make in Figma and Adobe Suite.</p>
+        <p class="mount-after x-off">The point: campaigns ship with creative I make in Figma and Adobe Suite.</p>
       </div>
     </section>
 
@@ -1046,32 +1090,32 @@
           <div class="sec-head reveal">
             <h2 id="about-title" class="h2">
               <span class="h2-plain">About<span class="sr-only">:</span></span>
-              <span class="h2-line">Fair’s fair. <span class="nb">Here’s my record.</span></span>
+              <span class="h2-line">The person behind the work.</span>
             </h2>
           </div>
-          <p class="sec-intro">I've been scoring you this whole time. Seems fair you get to read mine.</p>
+          
         </div>
         <div class="card about-card reveal">
-          <p class="about-file">harsh_kanojiya_FINAL_final_v2</p>
+          
           <dl class="about-fields">
             <div><dt>Name</dt><dd>Harsh Kanojiya</dd></div>
             <div><dt>Location</dt><dd>Mumbai, India</dd></div>
-            <div><dt>Running since</dt><dd>January 2020. Nearly seven years in marketing and design.</dd></div>
-            <div><dt>Lifecycle stage</dt><dd>Learning phase. MBA in Marketing, <span class="nb">2025–2027</span>.</dd></div>
-            <div><dt>Origin</dt><dd>Hotel marketing, then two years of graphic design. Still builds his own creative.</dd></div>
-            <div data-confirm="personal"><dt>Side channel</dt><dd>Content creator for about four years. Invited in 2026 to speak with IIM Shillong students about that journey. <a class="link" href="#channels">See the channels</a></dd></div>
-            <div data-confirm="personal"><dt>Off-hours</dt><dd>Mountaineer.</dd></div>
+            <div><dt>Experience</dt><dd>January 2020. Nearly seven years in marketing and design.</dd></div>
+            <div><dt>Studying</dt><dd>MBA in Marketing, <span class="nb">2025–2027</span>.</dd></div>
+            <div><dt>Background</dt><dd>Hotel marketing, then two years of graphic design. Still builds his own creative.</dd></div>
+            <div data-confirm="personal"><dt>Content creator</dt><dd>Content creator for about four years. Invited in 2026 to speak with IIM Shillong students about that journey. <a class="link" href="#channels">See the channels</a></dd></div>
+            <div data-confirm="personal"><dt>Outside work</dt><dd>Mountaineer.</dd></div>
             <div data-confirm="personal"><dt>Cricket</dt><dd>Best Batsman of the tournament, office league. His team did not win. The high performer in a losing project: very corporate, very relatable.</dd></div>
-            <div data-confirm="personal"><dt>Known objections</dt><dd>Has opinions about ad creative. Once said “please go back to Canva” in public. Uses Canva.</dd></div>
-            <div data-confirm="personal"><dt>Failed experiments</dt><dd>ChatGPT ads. Shared publicly. Learnings so far: none.</dd></div>
-            <div><dt>Tracking on this page</dt><dd>None. You can check.</dd></div>
+            <div data-confirm="personal"><dt>Opinions</dt><dd>Has opinions about ad creative. Once said “please go back to Canva” in public. Uses Canva.</dd></div>
+            <div data-confirm="personal"><dt>Experiments</dt><dd>ChatGPT ads. Shared publicly. Learnings so far: none.</dd></div>
+            
           </dl>
           <div class="about-attach" data-confirm="personal">
-            <p class="mono-label about-attach-label">Attachments (3)</p>
+            
             <ul class="about-photos">
-              <li><figure><img src="assets/work/harsh-kpl-trophy-01.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Harsh, in a purple bandana and a pink-and-black jersey, smiles and holds a small cricket trophy on a floodlit turf ground at night."><figcaption>best_batsman.jpg</figcaption></figure></li>
-              <li><figure><img src="assets/work/harsh-mountains-01.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Harsh sits on a rock with a backpack and a camera on a tripod over his shoulder, looking out over a misty forested mountainside with patches of snow."><figcaption>off_hours.jpg</figcaption></figure></li>
-              <li><figure><img src="assets/work/harsh-iim-shillong-01.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Harsh standing at the entrance of the IIM Shillong building, under the institute's green-and-yellow emblem, with potted flowers along the steps."><figcaption>iim_shillong_visit.jpg</figcaption></figure></li>
+              <li><figure><img src="assets/work/harsh-kpl-trophy-01.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Harsh, in a purple bandana and a pink-and-black jersey, smiles and holds a small cricket trophy on a floodlit turf ground at night."><figcaption>Best Batsman, office league</figcaption></figure></li>
+              <li><figure><img src="assets/work/harsh-mountains-01.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Harsh sits on a rock with a backpack and a camera on a tripod over his shoulder, looking out over a misty forested mountainside with patches of snow."><figcaption>In the mountains</figcaption></figure></li>
+              <li><figure><img src="assets/work/harsh-iim-shillong-01.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Harsh standing at the entrance of the IIM Shillong building, under the institute's green-and-yellow emblem, with potted flowers along the steps."><figcaption>At IIM Shillong</figcaption></figure></li>
             </ul>
           </div>
         </div>
@@ -1084,7 +1128,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 id="channels-title" class="h2">
-            <span class="h2-plain">Side channel<span class="sr-only">:</span></span>
+            <span class="h2-plain">Outside work<span class="sr-only">:</span></span>
             <span class="h2-line">My own audience, built after hours.</span>
           </h2>
         </div>
@@ -1165,16 +1209,16 @@
           <div class="sec-head reveal">
             <h2 id="faq-title" class="h2">
               <span class="h2-plain">Questions<span class="sr-only">:</span></span>
-              <span class="h2-line">Objection handling.</span>
+              <span class="h2-line">Common questions.</span>
             </h2>
           </div>
         </div>
         <div class="split-body faq-list">
-          <details id="faq-tracking">
+          <details id="faq-tracking" class="x-off">
             <summary><span>Is this site actually tracking me?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="faq-a"><p>No. The score is a few lines of JavaScript running in this tab. No analytics, no pixels, no cookies, nothing stored and nothing sent anywhere. Refresh the page and your record is gone. The only outside request this page makes is for its fonts. It's a personal site and a demo: it isn't connected to any CRM, mine or my employer's. Tracking setups are part of the day job, so I know exactly what I left out.</p></div>
           </details>
-          <details id="faq-score">
+          <details id="faq-score" class="x-off">
             <summary><span>What's a lead score, in plain words?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="faq-a">
               <p>A running total a CRM keeps for each potential buyer. Read a case study, a few points. Go quiet, lose a few. Past a certain number, someone in sales gets a nudge to call. On this page the stages are Lead at 20, <abbr title="marketing-qualified lead">MQL</abbr> at 45 (marketing-qualified lead: marketing thinks you're interested) and <abbr title="sales-qualified lead">SQL</abbr> at 70 (sales-qualified lead: ready for a human). Usually the buyer never sees the rules. Here you can read all of them.</p>
@@ -1212,23 +1256,31 @@
     <!-- 10. Contact -->
     <section id="contact" class="on-ink" data-stage="5" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
+        <!-- v16 (8 Dec 2026): scroll story. Jerry, an original drawn character, is drawn and posed by js/jerry.js. -->
+        <div class="cs-track" aria-hidden="true">
+          <div class="cs-stage">
+            <p class="cs-bubble" id="cs-bubble"></p>
+            <svg class="cs-svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax meet" focusable="false"></svg>
+          </div>
+        </div>
+        <svg class="cs-plane" id="cs-plane" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M45 3 L3 20 L19 27 L24 44 Z" fill="#FFC857" stroke="#0A1020" stroke-width="2.5" stroke-linejoin="round"/><path d="M45 3 L19 27" fill="none" stroke="#0A1020" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div class="contact-main">
           <div class="sec-head">
             <p class="tag sec-tag">Stage 5 of 5 · Handoff</p>
             <h2 id="contact-title" class="h2">
               <span class="h2-plain">Contact<span class="sr-only">:</span></span>
-              <span class="h2-line">End of funnel. This is where a human takes over.</span>
+              <span class="h2-line">Let’s talk.</span>
             </h2>
           </div>
-          <p class="contact-garnish" id="contact-garnish">No pitch at the end. Just the ways to reach me.</p>
-          <p class="contact-lead">No form. Forms are where leads go to wait. Pick whichever is least effort:</p>
+          <p class="contact-garnish" id="contact-garnish">Email is the fastest way to reach me.</p>
+          
           <p class="contact-email">
             <span class="email-text" id="email-text">hkanojiya007@gmail.com</span>
             <button type="button" class="btn btn--small js-only" id="copy-email" data-contact="copy">Copy</button>
             <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
           </p>
           <div class="btn-row">
-            <a class="btn btn--marigold" href="mailto:hkanojiya007@gmail.com?subject=Hello%20from%20your%20portfolio" data-contact="email" aria-label="Hand me to a human: email Harsh">Hand me to a human</a>
+            <a class="btn btn--marigold" href="mailto:hkanojiya007@gmail.com?subject=Hello%20from%20your%20portfolio" data-contact="email" >Email me</a>
             <a class="btn" href="https://topmate.io/harsh_kanojiya007" target="_blank" rel="noopener noreferrer" data-contact="call">Book a call<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn" href="https://www.linkedin.com/in/harshkanojiya007" target="_blank" rel="noopener noreferrer" data-contact="linkedin">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn" href="assets/Harsh-Kanojiya-Resume.pdf" target="_blank" rel="noopener" type="application/pdf" data-resume-link>Résumé (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
@@ -1257,9 +1309,8 @@
   <footer id="site-footer" class="on-ink">
     <div class="wrap">
       <div class="footer-lines">
-        <p>No cookies. No analytics. No pixels. A marketer's website with zero tracking. It was difficult for me.</p>
-        <p>Your score lives in this tab's memory. Refresh and it's gone.</p>
-        <p>A personal site. Nothing here speaks for my employer, and the scoring isn't connected to any CRM.</p>
+        <p>No cookies, no analytics, no tracking.</p>
+        <p>A personal site. Nothing here speaks for my employer.</p>
       </div>
       <ul class="footer-links">
         <li><a class="link" href="mailto:hkanojiya007@gmail.com?subject=Hello%20from%20your%20portfolio" data-contact="email">Email</a></li>
@@ -1270,11 +1321,11 @@
       <nav aria-label="Page index">
         <ol class="foot-index">
           <li><a href="#picks"><span>Work</span> <span>01</span></a></li>
-          <li><a href="#proof"><span>The data</span> <span>02</span></a></li>
-          <li><a href="#career"><span>Career</span> <span>03</span></a></li>
+          <li><a href="#proof"><span>Results</span> <span>02</span></a></li>
+          <li><a href="#career"><span>Experience</span> <span>03</span></a></li>
           <li><a href="#method"><span>How I work</span> <span>04</span></a></li>
           <li><a href="#about"><span>About</span> <span>05</span></a></li>
-          <li><a href="#channels"><span>Side channel</span> <span>06</span></a></li>
+          <li><a href="#channels"><span>Outside work</span> <span>06</span></a></li>
           <li><a href="#faq"><span>Questions</span> <span>07</span></a></li>
           <li><a href="#contact"><span>Contact</span> <span>08</span></a></li>
         </ol>
@@ -1290,24 +1341,22 @@
   </footer>
 
   <!-- Floating envelope: opens the visitor's mail app with a ready subject line (v2) -->
-  <a id="mail-fab" class="js-only" href="mailto:hkanojiya007@gmail.com?subject=Hello%20from%20your%20portfolio" data-contact="email" aria-label="Email Harsh. Opens your mail app.">
-    <svg viewBox="0 0 120 92" aria-hidden="true" focusable="false">
-      <rect class="env-back" x="4" y="14" width="112" height="74" rx="12"/>
-      <rect class="env-letter" x="16" y="2" width="88" height="62" rx="6"/>
-      <path class="env-letter-line" d="M28 18 H76 M28 30 H92 M28 42 H64"/>
-      <path class="env-side" d="M4 30 L60 62 L4 88 Z M116 30 L60 62 L116 88 Z" />
-      <path class="env-front" d="M4 82 Q4 88 16 88 H104 Q116 88 116 82 L116 80 L60 54 L4 80 Z"/>
-      <path class="env-flap" d="M6 20 Q6 14 16 14 H104 Q114 14 114 20 L60 60 Z"/>
-      <circle class="env-seal" cx="60" cy="50" r="8"/>
-    </svg>
+  <a id="mail-fab" class="js-only" href="mailto:hkanojiya007@gmail.com?subject=Would%20love%20to%20work%20with%20you&amp;body=Hi%20Harsh%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20love%20to%20work%20with%20you.%0A%0AThis%20is%20about%3A%20a%20freelance%20project%20%2F%20a%20full-time%20role%20(keep%20the%20one%20that%20fits)%0A%0AA%20few%20details%3A%0A%0A%0AThanks%2C%0A" data-contact="email" aria-label="Email Harsh. Opens your mail app.">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 2.5L10.5 13.5"/><path d="M21.5 2.5l-7 19-4-8-8-4z"/></svg>
     <span class="mail-tip" aria-hidden="true">Write to me</span>
   </a>
 
   <script defer src="js/main.js"></script>
+  <!-- v4 (8 Dec 2026): the three playable demos and the lead score are switched off for a plainer page. Uncomment to bring them back.
   <script defer src="js/kytes-rebuild.js"></script>
-  <script defer src="js/lead-record.js"></script>
   <script defer src="js/find-the-leak.js"></script>
-  <script defer src="js/ad-fixer.js"></script>
+  <script defer src="js/ad-fixer.js"></script> -->
+  <!-- v10 (8 Dec 2026): the lead score is back at Harsh's request, scored on time spent on the page. -->
+  <script defer src="js/lead-config.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/jerry.js"></script>
+  <script defer src="js/lead-record.js"></script>
   <script defer src="js/v2.js"></script>
+  <script defer src="js/booth.js"></script>
 </body>
 </html>
