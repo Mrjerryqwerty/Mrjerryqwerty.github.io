@@ -33,6 +33,20 @@
     var fore = function (x) { return '<rect x="' + (x - 11) + '" y="276" width="22" height="56" rx="11" fill="' + u("limb") + '"/>'; };
     var cuff = function (x) { return '<rect x="' + (x - 15) + '" y="270" width="30" height="14" rx="7" fill="' + GOLD + '"/>'; };
     var sleeve = function (x) { return '<rect x="' + (x - 15) + '" y="206" width="30" height="76" rx="15" fill="' + u("check") + '"/>'; };
+    var wedges = function () {   /* eight slices in the site's own colours: cyan, navy, gold, white */
+      var cols = ["#5CCBFF", "#1E2B4A", "#FFC857", "#EEF2FA"], out = "";
+      for (var i = 0; i < 8; i++) {
+        var a0 = (i * 45 - 90) * PI / 180, a1 = ((i + 1) * 45 - 90) * PI / 180;
+        out += '<path d="M300 300 L' + (300 + 50 * Math.cos(a0)).toFixed(1) + ' ' + (300 + 50 * Math.sin(a0)).toFixed(1) +
+          ' A50 50 0 0 1 ' + (300 + 50 * Math.cos(a1)).toFixed(1) + ' ' + (300 + 50 * Math.sin(a1)).toFixed(1) + 'Z" fill="' + cols[i % 4] + '" stroke-width="2"/>';
+      }
+      return out;
+    };
+    /* a clapperboard in the right hand ("film") and an envelope in the left ("mail"); pose() keeps both upright */
+    var clapper = '<g class="j-clap" opacity="0"><rect x="224" y="330" width="48" height="32" rx="3" fill="#1E2B4A"/><path d="M231 342 h34 M231 351 h22" stroke="#EEF2FA" stroke-width="3"/>' +
+      '<g class="j-clap-top"><rect x="224" y="319" width="48" height="11" rx="2" fill="#F4F5F7"/><path d="M233 319 l-6 11 M245 319 l-6 11 M257 319 l-6 11 M269 319 l-6 11" stroke="' + OL + '" stroke-width="4"/></g></g>';
+    var envelope = '<g class="j-env" opacity="0"><rect x="130" y="330" width="44" height="30" rx="3" fill="#FFF7DF"/><path d="M132 358 l15 -13 M172 358 l-15 -13" fill="none" stroke="#C9B48A" stroke-width="2"/>' +
+      '<g class="j-env-flap"><path d="M131 331 L152 347 L173 331Z" fill="#FFE9B0"/><circle cx="152" cy="340" r="4" fill="#E24B4B" stroke="none"/></g></g>';
     return '<defs>' +
         '<radialGradient id="' + P + 'skin" cx="42%" cy="34%" r="75%"><stop offset="0" stop-color="#E7B48A"/><stop offset="0.6" stop-color="#CC9066"/><stop offset="1" stop-color="#A8693F"/></radialGradient>' +
         '<linearGradient id="' + P + 'limb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D49A6F"/><stop offset="1" stop-color="#A9693F"/></linearGradient>' +
@@ -55,6 +69,11 @@
         '<g class="j-skate" opacity="0"><rect x="132" y="479" width="136" height="11" rx="5.5" fill="#E0A93A"/><circle cx="158" cy="497" r="7.5" fill="#2B1B14"/><circle cx="242" cy="497" r="7.5" fill="#2B1B14"/></g>' +
         '<g class="j-leg-l"><rect x="166" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M174 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(156, 1) + '</g>' +
         '<g class="j-leg-r"><rect x="202" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M226 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(244, -1) + '</g>' +
+        /* prize wheel on a stand at his right, for the "spin" gesture (builds, 9 Dec 2026) */
+        '<g class="j-wheel" opacity="0"><path d="M300 350 V484 M270 486 H330" fill="none" stroke="#9AA3AE" stroke-width="7"/>' +
+          '<g class="j-wheel-spin">' + wedges() + '</g>' +
+          '<circle cx="300" cy="300" r="50" fill="none" stroke-width="4"/><circle cx="300" cy="300" r="9" fill="#FFC857"/>' +
+          '<path d="M290 238 h20 l-10 17z" fill="#F4F5F7"/></g>' +
         '<g class="j-body">' +
           '<g class="j-jet" opacity="0"><path class="j-flame" d="M138 318 Q147 384 156 318Z M244 318 Q253 384 262 318Z" fill="#FFC23D" stroke="#FF6B3D" stroke-width="3"/><rect x="124" y="214" width="152" height="92" rx="22" fill="#6B7785"/><rect x="134" y="302" width="26" height="18" rx="5" fill="#2B1B14"/><rect x="240" y="302" width="26" height="18" rx="5" fill="#2B1B14"/></g>' +
           '<path d="M187 172 h26 v40 h-26z" fill="#B47650"/>' +
@@ -85,10 +104,12 @@
             '<path d="M136 128 C120 112 126 92 138 86 C128 70 142 50 160 52 C164 34 186 26 200 34 C214 24 238 30 242 46 C262 46 278 64 270 84 C284 96 280 118 264 128 C262 108 254 96 244 92 C248 104 244 114 238 118 C236 100 226 88 210 84 C198 92 180 94 168 88 C160 96 154 106 154 122 C148 114 142 118 136 128Z" fill="' + u("hair") + '"/>' +
             '<path d="M168 46 C176 40 186 40 192 46 M208 42 C218 36 230 40 234 48 M146 72 C152 64 160 62 166 66 M244 64 C254 62 262 68 264 78" fill="none" stroke="#6E5444" stroke-width="3.5" opacity="0.75"/>' +
           '</g>' +
+          /* laptop for the "type" gesture (builds section, 9 Dec 2026): the lid's back faces us, his hands rest on the keys */
+          '<g class="j-laptop" opacity="0"><rect x="158" y="214" width="84" height="46" rx="6" fill="#C9D0D8" stroke="#2B1B14" stroke-width="3"/><circle cx="200" cy="237" r="6" fill="#FFC857" stroke="none"/><rect x="146" y="258" width="108" height="10" rx="4" fill="#9AA3AE" stroke="#2B1B14" stroke-width="3"/></g>' +
           '<g class="j-paper" opacity="0"><rect x="168" y="226" width="64" height="46" rx="4" fill="#FFF7DF"/><path class="j-lines" d="M178 240 h44 M178 250 h44 M178 260 h28" fill="none" stroke-width="3" stroke="#24345E" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>' +
           /* arms: check sleeves rolled to the elbow, watch on the left wrist */
-          '<g class="j-arm-l"><g class="j-fore-l">' + fore(152) + '<rect x="139" y="314" width="26" height="9" rx="3" fill="#9AA3AE"/><circle cx="152" cy="318.5" r="6" fill="#47515C" stroke="#C9D0D8" stroke-width="2"/>' + hand(152) + cuff(152) + '</g>' + sleeve(152) + '</g>' +
-          '<g class="j-arm-r"><g class="j-fore-r">' + fore(248) + hand(248) + '<rect class="j-phone" x="237" y="318" width="22" height="38" rx="5" fill="#1E2B4A" stroke="#C9D0D8" stroke-width="2" opacity="0"/><path class="j-pen" d="M248 338 l-16 20" stroke="#FFB020" stroke-width="6" opacity="0"/><circle class="j-hand" cx="248" cy="340" r="1" fill="none" stroke="none"/>' + cuff(248) + '</g>' + sleeve(248) + '</g>' +
+          '<g class="j-arm-l"><g class="j-fore-l">' + fore(152) + '<rect x="139" y="314" width="26" height="9" rx="3" fill="#9AA3AE"/><circle cx="152" cy="318.5" r="6" fill="#47515C" stroke="#C9D0D8" stroke-width="2"/>' + hand(152) + envelope + cuff(152) + '</g>' + sleeve(152) + '</g>' +
+          '<g class="j-arm-r"><g class="j-fore-r">' + fore(248) + hand(248) + clapper + '<rect class="j-phone" x="237" y="318" width="22" height="38" rx="5" fill="#1E2B4A" stroke="#C9D0D8" stroke-width="2" opacity="0"/><path class="j-pen" d="M248 338 l-16 20" stroke="#FFB020" stroke-width="6" opacity="0"/><circle class="j-hand" cx="248" cy="340" r="1" fill="none" stroke="none"/>' + cuff(248) + '</g>' + sleeve(248) + '</g>' +
           '<circle class="j-chest" cx="200" cy="248" r="1" fill="none" stroke="none"/>' +
         '</g>' +
       '</g>' +
@@ -120,7 +141,9 @@
         g("skate", '<rect x="132" y="479" width="136" height="11" rx="5.5" fill="' + GOLD + '"/>' + wheel(158, 497, 8) + wheel(242, 497, 8)) +
         g("balloon", '<path d="M180 0 L126 344 M220 0 L274 344" fill="none"/><path d="M200 -10 C120 -10 40 -90 50 -170 C60 -260 140 -300 200 -300 C260 -300 340 -260 350 -170 C360 -90 280 -10 200 -10Z" fill="' + GOLD + '" stroke-width="4"/><path d="M200 -300 C150 -250 150 -60 200 -10 C250 -60 250 -250 200 -300Z" fill="' + CY + '"/><rect x="175" y="-14" width="50" height="16" rx="4" fill="#9B6B3A"/>') +
         g("jet", '<path d="M138 318 Q147 384 156 318Z M244 318 Q253 384 262 318Z" fill="#FFC23D" stroke="#FF6B3D"/><rect x="124" y="214" width="152" height="92" rx="22" fill="#6B7785"/><rect x="134" y="302" width="26" height="18" rx="5" fill="' + OL + '"/><rect x="240" y="302" width="26" height="18" rx="5" fill="' + OL + '"/>') +
-        g("pogo", '<path d="M200 270 V470" stroke="#9AA3AE" stroke-width="8" fill="none"/><path d="M200 450 l12 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4" fill="none" stroke="#C9D0D8" stroke-width="4"/><rect x="191" y="486" width="18" height="10" rx="4" fill="' + TY + '"/><path d="M160 445 H240" stroke="' + GOLD + '" stroke-width="9"/><path d="M163 282 H237" stroke="' + TY + '" stroke-width="10"/>'),
+        g("pogo", '<path d="M200 270 V470" stroke="#9AA3AE" stroke-width="8" fill="none"/><path d="M200 450 l12 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4" fill="none" stroke="#C9D0D8" stroke-width="4"/><rect x="191" y="486" width="18" height="10" rx="4" fill="' + TY + '"/><path d="M160 445 H240" stroke="' + GOLD + '" stroke-width="9"/><path d="M163 282 H237" stroke="' + TY + '" stroke-width="10"/>') +
+        /* flying carpet (builds, 9 Dec 2026): cyan with a navy band and gold tassels; Rig.pose ripples it (.j-rip) */
+        g("carpet", '<path class="j-rip" data-k="0" fill="' + CY + '"/><path class="j-rip" data-k="1" fill="' + NV + '" stroke="none"/><path class="j-rip" data-k="2" fill="none" stroke="' + GOLD + '" stroke-width="4"/>'),
       front:
         g("plane", '<path d="M-40 360 L-84 222 L-30 222 L24 320Z" fill="' + CY + '"/><path d="M-70 396 Q-62 292 10 292 L340 292 Q446 300 466 396 Q446 500 340 502 L10 502 Q-62 498 -70 396Z" fill="#F4F5F7"/><path d="M-60 420 H462" stroke="' + GOLD + '" stroke-width="12" fill="none"/><path d="M236 292 L214 240 L232 238 L272 292Z" fill="#BFE9F2" opacity="0.75"/><circle cx="318" cy="350" r="11" fill="#BFE9F2"/><circle cx="364" cy="350" r="11" fill="#BFE9F2"/><circle cx="410" cy="350" r="11" fill="#BFE9F2"/><ellipse cx="170" cy="452" rx="140" ry="22" fill="' + CY + '"/><ellipse class="j-prop" data-c="474 396" data-v="1" cx="474" cy="396" rx="7" ry="80" fill="#9AA3AE" opacity="0.85"/><circle cx="472" cy="396" r="12" fill="' + TY + '"/>') +
         g("car", '<path d="M262 300 L252 346" stroke="' + TY + '" stroke-width="6" fill="none"/><ellipse cx="262" cy="300" rx="8" ry="24" fill="none" stroke="' + TY + '" stroke-width="7"/><path d="M280 346 L262 282 L273 280 L298 346Z" fill="#BFE9F2" opacity="0.6"/><path d="M-10 420 Q-10 352 40 348 L300 345 Q380 345 405 395 Q412 430 395 446 L0 446 Q-10 440 -10 420Z" fill="' + CY + '"/><path d="M0 392 H404" stroke="' + GOLD + '" stroke-width="8" fill="none"/><path d="M130 352 V440" fill="none" stroke-width="2" opacity="0.5"/><circle cx="399" cy="374" r="9" fill="#FFE08A"/><rect x="-14" y="364" width="10" height="16" rx="3" fill="#E24B4B"/>' + wheel(80, 452, 36) + wheel(320, 452, 36)) +
@@ -132,7 +155,19 @@
         g("drone", '<path d="M150 40 L150 104 M250 40 L250 104" fill="none"/><path d="M128 104 H272" stroke="' + GOLD + '" stroke-width="9"/><path d="M140 22 L70 2 M260 22 L330 2" stroke="' + NV + '" stroke-width="8" fill="none"/><rect x="140" y="8" width="120" height="36" rx="12" fill="' + NV + '"/><circle cx="200" cy="48" r="11" fill="#0A1020"/><circle cx="200" cy="48" r="4" fill="#E24B4B" stroke="none"/><ellipse class="j-prop" data-c="70 -6" cx="70" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/><ellipse class="j-prop" data-c="330 -6" cx="330" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/>')
     };
   })();
-  var VEH_NAMES = ["plane", "bike", "scooter", "skate", "balloon", "jet", "pogo", "car", "horse", "train", "bar", "boat", "drone"];
+  var VEH_NAMES = ["plane", "bike", "scooter", "skate", "balloon", "jet", "pogo", "car", "horse", "train", "bar", "boat", "drone", "carpet"];
+  /* the carpet's outline for a ripple phase: k 0 = the rug, 1 = its band, 2 = the tassels at both ends */
+  function rug(k, ph) {
+    var yy = function (x) { return 484 + Math.sin(ph + x * 0.035) * 5; }, x, top = [], bot = [];
+    if (k === 2) {
+      var a = yy(70), b = yy(330);
+      return "M70 " + (a + 1).toFixed(1) + " l-13 -3 M70 " + (a + 6).toFixed(1) + " l-14 0 M70 " + (a + 11).toFixed(1) + " l-13 3" +
+        " M330 " + (b + 1).toFixed(1) + " l13 -3 M330 " + (b + 6).toFixed(1) + " l14 0 M330 " + (b + 11).toFixed(1) + " l13 3";
+    }
+    var t0 = k === 1 ? 4 : -1, t1 = k === 1 ? 8 : 13, x0 = k === 1 ? 80 : 70, x1 = k === 1 ? 320 : 330;
+    for (x = x0; x <= x1; x += 20) { top.push(x + " " + (yy(x) + t0).toFixed(1)); bot.unshift(x + " " + (yy(x) + t1).toFixed(1)); }
+    return "M" + top.join(" L") + " L" + bot.join(" L") + "Z";
+  }
 
   function Rig(svg) {
     svg.innerHTML = art();
@@ -141,13 +176,14 @@
     this.p = { fig: q("fig"), face: q("face"), body: q("body"), head: q("head"), legL: q("leg-l"), legR: q("leg-r"),
       armL: q("arm-l"), foreL: q("fore-l"), armR: q("arm-r"), foreR: q("fore-r"), paper: q("paper"), lines: q("lines"),
       pen: q("pen"), mouth: q("mouth"), eyes: q("eyes"), brows: q("brows"), shadow: q("shadow"), chute: q("chute"), hand: q("hand"), chest: q("chest"),
-      skate: q("skate"), bar: q("bar"), jet: q("jet"), flame: q("flame"), phone: q("phone") };
+      skate: q("skate"), bar: q("bar"), jet: q("jet"), flame: q("flame"), phone: q("phone"), laptop: q("laptop"),
+      wheel: q("wheel"), wheelSpin: q("wheel-spin"), clap: q("clap"), clapTop: q("clap-top"), env: q("env"), envFlap: q("env-flap") };
     var veh = this.veh = {};
     VEH_NAMES.forEach(function (n) {
       var els = [].slice.call(svg.querySelectorAll(".j-v-" + n));
       var all = function (sel) { var a = []; els.forEach(function (e) { [].forEach.call(e.querySelectorAll(sel), function (x) { a.push(x); }); }); return a; };
       var cc = function (x) { var c = (x.getAttribute("data-c") || "0 0").split(" "); return { el: x, cx: +c[0], cy: +c[1], v: x.getAttribute("data-v") === "1" }; };
-      veh[n] = { els: els, wh: all(".j-wh").map(cc), hl: all(".j-hl").map(cc), prop: all(".j-prop").map(cc), puff: all(".j-puff"), wave: all(".j-wave")[0], oar: all(".j-oar")[0], op: -1 };
+      veh[n] = { els: els, wh: all(".j-wh").map(cc), hl: all(".j-hl").map(cc), prop: all(".j-prop").map(cc), puff: all(".j-puff"), wave: all(".j-wave")[0], oar: all(".j-oar")[0], rip: all(".j-rip"), op: -1 };
     });
   }
   function rot(el, a, x, y) { el.setAttribute("transform", "rotate(" + a.toFixed(2) + " " + x + " " + y + ")"); }
@@ -174,6 +210,16 @@
     p.lines.setAttribute("stroke-dashoffset", (100 - (s.lines || 0) * 100).toFixed(1));
     p.pen.setAttribute("opacity", (s.pen || 0).toFixed(2));
     if (p.phone) p.phone.setAttribute("opacity", (s.phone || 0).toFixed(2));
+    if (p.laptop) p.laptop.setAttribute("opacity", (s.laptop || 0).toFixed(2));
+    if (p.wheel) { var wo = s.wheel || 0; p.wheel.setAttribute("opacity", wo.toFixed(2)); if (wo > 0) rot(p.wheelSpin, (s.wheelA || 0) % 360, 300, 300); }
+    if (p.clap) {
+      var co = s.clap || 0; p.clap.setAttribute("opacity", co.toFixed(2));
+      if (co > 0) { rot(p.clap, -((s.aR || 0) + (s.fR || 0)), 248, 340); rot(p.clapTop, s.clapA || 0, 224, 330); }
+    }
+    if (p.env) {
+      var eo = s.env || 0; p.env.setAttribute("opacity", eo.toFixed(2));
+      if (eo > 0) { rot(p.env, -((s.aL || 0) + (s.fL || 0)), 152, 345); p.envFlap.setAttribute("transform", "translate(0 331) scale(1 " + (s.flap == null ? 1 : s.flap).toFixed(3) + ") translate(0 -331)"); }
+    }
     p.chute.setAttribute("opacity", (s.chute || 0).toFixed(2));
     p.chute.setAttribute("transform", "translate(" + x.toFixed(1) + " " + (mix(60, 0, s.chute || 0) + (s.bob || 0) + (s.y || 0)).toFixed(1) + ") scale(" + mix(0.4, 1, ease(s.chute || 0)).toFixed(3) + " 1)");
     p.chute.style.transformOrigin = "200px 200px";
@@ -199,6 +245,7 @@
       });
       if (V.wave) V.wave.setAttribute("transform", "translate(" + ((s.wave || 0) % 100).toFixed(1) + " 0)");
       if (V.oar) rot(V.oar, s.oar || 0, 250, 330);
+      V.rip.forEach(function (e) { e.setAttribute("d", rug(+e.getAttribute("data-k"), s.rip || 0)); });
     }
   };
   function centre(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
@@ -313,6 +360,19 @@
     ["work-audit", "look", "scooter", "An audit. Can you spot the leak?"],
     ["work-booth", "present", "skate", "Booths in 3D! Drag them around."],
     ["work-simpleworks", "cheer", "balloon", "Up here: an award, too. Not bad."],
+    /* builds (9 Dec 2026): a flying carpet brings him in, then he acts out each kind of build as its row passes:
+       spins a prize wheel (events), snaps a clapperboard (content), waves an envelope (CRM and email), types (AI and data) */
+    ["builds", "spin", "carpet", "Ten things he built. Open any row."],
+    ["build-01", "spin", "", "Booth quiz wheel: a prize wheel that makes leads."],
+    ["build-02", "spin", "", "Event meeting hub: one live schedule for the team."],
+    ["build-03", "spin", "", "An invite that opens like an envelope."],
+    ["build-04", "spin", "", "Pre-show LinkedIn outreach: meetings booked early."],
+    ["build-05", "film", "", "Videos made with code. One script, every format."],
+    ["build-06", "mail", "", "Low-score leads, kept warm until they're ready."],
+    ["build-07", "mail", "", "One piece of content, sent by region."],
+    ["build-08", "type", "", "Does AI name your brand? This tracker checks."],
+    ["build-09", "type", "", "Dashboards that refresh every morning."],
+    ["build-10", "type", "", "Marketing ops on autopilot."],
     ["proof", "hips", "horse", "The numbers, company by company."],
     ["career", "think", "train", "All aboard: six roles since 2020."],
     ["method", "write", "jet", "Five rules he works by."],
@@ -335,7 +395,8 @@
     bar: { from: "top", carry: true, mx: 0, my: -60, f: function (t) { var c = Math.sin(t * 2.6); return { p: { aL: 165, aR: -165, fL: 0, fR: 0, lL: c * 20, lR: c * 20, tilt: -c * 8, smile: 1 }, rx: c * 40 }; } },
     boat: { from: "left", mx: 0, my: 22, f: function (t) { var c = Math.sin(t * 3); return { p: { aL: -20 + c * 20, fL: -40, aR: -30 + c * 25, fR: -30, smile: 1 }, ry: Math.sin(t * 2.2) * 7, vrot: Math.sin(t * 1.7) * 3, oar: c * 18 }; } },
     drone: { from: "top", carry: true, mx: 0, my: -70, f: function (t) { return { p: { aL: 165, aR: -165, fL: 0, fR: 0, lL: Math.sin(t * 2) * 10, lR: Math.sin(t * 2 + 0.5) * 10, smile: 1, brow: 1 }, ry: Math.sin(t * 3) * 8 }; } },
-    pogo: { from: "left", mx: 0, my: -40, f: function (t) { return { p: { aL: -15, fL: -25, aR: 15, fR: 25, lL: 4, lR: -4, smile: 1, brow: 1 }, ry: -Math.abs(Math.sin(t * 7)) * 45 }; } }
+    pogo: { from: "left", mx: 0, my: -40, f: function (t) { return { p: { aL: -15, fL: -25, aR: 15, fR: 25, lL: 4, lR: -4, smile: 1, brow: 1 }, ry: -Math.abs(Math.sin(t * 7)) * 45 }; } },
+    carpet: { from: "left", carry: true, mx: 0, my: -34, f: function (t) { var c = Math.sin(t * 1.8); return { p: { aL: 78, fL: -24, aR: -78, fR: 24, lL: 5, lR: -5, tilt: c * 3, smile: 1, brow: 1, hd: c * 3 }, ry: c * 7, vrot: c * 1.5 }; } }
   };
   /* seconds: ride pulls in · hop on · ride · hop off · ride leaves */
   var T_A = 0.8, T_B = 1.05, T_C = 2.25, T_D = 2.5, T_E = 3.2;
@@ -388,10 +449,11 @@
     if (y < 40 && !b && BEATS.length && BEATS[0].el.id === "top") b = BEATS[0];
     if (b !== beat) {
       var first = !begun; if (b) begun = true;
+      var back = beat && b && b.el.contains(beat.el);   /* from a row back to its own section: no second ride */
       beat = b;
       if (b) {
         bub.textContent = b.say;
-        if (landed && out === 0 && !first && RIDE[b.ride]) { trip = { kind: b.ride, t0: now }; bubbleT = now + T_D * 1000; }
+        if (landed && out === 0 && !first && !back && RIDE[b.ride]) { trip = { kind: b.ride, t0: now }; bubbleT = now + T_D * 1000; }
         else { trip = null; bubbleT = b.el.id === "top" ? tIntro + 1800 : now; }
       }
     }
@@ -445,6 +507,26 @@
       else if (act === "flex") { k = 0.5 + 0.5 * Math.sin(t * 4); s.aL = mix(s.aL, 95, q); s.fL = mix(0, 85 + k * 15, q); s.aR = mix(s.aR, -95, q); s.fR = mix(0, -85 - k * 15, q); s.bob = mix(s.bob, -k * 4, q); s.smile = mix(s.smile, 1, q); s.brow = k * q; }
       else if (act === "heart") { s.aL = mix(s.aL, -15, q); s.fL = mix(0, -110, q); s.aR = mix(s.aR, 15, q); s.fR = mix(0, 110, q); s.hd = (6 + Math.sin(t * 1.5) * 2) * q; s.tilt = mix(s.tilt, Math.sin(t * 1.2) * 2, q); s.smile = mix(s.smile, 1, q); }
       else if (act === "selfie") { s.aR = mix(s.aR, -140, q); s.fR = mix(0, -15, q); s.aL = mix(s.aL, 20, q); s.fL = mix(0, -10, q); s.phone = q; s.hd = 8 * q; s.smile = mix(s.smile, 1, q); s.brow = q; s.look = -0.3 * q; }
+      else if (act === "type") { k = t * 16; s.aL = mix(s.aL, -24, q); s.fL = mix(0, -98 + Math.sin(k) * 7, q); s.aR = mix(s.aR, 24, q); s.fR = mix(0, 98 + Math.sin(k + 2.1) * 7, q); s.laptop = q; s.look = q; s.hd = mix(0, Math.sin(t * 1.4) * 2, q); s.smile = mix(s.smile, 0.7, q); s.brow = 0.4 * q; }
+      /* builds (9 Dec 2026): spin a prize wheel, snap a clapperboard, wave an envelope that opens */
+      else if (act === "spin") {
+        var P2 = 2.6, fr = (t % P2) / P2, flick = fr < 0.14 ? Math.sin(fr / 0.14 * PI) : 0;
+        s.wheel = q; s.wheelA = Math.floor(t / P2) * 540 + 540 * (1 - Math.pow(1 - fr, 3));
+        s.aR = mix(s.aR, -52 + flick * 24, q); s.fR = mix(0, -28 + flick * 18, q); s.aL = mix(s.aL, 14, q); s.fL = mix(0, -60, q);
+        s.hd = 6 * q; s.tilt = mix(s.tilt, 3 + flick * 2, q); s.smile = mix(s.smile, 0.6 + 0.4 * (1 - fr), q); s.brow = (1 - fr) * q;
+      }
+      else if (act === "film") {
+        var cf = (t % 1.8) / 1.8, open = cf < 0.72 ? ease(cf / 0.72) : Math.max(0, 1 - (cf - 0.72) / 0.06), snap = cf >= 0.78 && cf < 0.9 ? Math.sin((cf - 0.78) / 0.12 * PI) : 0;
+        s.clap = q; s.clapA = -32 * open;
+        s.aR = mix(s.aR, -112 + snap * 6, q); s.fR = mix(0, -30, q); s.aL = mix(s.aL, 30, q); s.fL = mix(0, -24, q);
+        s.hd = (5 - snap * 4) * q; s.bob = mix(s.bob, -snap * 6, q); s.smile = mix(s.smile, 0.5 + snap * 0.5, q); s.brow = (0.3 + snap * 0.7) * q;
+      }
+      else if (act === "mail") {
+        k = Math.sin(t * 4);
+        s.env = q; s.flap = 1 - 2 * (0.5 - 0.5 * Math.cos(t * 2.2));
+        s.aL = mix(s.aL, 108 + k * 10, q); s.fL = mix(0, 22 - k * 8, q); s.aR = mix(s.aR, 14, q); s.fR = mix(0, 40, q);
+        s.hd = -6 * q; s.tilt = mix(s.tilt, -2, q); s.smile = mix(s.smile, 1, q); s.brow = 0.6 * q;
+      }
       else if (act === "shrug") { k = Math.abs(Math.sin(t * 2.2)); s.aL = mix(s.aL, 30, q); s.fL = mix(0, 100, q); s.aR = mix(s.aR, -30, q); s.fR = mix(0, -100, q); s.bob = mix(s.bob, -k * 5, q); s.brow = k * q; s.hd = Math.sin(t * 2.2) * 6 * q; s.smile = mix(s.smile, 0.3, q); }
     }
 
@@ -459,7 +541,7 @@
       s.veh = trip.kind; s.vx = vx + (o.rx || 0); s.vy = vy + (o.ry || 0) + (R.carry ? R.my * m : 0); s.vrot = o.vrot || 0;
       s.vop = R.from === "top" ? 1 : 1 - seg(eK, 0.4, 1);
       if (R.worn && m > 0.5) { s.vop = 0; s.jet = 1; s.flame = 0.75 + Math.random() * 0.5; }
-      s.spin = t * 420; s.gal = t * 11; s.prop = t * 40; s.puff = t; s.wave = t * 50; s.oar = o.oar || 0;
+      s.spin = t * 420; s.gal = t * 11; s.prop = t * 40; s.puff = t; s.wave = t * 50; s.oar = o.oar || 0; s.rip = t * 5;
       for (var key in o.p) s[key] = mix(s[key] || 0, o.p[key], m);
       s.x = (R.mx + (o.rx || 0)) * m; s.y = (R.my + (o.ry || 0) + (o.lift || 0)) * m - hop * 45;
       if (tr < T_A) s.hd = -6 * aK;
