@@ -24,10 +24,10 @@
   var uid = 0;
   function art() {
     var P = "jy" + (++uid) + "-", u = function (n) { return "url(#" + P + n + ")"; };
-    var OL = "#0B1430", GOLD = "#FFC857", GOLD2 = "#DFA235";
+    var OL = "#2B1B14", GOLD = "#E0A93A", GOLD2 = "#B9852A";
     var sneaker = function (x, dir) {
-      return '<path d="M' + x + ' 468 q0 -15 ' + (19 * dir) + ' -15 h' + (15 * dir) + ' q' + (11 * dir) + ' 0 ' + (11 * dir) + ' 12 v9 q0 6 ' + (-6 * dir) + ' 6 h' + (-33 * dir) + ' q' + (-6 * dir) + ' 0 ' + (-6 * dir) + ' -6z" fill="#EEF2FA"/>' +
-        '<path d="M' + x + ' 474 h' + (45 * dir) + '" stroke="#5CCBFF" stroke-width="2.5"/>';
+      return '<path d="M' + x + ' 468 q0 -15 ' + (19 * dir) + ' -15 h' + (15 * dir) + ' q' + (11 * dir) + ' 0 ' + (11 * dir) + ' 12 v9 q0 6 ' + (-6 * dir) + ' 6 h' + (-33 * dir) + ' q' + (-6 * dir) + ' 0 ' + (-6 * dir) + ' -6z" fill="#F4F5F7"/>' +
+        '<path d="M' + x + ' 474 h' + (45 * dir) + '" stroke="#9AA3AE" stroke-width="2"/>';
     };
     var hand = function (x) { return '<path d="M' + (x - 13) + ' 340 C' + (x - 13) + ' 326 ' + (x + 13) + ' 326 ' + (x + 13) + ' 340 C' + (x + 13) + ' 352 ' + (x - 13) + ' 352 ' + (x - 13) + ' 340Z" fill="' + u("limb") + '"/>'; };
     var fore = function (x) { return '<rect x="' + (x - 11) + '" y="276" width="22" height="56" rx="11" fill="' + u("limb") + '"/>'; };
@@ -36,11 +36,11 @@
     return '<defs>' +
         '<radialGradient id="' + P + 'skin" cx="42%" cy="34%" r="75%"><stop offset="0" stop-color="#E7B48A"/><stop offset="0.6" stop-color="#CC9066"/><stop offset="1" stop-color="#A8693F"/></radialGradient>' +
         '<linearGradient id="' + P + 'limb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D49A6F"/><stop offset="1" stop-color="#A9693F"/></linearGradient>' +
-        '<linearGradient id="' + P + 'hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3352"/><stop offset="1" stop-color="#0D1226"/></linearGradient>' +
-        '<linearGradient id="' + P + 'beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232A45"/><stop offset="1" stop-color="#0C1020"/></linearGradient>' +
-        '<linearGradient id="' + P + 'tee" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CBD6EC"/></linearGradient>' +
-        '<linearGradient id="' + P + 'jeans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4E8C"/><stop offset="1" stop-color="#22305E"/></linearGradient>' +
-        '<pattern id="' + P + 'check" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="' + GOLD + '"/><rect width="16" height="5" fill="#0A1020" opacity="0.2"/><rect width="5" height="16" fill="#0A1020" opacity="0.2"/><rect x="10" width="1.5" height="16" fill="#FFF3D6" opacity="0.6"/></pattern>' +
+        '<linearGradient id="' + P + 'hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A21"/><stop offset="1" stop-color="#110C0A"/></linearGradient>' +
+        '<linearGradient id="' + P + 'beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E211B"/><stop offset="1" stop-color="#140E0B"/></linearGradient>' +
+        '<linearGradient id="' + P + 'tee" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE2EC"/></linearGradient>' +
+        '<linearGradient id="' + P + 'jeans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2C3444"/><stop offset="1" stop-color="#171C26"/></linearGradient>' +
+        '<pattern id="' + P + 'check" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="' + GOLD + '"/><rect width="16" height="5" fill="' + GOLD2 + '" opacity="0.8"/><rect width="5" height="16" fill="' + GOLD2 + '" opacity="0.8"/><rect x="10" width="1.5" height="16" fill="#FFF3D6" opacity="0.6"/></pattern>' +
         '<clipPath id="' + P + 'eyes"><ellipse cx="181" cy="123" rx="10.5" ry="11.5"/><ellipse cx="219" cy="123" rx="10.5" ry="11.5"/></clipPath>' +
       '</defs>' +
       '<g class="j-chute" opacity="0">' +
@@ -48,15 +48,15 @@
         '<path d="M125 -10 Q200 -150 275 -10" fill="none" stroke="' + OL + '" stroke-width="3" opacity="0.45"/>' +
         '<path d="M52 -8 L150 205 M125 -10 L156 205 M275 -10 L244 205 M348 -8 L250 205" fill="none" stroke="' + OL + '" stroke-width="2.5"/>' +
       '</g>' +
-      '<ellipse class="j-shadow" cx="200" cy="492" rx="92" ry="11" fill="#000" opacity="0.4"/>' +
+      '<ellipse class="j-shadow" cx="200" cy="492" rx="92" ry="11" fill="#0A1020" opacity="0.16"/>' +
       VEH.back +
       '<g class="j-fig"><g class="j-face" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' +
         /* legs: black jeans, white sneakers */
-        '<g class="j-skate" opacity="0"><rect x="132" y="479" width="136" height="11" rx="5.5" fill="#FFC857"/><circle cx="158" cy="497" r="7.5" fill="#0B1430"/><circle cx="242" cy="497" r="7.5" fill="#0B1430"/></g>' +
-        '<g class="j-leg-l"><rect x="166" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M174 360 v90" fill="none" stroke="#5468A8" stroke-width="2"/>' + sneaker(156, 1) + '</g>' +
-        '<g class="j-leg-r"><rect x="202" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M226 360 v90" fill="none" stroke="#5468A8" stroke-width="2"/>' + sneaker(244, -1) + '</g>' +
+        '<g class="j-skate" opacity="0"><rect x="132" y="479" width="136" height="11" rx="5.5" fill="#E0A93A"/><circle cx="158" cy="497" r="7.5" fill="#2B1B14"/><circle cx="242" cy="497" r="7.5" fill="#2B1B14"/></g>' +
+        '<g class="j-leg-l"><rect x="166" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M174 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(156, 1) + '</g>' +
+        '<g class="j-leg-r"><rect x="202" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M226 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(244, -1) + '</g>' +
         '<g class="j-body">' +
-          '<g class="j-jet" opacity="0"><path class="j-flame" d="M138 318 Q147 384 156 318Z M244 318 Q253 384 262 318Z" fill="#FFC23D" stroke="#FF6B3D" stroke-width="3"/><rect x="124" y="214" width="152" height="92" rx="22" fill="#6B7785"/><rect x="134" y="302" width="26" height="18" rx="5" fill="#0B1430"/><rect x="240" y="302" width="26" height="18" rx="5" fill="#0B1430"/></g>' +
+          '<g class="j-jet" opacity="0"><path class="j-flame" d="M138 318 Q147 384 156 318Z M244 318 Q253 384 262 318Z" fill="#FFC23D" stroke="#FF6B3D" stroke-width="3"/><rect x="124" y="214" width="152" height="92" rx="22" fill="#6B7785"/><rect x="134" y="302" width="26" height="18" rx="5" fill="#2B1B14"/><rect x="240" y="302" width="26" height="18" rx="5" fill="#2B1B14"/></g>' +
           '<path d="M187 172 h26 v40 h-26z" fill="#B47650"/>' +
           /* white tee under an open gold check overshirt */
           '<path d="M144 234 q0 -32 32 -32 h48 q32 0 32 32 v102 q0 14 -14 14 h-84 q-14 0 -14 -14z" fill="' + u("tee") + '"/>' +
@@ -71,35 +71,35 @@
             '<path d="M146 92 C146 58 172 44 200 44 C230 44 254 58 254 94 L254 150 C254 186 230 204 200 204 C170 204 146 186 146 150Z" fill="' + u("skin") + '"/>' +
             '<ellipse cx="166" cy="146" rx="11" ry="6" fill="#E07A5F" opacity="0.22" stroke="none"/><ellipse cx="234" cy="146" rx="11" ry="6" fill="#E07A5F" opacity="0.22" stroke="none"/>' +
             '<path d="M145 130 C143 196 172 216 200 216 C228 216 257 196 255 130 C250 154 240 162 230 160 C218 157 208 160 200 160 C192 160 182 157 170 160 C160 162 150 154 145 130Z" fill="' + u("beard") + '"/>' +
-            '<path d="M176 160 C184 150 195 151 200 156 C205 151 216 150 224 160 C216 161 207 162 200 165 C193 162 184 161 176 160Z" fill="#0A0E1C"/>' +
-            '<g class="j-lids"><ellipse cx="181" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/><ellipse cx="219" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/>' +
+            '<path d="M176 160 C184 150 195 151 200 156 C205 151 216 150 224 160 C216 161 207 162 200 165 C193 162 184 161 176 160Z" fill="#15100D"/>' +
+            '<ellipse cx="181" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/><ellipse cx="219" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/>' +
             '<g clip-path="' + u("eyes") + '"><g class="j-eyes" stroke="none">' +
               '<circle cx="182" cy="124" r="7.5" fill="#5A3720"/><circle cx="182" cy="124" r="4" fill="#120C0A"/><circle cx="185" cy="120.5" r="2.4" fill="#FFFFFF"/>' +
               '<circle cx="218" cy="124" r="7.5" fill="#5A3720"/><circle cx="218" cy="124" r="4" fill="#120C0A"/><circle cx="221" cy="120.5" r="2.4" fill="#FFFFFF"/>' +
-            '</g></g></g>' +
+            '</g></g>' +
             '<path d="M169 117 Q181 107 193 116 M207 116 Q219 107 231 117" fill="none" stroke="#120C0A" stroke-width="3.5"/>' +
-            '<path class="j-brows" d="M166 104 C174 96 188 96 195 102 C188 104 177 105 168 109Z M205 102 C212 96 226 96 234 104 C223 105 212 104 205 102Z" fill="#0A0E1C" stroke="none"/>' +
+            '<path class="j-brows" d="M166 104 C174 96 188 96 195 102 C188 104 177 105 168 109Z M205 102 C212 96 226 96 234 104 C223 105 212 104 205 102Z" fill="#17110E" stroke="none"/>' +
             '<path d="M201 126 C199 136 195 142 196 146 C199 150 205 150 208 146" fill="none" stroke="#8E5434" stroke-width="2.6"/>' +
             '<path class="j-mouth" d="M186 168 Q200 176 214 168 Q200 172 186 168Z" fill="#FFFFFF" stroke="#4A1F14" stroke-width="2"/>' +
             /* curly hair */
             '<path d="M136 128 C120 112 126 92 138 86 C128 70 142 50 160 52 C164 34 186 26 200 34 C214 24 238 30 242 46 C262 46 278 64 270 84 C284 96 280 118 264 128 C262 108 254 96 244 92 C248 104 244 114 238 118 C236 100 226 88 210 84 C198 92 180 94 168 88 C160 96 154 106 154 122 C148 114 142 118 136 128Z" fill="' + u("hair") + '"/>' +
-            '<path d="M168 46 C176 40 186 40 192 46 M208 42 C218 36 230 40 234 48 M146 72 C152 64 160 62 166 66 M244 64 C254 62 262 68 264 78" fill="none" stroke="#6C7BA8" stroke-width="3.5" opacity="0.75"/>' +
+            '<path d="M168 46 C176 40 186 40 192 46 M208 42 C218 36 230 40 234 48 M146 72 C152 64 160 62 166 66 M244 64 C254 62 262 68 264 78" fill="none" stroke="#6E5444" stroke-width="3.5" opacity="0.75"/>' +
           '</g>' +
-          '<g class="j-paper" opacity="0"><rect x="168" y="226" width="64" height="46" rx="4" fill="#EEF2FA"/><path class="j-lines" d="M178 240 h44 M178 250 h44 M178 260 h28" fill="none" stroke-width="3" stroke="#24345E" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>' +
+          '<g class="j-paper" opacity="0"><rect x="168" y="226" width="64" height="46" rx="4" fill="#FFF7DF"/><path class="j-lines" d="M178 240 h44 M178 250 h44 M178 260 h28" fill="none" stroke-width="3" stroke="#24345E" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>' +
           /* arms: check sleeves rolled to the elbow, watch on the left wrist */
-          '<g class="j-arm-l"><g class="j-fore-l">' + fore(152) + '<rect x="139" y="314" width="26" height="9" rx="3" fill="#9AA3AE"/><circle cx="152" cy="318.5" r="6" fill="#111A30" stroke="#5CCBFF" stroke-width="2"/>' + hand(152) + cuff(152) + '</g>' + sleeve(152) + '</g>' +
-          '<g class="j-arm-r"><g class="j-fore-r">' + fore(248) + hand(248) + '<rect class="j-phone" x="237" y="318" width="22" height="38" rx="5" fill="#24407F" stroke="#C9D0D8" stroke-width="2" opacity="0"/><path class="j-pen" d="M248 338 l-16 20" stroke="#5CCBFF" stroke-width="6" opacity="0"/><circle class="j-hand" cx="248" cy="340" r="1" fill="none" stroke="none"/>' + cuff(248) + '</g>' + sleeve(248) + '</g>' +
+          '<g class="j-arm-l"><g class="j-fore-l">' + fore(152) + '<rect x="139" y="314" width="26" height="9" rx="3" fill="#9AA3AE"/><circle cx="152" cy="318.5" r="6" fill="#47515C" stroke="#C9D0D8" stroke-width="2"/>' + hand(152) + cuff(152) + '</g>' + sleeve(152) + '</g>' +
+          '<g class="j-arm-r"><g class="j-fore-r">' + fore(248) + hand(248) + '<rect class="j-phone" x="237" y="318" width="22" height="38" rx="5" fill="#1E2B4A" stroke="#C9D0D8" stroke-width="2" opacity="0"/><path class="j-pen" d="M248 338 l-16 20" stroke="#FFB020" stroke-width="6" opacity="0"/><circle class="j-hand" cx="248" cy="340" r="1" fill="none" stroke="none"/>' + cuff(248) + '</g>' + sleeve(248) + '</g>' +
           '<circle class="j-chest" cx="200" cy="248" r="1" fill="none" stroke="none"/>' +
         '</g>' +
       '</g>' +
-      '<g class="j-bar" opacity="0"><path d="M124 104 L176 -900 M276 104 L224 -900" fill="none" stroke="' + OL + '" stroke-width="3"/><path d="M112 104 H288" stroke="#FFC857" stroke-width="9" stroke-linecap="round"/></g>' +
+      '<g class="j-bar" opacity="0"><path d="M124 104 L176 -900 M276 104 L224 -900" fill="none" stroke="' + OL + '" stroke-width="3"/><path d="M112 104 H288" stroke="#E0A93A" stroke-width="9" stroke-linecap="round"/></g>' +
       '</g>' + VEH.front;
   }
 
   /* ---------- the rides (v4, 8 Dec 2026): one per part of the page, never repeated (Harsh: "dont repeat the animation") ----------
      Drawn side-on around the same joints. Each sits at offset 0 when Jerry is aboard; Rig.pose moves it with vx/vy. */
   var VEH = (function () {
-    var OL = "#0B1430", GOLD = "#FFC857", CY = "#5CCBFF", NV = "#24407F", TY = "#1A1F2B";
+    var OL = "#2B1B14", GOLD = "#E0A93A", CY = "#3FC1D9", NV = "#1E2B4A", TY = "#1A1F2B";
     var g = function (n, body) { return '<g class="j-v j-v-' + n + '" opacity="0" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + body + '</g>'; };
     var wheel = function (cx, cy, r) {
       return '<g class="j-wh" data-c="' + cx + ' ' + cy + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + TY + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.5) + '" fill="#C9D0D8"/>' +
@@ -111,13 +111,6 @@
         '<path d="M' + (cx - r) + ' ' + cy + ' H' + (cx + r) + ' M' + cx + ' ' + (cy - r) + ' V' + (cy + r) + ' M' + (cx - k) + ' ' + (cy - k) + ' L' + (cx + k) + ' ' + (cy + k) + ' M' + (cx - k) + ' ' + (cy + k) + ' L' + (cx + k) + ' ' + (cy - k) + '" stroke="#9AA3AE" stroke-width="2"/></g>';
     };
     var hleg = function (x) { return '<g class="j-hl" data-c="' + (x + 10) + ' 410"><rect x="' + x + '" y="402" width="20" height="80" rx="9" fill="#7A4A22"/><rect x="' + (x - 2) + '" y="474" width="24" height="15" rx="4" fill="' + OL + '"/></g>'; };
-    /* v6 (8 Dec 2026): on rides he sits in or on, his standing legs are hidden (pose: seat) and, where a leg should show,
-       a bent one is drawn with the ride: hip -> knee -> foot, side-on. */
-    var seatLeg = function (hx, hy, kx, ky, fx, fy) {
-      var d = "M" + hx + " " + hy + " L" + kx + " " + ky + " L" + fx + " " + fy;
-      return '<g class="j-seat" data-c="' + hx + ' ' + hy + '" opacity="0"><path d="' + d + '" fill="none" stroke="' + OL + '" stroke-width="37"/><path d="' + d + '" fill="none" stroke="#2E3F78" stroke-width="31"/>' +
-        '<path d="M' + (fx - 16) + ' ' + (fy + 4) + ' q0 -13 16 -13 h16 q14 0 14 12 v6 q0 5 -5 5 h-36 q-5 0 -5 -5z" fill="#EEF2FA"/><path d="M' + (fx - 16) + ' ' + (fy + 9) + ' h46" stroke="#5CCBFF" stroke-width="2.5" fill="none"/></g>';
-    };
     var puff = '<circle class="j-puff" cx="340" cy="255" r="12" fill="#EEF0E4" stroke="none"/>';
     var waves = "M-300 470"; for (var i = 0; i < 12; i++) waves += " q25 -14 50 0 q25 14 50 0"; waves += " V520 H-300Z";
     return {
@@ -129,38 +122,32 @@
         g("jet", '<path d="M138 318 Q147 384 156 318Z M244 318 Q253 384 262 318Z" fill="#FFC23D" stroke="#FF6B3D"/><rect x="124" y="214" width="152" height="92" rx="22" fill="#6B7785"/><rect x="134" y="302" width="26" height="18" rx="5" fill="' + OL + '"/><rect x="240" y="302" width="26" height="18" rx="5" fill="' + OL + '"/>') +
         g("pogo", '<path d="M200 270 V470" stroke="#9AA3AE" stroke-width="8" fill="none"/><path d="M200 450 l12 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4" fill="none" stroke="#C9D0D8" stroke-width="4"/><rect x="191" y="486" width="18" height="10" rx="4" fill="' + TY + '"/><path d="M160 445 H240" stroke="' + GOLD + '" stroke-width="9"/><path d="M163 282 H237" stroke="' + TY + '" stroke-width="10"/>'),
       front:
-        g("plane", '<path d="M-40 360 L-84 222 L-30 222 L24 320Z" fill="' + CY + '"/><path d="M-70 396 Q-62 292 10 292 L340 292 Q446 300 466 396 Q446 500 340 502 L10 502 Q-62 498 -70 396Z" fill="#EEF2FA"/><path d="M-60 420 H462" stroke="' + GOLD + '" stroke-width="12" fill="none"/><path d="M236 292 L214 240 L232 238 L272 292Z" fill="#BFE9F2" opacity="0.75"/><circle cx="318" cy="350" r="11" fill="#BFE9F2"/><circle cx="364" cy="350" r="11" fill="#BFE9F2"/><circle cx="410" cy="350" r="11" fill="#BFE9F2"/><ellipse cx="170" cy="452" rx="140" ry="22" fill="' + CY + '"/><ellipse class="j-prop" data-c="474 396" data-v="1" cx="474" cy="396" rx="7" ry="80" fill="#9AA3AE" opacity="0.85"/><circle cx="472" cy="396" r="12" fill="' + TY + '"/>') +
-        g("bike", seatLeg(204, 350, 240, 390, 214, 432)) +
-        g("car", '<path d="M262 300 L252 346" stroke="' + TY + '" stroke-width="6" fill="none"/><ellipse cx="262" cy="300" rx="8" ry="24" fill="none" stroke="' + TY + '" stroke-width="7"/><path d="M280 346 L262 282 L273 280 L298 346Z" fill="#BFE9F2" opacity="0.6"/><path d="M-10 420 Q-10 352 40 348 L300 345 Q380 345 405 395 Q412 430 395 446 L0 446 Q-10 440 -10 420Z" fill="' + CY + '"/><path d="M0 392 H404" stroke="' + GOLD + '" stroke-width="8" fill="none"/><path d="M130 352 V440" fill="none" stroke-width="2" opacity="0.5"/><circle cx="399" cy="374" r="9" fill="#FFE08A"/><rect x="-14" y="364" width="10" height="16" rx="3" fill="#FF8A70"/>' + wheel(80, 452, 36) + wheel(320, 452, 36)) +
+        g("plane", '<path d="M-40 360 L-84 222 L-30 222 L24 320Z" fill="' + CY + '"/><path d="M-70 396 Q-62 292 10 292 L340 292 Q446 300 466 396 Q446 500 340 502 L10 502 Q-62 498 -70 396Z" fill="#F4F5F7"/><path d="M-60 420 H462" stroke="' + GOLD + '" stroke-width="12" fill="none"/><path d="M236 292 L214 240 L232 238 L272 292Z" fill="#BFE9F2" opacity="0.75"/><circle cx="318" cy="350" r="11" fill="#BFE9F2"/><circle cx="364" cy="350" r="11" fill="#BFE9F2"/><circle cx="410" cy="350" r="11" fill="#BFE9F2"/><ellipse cx="170" cy="452" rx="140" ry="22" fill="' + CY + '"/><ellipse class="j-prop" data-c="474 396" data-v="1" cx="474" cy="396" rx="7" ry="80" fill="#9AA3AE" opacity="0.85"/><circle cx="472" cy="396" r="12" fill="' + TY + '"/>') +
+        g("car", '<path d="M262 300 L252 346" stroke="' + TY + '" stroke-width="6" fill="none"/><ellipse cx="262" cy="300" rx="8" ry="24" fill="none" stroke="' + TY + '" stroke-width="7"/><path d="M280 346 L262 282 L273 280 L298 346Z" fill="#BFE9F2" opacity="0.6"/><path d="M-10 420 Q-10 352 40 348 L300 345 Q380 345 405 395 Q412 430 395 446 L0 446 Q-10 440 -10 420Z" fill="' + CY + '"/><path d="M0 392 H404" stroke="' + GOLD + '" stroke-width="8" fill="none"/><path d="M130 352 V440" fill="none" stroke-width="2" opacity="0.5"/><circle cx="399" cy="374" r="9" fill="#FFE08A"/><rect x="-14" y="364" width="10" height="16" rx="3" fill="#E24B4B"/>' + wheel(80, 452, 36) + wheel(320, 452, 36)) +
         g("balloon", '<rect x="108" y="336" width="184" height="18" rx="8" fill="#8A5A2E"/><path d="M116 352 H284 L270 456 H130Z" fill="#B07A45" stroke-width="4"/><path d="M121 388 H279 M126 422 H274 M160 352 L165 456 M200 352 V456 M240 352 L235 456" fill="none" stroke="#7A5230"/>') +
-        g("horse", '<path d="M80 360 C40 370 30 420 45 458 C60 430 72 400 94 385Z" fill="#3A2416"/>' + hleg(104) + hleg(140) + hleg(262) + hleg(298) + '<ellipse cx="200" cy="385" rx="126" ry="52" fill="#8B5A2B"/><path d="M280 372 C285 330 300 290 328 262 L356 285 C336 315 330 350 322 396Z" fill="#8B5A2B"/><path d="M324 262 C345 238 382 250 402 286 C406 300 392 307 380 301 L352 292Z" fill="#8B5A2B"/><path d="M334 252 L340 230 L350 254Z" fill="#7A4A22"/><path d="M282 342 C290 300 305 274 328 254 C322 285 312 312 302 348Z" fill="#3A2416"/><circle cx="362" cy="266" r="3.5" fill="' + OL + '" stroke="none"/><path d="M150 334 Q200 348 250 334 L246 362 Q200 374 154 362Z" fill="' + GOLD + '"/><path d="M246 300 Q300 315 384 292" fill="none" stroke-width="2"/>' + seatLeg(206, 346, 240, 396, 222, 444)) +
-        g("train", '<rect x="25" y="-12" width="202" height="24" rx="6" fill="#FFC857"/><rect x="34" y="10" width="12" height="314" fill="' + NV + '"/><rect x="206" y="10" width="12" height="314" fill="' + NV + '"/>' + puff + puff + puff + '<path d="M326 338 L320 268 H362 L356 338Z" fill="' + NV + '"/><rect x="214" y="334" width="172" height="98" rx="24" fill="' + CY + '"/><path d="M262 334 V432 M324 334 V432" stroke="' + GOLD + '" stroke-width="8" fill="none"/><circle cx="288" cy="334" r="15" fill="' + GOLD + '"/><circle cx="388" cy="360" r="10" fill="#FFE08A"/><rect x="24" y="320" width="202" height="124" rx="8" fill="#FFC857"/><rect x="18" y="440" width="374" height="16" rx="5" fill="' + NV + '"/><path d="M382 440 L418 478 H372Z" fill="#9AA3AE"/>' + wheel(80, 464, 30) + wheel(160, 464, 30) + wheel(282, 466, 26) + wheel(346, 466, 26)) +
+        g("horse", '<path d="M80 360 C40 370 30 420 45 458 C60 430 72 400 94 385Z" fill="#3A2416"/>' + hleg(104) + hleg(140) + hleg(262) + hleg(298) + '<ellipse cx="200" cy="385" rx="126" ry="52" fill="#8B5A2B"/><path d="M280 372 C285 330 300 290 328 262 L356 285 C336 315 330 350 322 396Z" fill="#8B5A2B"/><path d="M324 262 C345 238 382 250 402 286 C406 300 392 307 380 301 L352 292Z" fill="#8B5A2B"/><path d="M334 252 L340 230 L350 254Z" fill="#7A4A22"/><path d="M282 342 C290 300 305 274 328 254 C322 285 312 312 302 348Z" fill="#3A2416"/><circle cx="362" cy="266" r="3.5" fill="' + OL + '" stroke="none"/><path d="M150 334 Q200 348 250 334 L246 362 Q200 374 154 362Z" fill="' + GOLD + '"/><path d="M246 300 Q300 315 384 292" fill="none" stroke-width="2"/>') +
+        g("train", '<rect x="25" y="-12" width="202" height="24" rx="6" fill="#E24B4B"/><rect x="34" y="10" width="12" height="314" fill="' + NV + '"/><rect x="206" y="10" width="12" height="314" fill="' + NV + '"/>' + puff + puff + puff + '<path d="M326 338 L320 268 H362 L356 338Z" fill="' + NV + '"/><rect x="214" y="334" width="172" height="98" rx="24" fill="' + CY + '"/><path d="M262 334 V432 M324 334 V432" stroke="' + GOLD + '" stroke-width="8" fill="none"/><circle cx="288" cy="334" r="15" fill="' + GOLD + '"/><circle cx="388" cy="360" r="10" fill="#FFE08A"/><rect x="24" y="320" width="202" height="124" rx="8" fill="#E24B4B"/><rect x="18" y="440" width="374" height="16" rx="5" fill="' + NV + '"/><path d="M382 440 L418 478 H372Z" fill="#9AA3AE"/>' + wheel(80, 464, 30) + wheel(160, 464, 30) + wheel(282, 466, 26) + wheel(346, 466, 26)) +
         g("bar", '<path d="M124 104 L176 -1400 M276 104 L224 -1400" fill="none"/><path d="M112 104 H288" stroke="' + GOLD + '" stroke-width="9"/>') +
-        g("boat", '<g class="j-oar"><path d="M250 330 L388 468" stroke="#8A5A2E" stroke-width="8" fill="none"/><ellipse cx="392" cy="474" rx="10" ry="24" transform="rotate(-45 392 474)" fill="#8A5A2E"/></g><path d="M8 392 H392 Q374 470 300 478 H100 Q26 470 8 392Z" fill="#24407F"/><path d="M30 432 H370" stroke="#16284F" fill="none"/><path d="M8 392 H392" stroke="' + GOLD + '" stroke-width="9" fill="none"/><path class="j-wave" d="' + waves + '" fill="' + CY + '" opacity="0.85" stroke="none"/>') +
-        g("drone", '<path d="M150 40 L150 104 M250 40 L250 104" fill="none"/><path d="M128 104 H272" stroke="' + GOLD + '" stroke-width="9"/><path d="M140 22 L70 2 M260 22 L330 2" stroke="' + NV + '" stroke-width="8" fill="none"/><rect x="140" y="8" width="120" height="36" rx="12" fill="' + NV + '"/><circle cx="200" cy="48" r="11" fill="#0A1020"/><circle cx="200" cy="48" r="4" fill="#5CCBFF" stroke="none"/><ellipse class="j-prop" data-c="70 -6" cx="70" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/><ellipse class="j-prop" data-c="330 -6" cx="330" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/>')
+        g("boat", '<g class="j-oar"><path d="M250 330 L388 468" stroke="#8A5A2E" stroke-width="8" fill="none"/><ellipse cx="392" cy="474" rx="10" ry="24" transform="rotate(-45 392 474)" fill="#8A5A2E"/></g><path d="M8 392 H392 Q374 470 300 478 H100 Q26 470 8 392Z" fill="#C9783F"/><path d="M30 432 H370" stroke="#9A5A2B" fill="none"/><path d="M8 392 H392" stroke="' + GOLD + '" stroke-width="9" fill="none"/><path class="j-wave" d="' + waves + '" fill="' + CY + '" opacity="0.85" stroke="none"/>') +
+        g("drone", '<path d="M150 40 L150 104 M250 40 L250 104" fill="none"/><path d="M128 104 H272" stroke="' + GOLD + '" stroke-width="9"/><path d="M140 22 L70 2 M260 22 L330 2" stroke="' + NV + '" stroke-width="8" fill="none"/><rect x="140" y="8" width="120" height="36" rx="12" fill="' + NV + '"/><circle cx="200" cy="48" r="11" fill="#0A1020"/><circle cx="200" cy="48" r="4" fill="#E24B4B" stroke="none"/><ellipse class="j-prop" data-c="70 -6" cx="70" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/><ellipse class="j-prop" data-c="330 -6" cx="330" cy="-6" rx="50" ry="6" fill="#9AA3AE" opacity="0.85"/>')
     };
   })();
   var VEH_NAMES = ["plane", "bike", "scooter", "skate", "balloon", "jet", "pogo", "car", "horse", "train", "bar", "boat", "drone"];
 
-  var THEME = { "#FFC857": "var(--pop, #FFC857)", "#DFA235": "color-mix(in srgb, var(--pop, #FFC857) 80%, #0A1020)", "#5CCBFF": "var(--hot, #5CCBFF)" };
   function Rig(svg) {
     svg.innerHTML = art();
-    /* v5 (8 Dec 2026): Jerry wears the site palette. Gold and cyan parts read --pop and --hot, so he changes with the colour switch. */
-    [].forEach.call(svg.querySelectorAll("[fill],[stroke]"), function (e) {
-      ["fill", "stroke"].forEach(function (a) { var c = THEME[(e.getAttribute(a) || "").toUpperCase()]; if (c) e.style[a] = c; });
-    });
     var q = function (c) { return svg.querySelector(".j-" + c); };
     this.svg = svg;
     this.p = { fig: q("fig"), face: q("face"), body: q("body"), head: q("head"), legL: q("leg-l"), legR: q("leg-r"),
       armL: q("arm-l"), foreL: q("fore-l"), armR: q("arm-r"), foreR: q("fore-r"), paper: q("paper"), lines: q("lines"),
-      pen: q("pen"), mouth: q("mouth"), eyes: q("eyes"), lids: q("lids"), brows: q("brows"), shadow: q("shadow"), chute: q("chute"), hand: q("hand"), chest: q("chest"),
+      pen: q("pen"), mouth: q("mouth"), eyes: q("eyes"), brows: q("brows"), shadow: q("shadow"), chute: q("chute"), hand: q("hand"), chest: q("chest"),
       skate: q("skate"), bar: q("bar"), jet: q("jet"), flame: q("flame"), phone: q("phone") };
     var veh = this.veh = {};
     VEH_NAMES.forEach(function (n) {
       var els = [].slice.call(svg.querySelectorAll(".j-v-" + n));
       var all = function (sel) { var a = []; els.forEach(function (e) { [].forEach.call(e.querySelectorAll(sel), function (x) { a.push(x); }); }); return a; };
       var cc = function (x) { var c = (x.getAttribute("data-c") || "0 0").split(" "); return { el: x, cx: +c[0], cy: +c[1], v: x.getAttribute("data-v") === "1" }; };
-      veh[n] = { els: els, wh: all(".j-wh").map(cc), hl: all(".j-hl").map(cc), prop: all(".j-prop").map(cc), puff: all(".j-puff"), wave: all(".j-wave")[0], oar: all(".j-oar")[0], seat: all(".j-seat").map(cc), op: -1 };
+      veh[n] = { els: els, wh: all(".j-wh").map(cc), hl: all(".j-hl").map(cc), prop: all(".j-prop").map(cc), puff: all(".j-puff"), wave: all(".j-wave")[0], oar: all(".j-oar")[0], op: -1 };
     });
   }
   function rot(el, a, x, y) { el.setAttribute("transform", "rotate(" + a.toFixed(2) + " " + x + " " + y + ")"); }
@@ -169,19 +156,14 @@
           veh, vx, vy, vrot, vop, spin, gal, prop, puff, wave, oar } */
   Rig.prototype.pose = function (s) {
     var p = this.p, x = s.x || 0;
-    p.fig.setAttribute("transform", "translate(" + x.toFixed(1) + " " + ((s.bob || 0) + (s.y || 0)).toFixed(1) + ")" + (s.flip ? " translate(400 0) scale(-1 1)" : "") +
-      (s.sq ? " translate(200 478) scale(" + (1 + s.sq).toFixed(3) + " " + (1 - s.sq).toFixed(3) + ") translate(-200 -478)" : ""));
-    var bl = s.blink || 0;
-    if (p.lids) p.lids.setAttribute("transform", "translate(0 123) scale(1 " + (1 - 0.94 * bl).toFixed(3) + ") translate(0 -123)");
+    p.fig.setAttribute("transform", "translate(" + x.toFixed(1) + " " + ((s.bob || 0) + (s.y || 0)).toFixed(1) + ")" + (s.flip ? " translate(400 0) scale(-1 1)" : ""));
     rot(p.legL, s.lL || 0, 182, 332); rot(p.legR, s.lR || 0, 218, 332);
-    var seat = s.seat || 0, legO = (1 - seat).toFixed(2);
-    if (legO !== this.legO) { p.legL.setAttribute("opacity", legO); p.legR.setAttribute("opacity", legO); this.legO = legO; }
     rot(p.body, s.tilt || 0, 200, 345); rot(p.head, s.hd || 0, 200, 190);
     rot(p.armL, s.aL || 0, 152, 220); rot(p.foreL, s.fL || 0, 152, 282);
     rot(p.armR, s.aR || 0, 248, 220); rot(p.foreR, s.fR || 0, 248, 282);
     var grounded = !s.veh || s.veh === "skate" || s.veh === "pogo";
     p.shadow.setAttribute("transform", "translate(" + x.toFixed(1) + " 0)");
-    p.shadow.setAttribute("opacity", (0.4 * (1 - (s.chute || 0)) * (grounded && !(s.y < -20) ? 1 : 0)).toFixed(3));
+    p.shadow.setAttribute("opacity", (0.16 * (1 - (s.chute || 0)) * (grounded && !(s.y < -20) ? 1 : 0)).toFixed(3));
     p.eyes.setAttribute("transform", "translate(0 " + ((s.look || 0) * 5).toFixed(1) + ")");
     p.brows.setAttribute("transform", "translate(0 " + (-(s.brow || 0) * 6).toFixed(1) + ")");
     var o = 3 + (s.smile || 0) * 13;
@@ -217,7 +199,6 @@
       });
       if (V.wave) V.wave.setAttribute("transform", "translate(" + ((s.wave || 0) % 100).toFixed(1) + " 0)");
       if (V.oar) rot(V.oar, s.oar || 0, 250, 330);
-      V.seat.forEach(function (c) { c.el.setAttribute("opacity", seat.toFixed(2)); rot(c.el, s.ped || 0, c.cx, c.cy); });
     }
   };
   function centre(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
@@ -263,6 +244,7 @@
       } else {
         var a = rel || centre(rig.p.hand), b;
         if (target && wide && wide.matches) b = centre(target);
+        else if (target) { var tb = centre(target); b = { x: tb.x, y: Math.min(tb.y, -60) }; }   /* phones: the button is above now, so the plane flies up to it */
         else { var sr = stage.getBoundingClientRect(); b = { x: sr.left + sr.width * 0.5, y: w.innerHeight + 90 }; }
         var cx = (a.x + b.x) / 2, cy = Math.min(a.y, b.y) - 170, e = ease(fly), u = 1 - e;
         px = u * u * a.x + 2 * u * e * cx + e * e * b.x; py = u * u * a.y + 2 * u * e * cy + e * e * b.y;
@@ -342,25 +324,23 @@
 
   /* each ride: where it comes from, where Jerry sits on it (mx, my), and his riding pose */
   var RIDE = {
-    bike: { from: "left", seat: 1, mx: 0, my: -6, f: function (t) { var c = Math.sin(t * 9); return { p: { aL: -35, fL: -25, aR: -55, fR: -15, tilt: 4, smile: 1 }, ry: -Math.abs(c) * 2, ped: c * 9 }; } },
-    car: { from: "left", seat: 1, mx: -40, my: 25, f: function (t) { return { p: { aL: -30, fL: -50, aR: -35, fR: -25, smile: 1, brow: 1, hd: Math.sin(t * 2) * 3 }, ry: Math.sin(t * 13) * 1.5 }; } },
+    bike: { from: "left", mx: 0, my: -6, f: function (t) { var c = Math.sin(t * 9); return { p: { lL: c * 14, lR: -c * 14, aL: -35, fL: -25, aR: -55, fR: -15, tilt: 4, smile: 1 }, ry: -Math.abs(c) * 2 }; } },
+    car: { from: "left", mx: -40, my: 25, f: function (t) { return { p: { aL: -30, fL: -50, aR: -35, fR: -25, smile: 1, brow: 1, hd: Math.sin(t * 2) * 3 }, ry: Math.sin(t * 13) * 1.5 }; } },
     scooter: { from: "left", mx: -60, my: 10, f: function (t) { return { p: { lL: -30, lR: -30, aL: -45, fL: -40, aR: -40, fR: -40, tilt: -3, smile: 1 }, ry: Math.sin(t * 11) * 1.5 }; } },
     skate: { from: "left", mx: 0, my: -14, f: function (t) { var c = Math.sin(t * 2.4); return { p: { aL: 70, fL: -20, aR: -70, fR: 20, lL: 6, lR: -6, tilt: c * 6, smile: 1, brow: 1 }, rx: c * 45 }; } },
-    balloon: { from: "top", seat: 1, mx: 0, my: -6, f: function (t) { return { p: { aR: -165, fR: 0, aL: 40, fL: -20 + Math.sin(t * 6) * 25, smile: 1, brow: 1 }, ry: Math.sin(t * 1.6) * 10 }; } },
-    horse: { from: "left", seat: 1, mx: 0, my: -12, f: function (t) { var g = t * 11; return { p: { aL: -35, fL: -55, aR: -45, fR: -35, lL: 8, lR: -8, smile: 1, brow: 1, tilt: Math.sin(g) * 3 }, ry: -Math.abs(Math.sin(g)) * 12, vrot: Math.sin(g) * 2.5 }; } },
-    train: { from: "left", seat: 1, mx: -75, my: 0, f: function (t) { return { p: { aR: -160, fR: -10 + Math.sin(t * 5) * 6, aL: 0, smile: 1, brow: 1 }, ry: Math.sin(t * 16) * 1.5 }; } },
+    balloon: { from: "top", mx: 0, my: -22, f: function (t) { return { p: { aR: -165, fR: 0, aL: 40, fL: -20 + Math.sin(t * 6) * 25, smile: 1, brow: 1 }, ry: Math.sin(t * 1.6) * 10 }; } },
+    horse: { from: "left", mx: 0, my: -12, f: function (t) { var g = t * 11; return { p: { aL: -35, fL: -55, aR: -45, fR: -35, lL: 8, lR: -8, smile: 1, brow: 1, tilt: Math.sin(g) * 3 }, ry: -Math.abs(Math.sin(g)) * 12, vrot: Math.sin(g) * 2.5 }; } },
+    train: { from: "left", mx: -75, my: 0, f: function (t) { return { p: { aR: -160, fR: -10 + Math.sin(t * 5) * 6, aL: 0, smile: 1, brow: 1 }, ry: Math.sin(t * 16) * 1.5 }; } },
     jet: { from: "left", worn: true, mx: 0, my: 0, f: function (t, tr) { return { p: { aL: 25, fL: -30, aR: -25, fR: 30, lL: 3, lR: -3, smile: 1, brow: 1 }, lift: -Math.sin(seg(tr, T_B, T_C) * PI) * 150 }; } },
     bar: { from: "top", carry: true, mx: 0, my: -60, f: function (t) { var c = Math.sin(t * 2.6); return { p: { aL: 165, aR: -165, fL: 0, fR: 0, lL: c * 20, lR: c * 20, tilt: -c * 8, smile: 1 }, rx: c * 40 }; } },
-    boat: { from: "left", seat: 1, mx: 0, my: 46, f: function (t) { var c = Math.sin(t * 3); return { p: { aL: -20 + c * 20, fL: -40, aR: -30 + c * 25, fR: -30, smile: 1 }, ry: Math.sin(t * 2.2) * 7, vrot: Math.sin(t * 1.7) * 3, oar: c * 18 }; } },
+    boat: { from: "left", mx: 0, my: 22, f: function (t) { var c = Math.sin(t * 3); return { p: { aL: -20 + c * 20, fL: -40, aR: -30 + c * 25, fR: -30, smile: 1 }, ry: Math.sin(t * 2.2) * 7, vrot: Math.sin(t * 1.7) * 3, oar: c * 18 }; } },
     drone: { from: "top", carry: true, mx: 0, my: -70, f: function (t) { return { p: { aL: 165, aR: -165, fL: 0, fR: 0, lL: Math.sin(t * 2) * 10, lR: Math.sin(t * 2 + 0.5) * 10, smile: 1, brow: 1 }, ry: Math.sin(t * 3) * 8 }; } },
     pogo: { from: "left", mx: 0, my: -40, f: function (t) { return { p: { aL: -15, fL: -25, aR: 15, fR: 25, lL: 4, lR: -4, smile: 1, brow: 1 }, ry: -Math.abs(Math.sin(t * 7)) * 45 }; } }
   };
-  w.__jerryTest = { Rig: Rig, RIDE: RIDE };   /* for checking ride poses as still frames from the console */
   /* seconds: ride pulls in · hop on · ride · hop off · ride leaves */
   var T_A = 0.8, T_B = 1.05, T_C = 2.25, T_D = 2.5, T_E = 3.2;
 
   var lastY = w.scrollY, vel = 0, phase = 0, face = 1, beat = null, bubbleT = -1e9, t0 = w.performance.now(), raf = 0, prevNow = t0;
-  var SMOOTH = ["lL", "lR", "aL", "fL", "aR", "fR", "tilt", "hd", "smile", "brow", "look"], sm = {}, landT = -1e9, nextBlink = 2200, blinkT = -1e9;
   var trip = null, tIntro = -1, wasLanded = false, begun = false;                /* trip: { kind, t0 } */
 
   function current() {
@@ -411,13 +391,12 @@
       beat = b;
       if (b) {
         bub.textContent = b.say;
-        if (landed && out === 0 && !first && RIDE[b.ride]) { trip = { kind: b.ride, t0: now }; bubbleT = now + T_B * 1000; }
+        if (landed && out === 0 && !first && RIDE[b.ride]) { trip = { kind: b.ride, t0: now }; bubbleT = now + T_D * 1000; }
         else { trip = null; bubbleT = b.el.id === "top" ? tIntro + 1800 : now; }
       }
     }
     if (trip && (!landed || out > 0)) trip = null;
     if (landed && !wasLanded && !trip) bubbleT = now;
-    if (landed && !wasLanded && begun) landT = now;                       /* touchdown: a little squash */
     wasLanded = landed;
     var tr = trip ? (now - trip.t0) / 1000 : 99;
     if (trip && tr >= T_E) { trip = null; tr = 99; }
@@ -469,12 +448,6 @@
       else if (act === "shrug") { k = Math.abs(Math.sin(t * 2.2)); s.aL = mix(s.aL, 30, q); s.fL = mix(0, 100, q); s.aR = mix(s.aR, -30, q); s.fR = mix(0, -100, q); s.bob = mix(s.bob, -k * 5, q); s.brow = k * q; s.hd = Math.sin(t * 2.2) * 6 * q; s.smile = mix(s.smile, 0.3, q); }
     }
 
-    /* v5 polish: he breathes while he stands, and blinks */
-    if (idle > 0.01) { var br = Math.sin(t * 2.1) * idle; s.bob = (s.bob || 0) + br * 1.6; s.aL = (s.aL || 0) + br * 1.4; s.aR = (s.aR || 0) - br * 1.4; s.hd = (s.hd || 0) + Math.sin(t * 0.9) * 1.6 * idle; }
-    if (now - tIntro > nextBlink) { blinkT = now; nextBlink = now - tIntro + 2200 + Math.random() * 2600; }
-    var bk = (now - blinkT) / 150; s.blink = bk < 1 ? Math.sin(bk * PI) : 0;
-    var lk = (now - landT) / 420; if (lk < 1) s.sq = Math.sin(lk * PI) * 0.1 * (1 - lk * 0.5);
-
     /* the ride: pulls in, he hops on, rides, hops off, it leaves */
     if (trip) {
       var R = RIDE[trip.kind], aK = ease(clamp(tr / T_A)), eK = seg(tr, T_D, T_E), eE = eK * eK;
@@ -490,9 +463,6 @@
       for (var key in o.p) s[key] = mix(s[key] || 0, o.p[key], m);
       s.x = (R.mx + (o.rx || 0)) * m; s.y = (R.my + (o.ry || 0) + (o.lift || 0)) * m - hop * 45;
       if (tr < T_A) s.hd = -6 * aK;
-      if (R.seat) { s.seat = seg(m, 0.5, 0.95); s.ped = o.ped || 0; }
-      var hk = tr >= T_B && tr < T_B + 0.3 ? (tr - T_B) / 0.3 : tr >= T_D && tr < T_D + 0.3 ? (tr - T_D) / 0.3 : -1;
-      if (hk >= 0) s.sq = Math.sin(hk * PI) * 0.08;                        /* lands on the ride, lands back on the floor */
     }
     if (plane && inP > 0) {
       s.x = mix(s.x || 0, plane.x, inP);
@@ -503,14 +473,10 @@
     var px = -out * (Wd + 30);
     var py = boxY + Math.sin(now / 520) * 4 * intro;
     box.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
-    /* every joint eases towards its pose, so gestures blend into each other instead of snapping */
-    var kf = 1 - Math.exp(-dt * 20);
-    for (var si = 0; si < SMOOTH.length; si++) { var sk = SMOOTH[si], sv = s[sk] || 0; sm[sk] = sm[sk] == null ? sv : sm[sk] + (sv - sm[sk]) * kf; s[sk] = sm[sk]; }
     rig.pose(s);
     box.style.opacity = (1 - seg(out, 0.6, 1)).toFixed(2);
     var ready = drop < 0.02 ? now - tIntro > 1800 : landed;
-    /* v6: the bubble stays over him for as long as he is in that part of the page (Harsh: "each time add a dialog box over the character") */
-    var showBubble = beat && ready && now >= bubbleT && intro === 0 && out === 0;
+    var showBubble = beat && ready && now >= bubbleT && now - bubbleT < 4200 && (!trip || tr >= T_D) && intro === 0 && out === 0 && speed < 0.6;
     bub.classList.toggle("is-on", !!showBubble);
     box.classList.toggle("is-up", drop < 0.5);
     raf = w.requestAnimationFrame(frame);
