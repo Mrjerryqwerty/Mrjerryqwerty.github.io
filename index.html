@@ -135,7 +135,7 @@
   } catch (e) {}
 })(document, window);
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@600&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@125,800&amp;family=Caveat:wght@600&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/kytes-rebuild.css">
   <link rel="stylesheet" href="css/lead-record.css">
@@ -145,6 +145,8 @@
   <link rel="stylesheet" href="css/v2.css">
   <link rel="stylesheet" href="css/v3.css">
   <link rel="stylesheet" href="css/booth.css">
+  <link rel="stylesheet" href="css/builds.css">
+  <link rel="stylesheet" href="css/career.css">
 </head>
 <!-- data-trailer-video: put a short muted clip here (for example assets/trailer.mp4) and it plays behind the trailer cards. Empty = type-only trailer. -->
 <body data-trailer-video="">
@@ -168,6 +170,7 @@
       <button type="button" class="nav-menu js-only" aria-expanded="false" aria-controls="site-nav-list">Menu</button>
       <ul id="site-nav-list">
         <li><a href="#picks">Work</a></li>
+        <li><a href="#builds">Builds</a></li>
         <li><a href="#proof">Results</a></li>
         <li><a href="#career">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -589,6 +592,267 @@
       </div>
     </section>
 
+    <!-- 3a. Marketing builds (9 Dec 2026, local until Harsh says to publish). Each row: a generic use case first, then where it ran.
+         Source: the "Marketing builds: use cases and case studies" doc. Only figures already approved in _brief/nutriventia-figures.md
+         (items 3, 4, 7, 8) appear here; every figure still marked "needs OK" in the doc is left out. -->
+    <section id="builds" data-stage="2" aria-labelledby="builds-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 id="builds-title" class="h2">
+            <span class="h2-plain">Marketing builds<span class="sr-only">:</span></span>
+            <span class="h2-line">Ten things I built, <span class="bx-grad">and where they ran.</span></span>
+          </h2>
+        </div>
+        <p class="sec-intro">Each one fixes a problem most marketing teams have. Open a row for the use case, then the case study.</p>
+
+        <div class="bx-filter js-only" role="group" aria-label="Show builds by type">
+          <button type="button" class="bx-chip" data-cat="all" aria-pressed="true">All <span>10</span></button>
+          <button type="button" class="bx-chip" data-cat="events" aria-pressed="false">Events <span>4</span></button>
+          <button type="button" class="bx-chip" data-cat="content" aria-pressed="false">Content <span>1</span></button>
+          <button type="button" class="bx-chip" data-cat="crm" aria-pressed="false">CRM and email <span>2</span></button>
+          <button type="button" class="bx-chip" data-cat="ai" aria-pressed="false">AI and data <span>3</span></button>
+        </div>
+        <p class="bx-status sr-only" role="status" aria-live="polite"></p>
+
+        <ol class="builds">
+          <li class="build" id="build-01" data-cat="events">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><g class="i-rot"><circle cx="24" cy="25" r="15"/><path d="M24 10v30M9 25h30M13.4 14.4l21.2 21.2M34.6 14.4L13.4 35.6"/></g><circle cx="24" cy="25" r="3.5" fill="currentColor"/><path d="M20.5 3.5h7L24 9.5z" fill="currentColor"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">01</span><h3 class="build-name">Booth quiz wheel</h3><span class="build-line">Turns a trade-show prize wheel into leads people are happy to give.</span></span>
+                <span class="build-tag">Events</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Prize wheels pull crowds, but the spins rarely turn into leads. Here the host taps where the wheel stopped, the visitor answers two quick questions about that product and learns the answer either way, then finishes with a work email that goes straight into the CRM. If the booth Wi-Fi drops, the tablet keeps the entry and sends it later.</p>
+                  <p class="build-good"><strong>Good for:</strong> trade shows, product launches, sampling stands, conferences.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · SupplySide Global 2026, Las Vegas</p>
+                  <p>Ran on a tablet at our booth for the three show days. I cut every step a busy booth doesn't need: a dropdown became nine tappable product cards, tapping an answer locks it in, and the form shrank to one field, work email. 22 fact-checked questions, connected to a Zoho CRM web form so there's no server to run.</p>
+                  <p class="build-result">Captured visitor registrations straight into the CRM.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Next.js · Supabase · Zoho CRM web forms · Claude</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-02" data-cat="events">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><circle class="i-pop" cx="16" cy="27" r="2.4" fill="currentColor" style="--d:0s"/><circle class="i-pop" cx="24" cy="27" r="2.4" fill="currentColor" style="--d:.2s"/><circle class="i-pop" cx="32" cy="27" r="2.4" fill="currentColor" style="--d:.4s"/><circle class="i-pop" cx="16" cy="34" r="2.4" fill="currentColor" style="--d:.6s"/><circle class="i-pop" cx="24" cy="34" r="2.4" fill="currentColor" style="--d:.8s"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">02</span><h3 class="build-name">Event meeting hub</h3><span class="build-line">One live schedule for a sales team at a show, with an AI prep brief for every meeting.</span></span>
+                <span class="build-tag">Events</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>A show's meeting plan usually lives in one Excel file that is out of date by the first morning. This puts each rep's meetings on their phone, shows the whole team at a glance, and writes a one-tap prep brief for any meeting: what the company does, why they may care, talking points and questions to ask.</p>
+                  <p class="build-good"><strong>Good for:</strong> trade shows, sales kick-offs, roadshows, any multi-day event with dozens of meetings.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · SupplySide Global 2026, Las Vegas</p>
+                  <p>Replaced the shared meetings file for our show team. Sign-in with Microsoft work accounts, access rules in the database, an Excel importer that checks the plan before anything is saved, and free AI models with a fallback when one is busy. Plus two step-by-step guides and two short training videos.</p>
+                  <p class="build-result">Live before show week. The team ran the show schedule from their phones.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> JavaScript · Supabase · Vercel · Microsoft sign-in · OpenRouter · Claude</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-03" data-cat="events">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="7" y="14" width="34" height="25" rx="4"/><path d="M8.5 37l11-10M39.5 37l-11-10"/><path class="i-flap" d="M8 16l16 12 16-12"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">03</span><h3 class="build-name">Envelope invite with RSVP tracking</h3><span class="build-line">An event invite that opens like an envelope, with a ten-second RSVP and automatic reminders.</span></span>
+                <span class="build-tag">Events</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Invites to a client dinner look like every other email, and the replies end up scattered across inboxes. Guests open a branded page where an envelope reveals the event, RSVP in ten seconds, and every answer lands in one list the host can export. People who didn't open get the invite again; confirmed guests get reminders.</p>
+                  <p class="build-good"><strong>Good for:</strong> client dinners, conference happy hours, launch parties, VIP sessions.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · An evening reception at SupplySide Global 2026</p>
+                  <p>I mapped the journey first (send, open, RSVP, host list, reminders), then built the invite page and form, a passcode-protected guest list with an Excel export, and the emails in Zoho Campaigns: the invite, a resend to non-openers and two reminders to confirmed guests.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> HTML, CSS and JavaScript · Zoho Campaigns</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-04" data-cat="events">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M9 9h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H19l-8 7v-7H9a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><circle class="i-dot" cx="13" cy="19" r="2.2" fill="currentColor" style="--d:0s"/><circle class="i-dot" cx="21" cy="19" r="2.2" fill="currentColor" style="--d:.15s"/><circle class="i-dot" cx="29" cy="19" r="2.2" fill="currentColor" style="--d:.3s"/><path d="M41 21a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-1v5l-6-5h-8a3 3 0 0 1-3-3v-1"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">04</span><h3 class="build-name">Pre-show LinkedIn outreach</h3><span class="build-line">A low-cost LinkedIn sequence that books meetings before an event starts.</span></span>
+                <span class="build-tag">Events</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Most booth meetings are won before the show opens, and cold email to attendees is easy to ignore. A priority list of decision makers gets a connection request with a short note naming the booth and dates, then a thank-you with a booking link, then one follow-up, all sent in the event city's working hours.</p>
+                  <p class="build-good"><strong>Good for:</strong> trade shows, conferences, roadshows.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · SupplySide Global 2026, 15–27 October</p>
+                  <p>Matched attendee companies to decision makers, enriched them with Apollo, and ran a three-step HeyReach sequence from my own LinkedIn account with a Microsoft Bookings link. Interested replies went to sales. Next time I'd start four to six weeks before the show.</p>
+                  <ul class="build-stats">
+                    <li><span class="num" data-count="234">234</span> connection requests</li>
+                    <li><span class="num" data-count="13.7" data-suffix="%">13.7%</span> accepted</li>
+                    <li><span class="num" data-count="28.1" data-suffix="%">28.1%</span> of those replied</li>
+                    <li><span class="num">7 of 9</span> replies interested</li>
+                  </ul>
+                </div>
+                <p class="build-tools"><span>Built with</span> LinkedIn Sales Navigator · Apollo · HeyReach · Microsoft Bookings</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-05" data-cat="content">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="5" y="10" width="38" height="27" rx="5"/><path class="i-pulse" d="M20 17v13l11-6.5z" fill="currentColor"/><path d="M14 43h20"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">05</span><h3 class="build-name">Videos made with code</h3><span class="build-line">Short brand videos built from a script, so one source gives every format.</span></span>
+                <span class="build-tag">Content</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Social video moves fast, and a design team can't always turn an event day or a trending moment into a finished video while it still matters. With the video in code, scenes, captions and timing live in one file: change a line and render again. Voiceovers come from the script, subtitles are burned in, and one source renders vertical, square and horizontal, plus regional versions.</p>
+                  <p class="build-good"><strong>Good for:</strong> event recaps, trending moments, product explainers, training videos.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · Two videos for Nutriventia</p>
+                  <p>A day-one recap reel from SupplySide Global, and a 72-second animated office comedy that rode a widely shared email outage to make CaffXtend™ memorable as an ingredient. I wrote the story, generated the voices, scored the music, rendered a US version from its own timeline, and wrote the caption rules: B2B wording, approved claims only, and the FDA footnote.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Remotion (React) · text-to-speech · Claude</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-06" data-cat="crm">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M24 42V22"/><path class="i-grow" d="M24 27c-9 0-13-6-13-13 8 0 13 5 13 13z"/><path class="i-grow" style="--d:.35s" d="M24 23c0-8 5-13 13-13 0 7-4 13-13 13z"/><path d="M13 42h22"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">06</span><h3 class="build-name">Low-score lead nurture</h3><span class="build-line">A CRM email journey that keeps not-yet-ready leads warm and hands them to sales when they are.</span></span>
+                <span class="build-tag">CRM and email</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Leads below the sales-ready score usually get no follow-up and go cold. Every one of them is enrolled automatically and gets four emails over 15 days, with resends to anyone who didn't open. A lead leaves the moment it replies, becomes sales-ready or unsubscribes, and a daily report flags weak opens, bounces and unsubscribes.</p>
+                  <p class="build-good"><strong>Good for:</strong> any B2B team with a lead score and a pile of leads that aren't ready to talk yet.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · Nutriventia, Zoho CRM</p>
+                  <p>Built the cadence on a saved CRM view of every low-score lead, made the four email templates from one script in the brand's colours (company, products, technology, track record), and wrote a one-page playbook for sales plus the daily report. Live since 3 December 2026.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Zoho CRM Cadences · HTML email · Claude</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-07" data-cat="crm">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M22 11a15 15 0 1 0 15 15H22z"/><path class="i-slice" d="M27 6a15 15 0 0 1 15 15H27z" fill="currentColor"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">07</span><h3 class="build-name">Segmented content emailer</h3><span class="build-line">Send one piece of content by region, then find out which readers are already sales-ready.</span></span>
+                <span class="build-tag">CRM and email</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>A white paper sent to the whole database in one blast gets average results and tells you little. Split the list by relationship and region, test subject lines in every send, gate the content behind a short form, then match every opener and download back to the CRM to see who is new, who came back and who is worth a call.</p>
+                  <p class="build-good"><strong>Good for:</strong> white papers, research reports, award news, product launches.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · A men's health white paper, International Men's Day 2026</p>
+                  <p>Four regional sends in Zoho Campaigns with A/B subject lines and a gated landing page, then an opener analysis against Zoho CRM. Most downloads came from accounts we already knew, so it worked best as a re-engagement touch.</p>
+                  <ul class="build-stats">
+                    <li><span class="num" data-count="3026" data-group>3,026</span> emails sent</li>
+                    <li><span class="num" data-count="23.4" data-suffix="%">23.4%</span> open rate</li>
+                    <li><span class="num" data-count="11">11</span> white-paper leads</li>
+                    <li><span class="num" data-count="94">94</span> openers already sales-ready</li>
+                  </ul>
+                </div>
+                <p class="build-tools"><span>Built with</span> Zoho CRM · Zoho Campaigns · Zoho LandingPage · Excel</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-08" data-cat="ai">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M29.5 29.5L41 41"/><path class="i-twinkle" d="M20 12l2.2 5.8L28 20l-5.8 2.2L20 28l-2.2-5.8L12 20l5.8-2.2z" fill="currentColor" stroke="none"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">08</span><h3 class="build-name">AI search visibility tracker</h3><span class="build-line">Shows how often AI assistants name your brand when buyers ask without naming anyone.</span></span>
+                <span class="build-tag">AI and data</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Buyers now ask ChatGPT, Gemini and Google's AI which suppliers to consider, and no analytics tool shows whether you come up. The tracker asks a fixed set of brand-free buyer questions every week, scores which brands each answer names, and charts mention rate and share of voice over time. A button reruns everything; a box tests any prompt.</p>
+                  <p class="build-good"><strong>Good for:</strong> any brand whose buyers research with AI, and any team starting answer engine optimisation (<abbr title="answer engine optimisation">AEO</abbr>).</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · Nutriventia, December 2026</p>
+                  <p>30 buyer questions scored against a list of competitors. A dashboard on Vercel's free plan with the data in Supabase, an automatic Gemini run every Monday in three batches to stay inside the free limits, and a monthly manual round of ChatGPT and Google AI Mode. Live since 4 December 2026, as step two of an AEO plan.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Next.js · Vercel · Supabase · Gemini API · Claude</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-09" data-cat="ai">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 42h36"/><rect class="i-bar" x="10" y="24" width="7" height="18" rx="2" fill="currentColor" stroke="none" style="--d:0s"/><rect class="i-bar" x="21" y="12" width="7" height="30" rx="2" fill="currentColor" stroke="none" style="--d:.2s"/><rect class="i-bar" x="32" y="18" width="7" height="24" rx="2" fill="currentColor" stroke="none" style="--d:.4s"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">09</span><h3 class="build-name">Self-updating dashboards</h3><span class="build-line">Marketing dashboards that refresh every morning, even where the platform offers no easy data access.</span></span>
+                <span class="build-tag">AI and data</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>Most teams start the day by opening four platforms and copying numbers into a sheet, because API access is blocked by an admin or a paid plan. Every weekday morning an AI agent opens each platform's own report, read-only, saves a dated snapshot and publishes fresh numbers before anyone logs in. If a sign-in has expired, it stops and says so.</p>
+                  <p class="build-good"><strong>Good for:</strong> teams on free or locked-down plans, agencies reporting across many accounts.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · Three dashboards at Nutriventia</p>
+                  <p>Website traffic from Google Analytics 4; the live LinkedIn campaign by day, ad set and ad (Campaign Manager has no daily view, so the agent reads one day at a time); and every campaign in one table across Zoho CRM, Zoho Campaigns and LinkedIn. The numbers stay internal.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Claude scheduled tasks · Claude in Chrome · PowerShell</p>
+              </div>
+            </details>
+          </li>
+          <li class="build" id="build-10" data-cat="ai">
+            <details>
+              <summary>
+                <span class="build-ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><g class="i-rot i-slow"><circle cx="24" cy="24" r="10"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.6 10.6l5 5M32.4 32.4l5 5M10.6 37.4l5-5M32.4 15.6l5-5" stroke-width="4.5"/></g><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg></span>
+                <span class="build-head"><span class="build-n" aria-hidden="true">10</span><h3 class="build-name">Marketing ops autopilot</h3><span class="build-line">Status updates, goal tracking and file sharing that run themselves.</span></span>
+                <span class="build-tag">AI and data</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="build-body">
+                <div class="build-col">
+                  <p class="build-label">Use case</p>
+                  <p>A marketer loses hours a week to admin. Three scheduled agents take it over: one updates the task tracker from yesterday's work, one checks live numbers against each goal at midday and writes a short action plan, and one files new work into a shared folder by topic, after a privacy check.</p>
+                  <p class="build-good"><strong>Good for:</strong> solo marketers and small teams who want their work visible without extra effort.</p>
+                </div>
+                <div class="build-col">
+                  <p class="build-label">Case study · My own work at Nutriventia</p>
+                  <p>Asana tasks updated with done and pending items and links to the files; five yearly goals tracked against Zoho CRM, Outlook, Asana and Semrush; and a twice-daily copy of my work into a shared OneDrive folder the team can browse.</p>
+                </div>
+                <p class="build-tools"><span>Built with</span> Claude scheduled tasks · Asana · Zoho CRM · Microsoft 365 · Semrush · PowerShell</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- 3b. The data: every published number in one wall, then the markets (v2). Facts only: _brief/facts.md and nutriventia-figures.md. -->
     <section id="proof" data-stage="2" aria-labelledby="proof-title">
       <div class="wrap">
@@ -845,7 +1109,7 @@
             <span class="h2-line">Six roles since 2020.</span>
           </h2>
         </div>
-        <p class="sec-intro">Newest first. Open a row for the details.</p>
+        <p class="sec-intro">Newest first. Each stop on the line opens for the details.</p>
 
         <div class="career-tools js-only">
           <div class="chips" role="group" aria-label="Filter the career by skill">
@@ -866,6 +1130,7 @@
           <li class="role" data-role="nutriventia" data-company="Nutriventia" data-skills="paid automation seo events">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/nutriventia.png" alt="" width="213" height="30" loading="lazy" decoding="async"></span><span class="role-yr">2026</span></span>
                 <h3 class="role-co">Nutriventia <span class="tag">Current</span></h3>
                 <span class="role-title">Senior Deputy Manager – Marketing</span>
                 <span class="role-dates">Sep 2026 – present · Mumbai</span>
@@ -882,6 +1147,7 @@
           <li class="role" data-role="kytes" data-company="Kytes" data-skills="paid">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/kytes.svg" alt="" width="134" height="47" loading="lazy" decoding="async"></span><span class="role-yr">2026</span></span>
                 <h3 class="role-co">Kytes</h3>
                 <span class="role-title">Digital Marketing Associate</span>
                 <span class="role-dates">Mar 2026 – Sep 2026 · Pune</span>
@@ -903,6 +1169,7 @@
           <li class="role" data-role="simpleworks" data-company="SimpleWorks" data-skills="automation seo events creators">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/simpleworks.png" alt="" width="320" height="144" loading="lazy" decoding="async"></span><span class="role-yr">2024</span></span>
                 <h3 class="role-co">SimpleWorks</h3>
                 <span class="role-title">Marketing Executive, then Marketing Lead</span>
                 <span class="role-dates">Jun 2024 – Aug 2025, then Aug 2025 – Jan 2026</span>
@@ -925,6 +1192,7 @@
           <li class="role" data-role="youthbeat" data-company="Youthbeat" data-skills="creators">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/youthbeat.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span class="role-yr">2023</span></span>
                 <h3 class="role-co">Youthbeat</h3>
                 <span class="role-title">Marketing Specialist</span>
                 <span class="role-dates">Nov 2023 – Jun 2024</span>
@@ -942,6 +1210,7 @@
           <li class="role" data-role="oppo" data-company="OPPO India" data-skills="design events">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/oppo.svg" alt="" width="85" height="22" loading="lazy" decoding="async"></span><span class="role-yr">2022</span></span>
                 <h3 class="role-co">OPPO India</h3>
                 <span class="role-title">Graphic Designer</span>
                 <span class="role-dates">Jan 2022 – Oct 2023</span>
@@ -960,6 +1229,7 @@
           <li class="role" data-role="lemontree" data-company="Lemon Tree Hotels" data-skills="creators">
             <details>
               <summary>
+                <span class="role-stop" aria-hidden="true"><span class="role-logo"><img src="assets/logos/lemontree.png" alt="" width="420" height="224" loading="lazy" decoding="async"></span><span class="role-yr">2020</span></span>
                 <h3 class="role-co">Lemon Tree Hotels</h3>
                 <span class="role-title">Marketing Executive</span>
                 <span class="role-dates">Jan 2020 – Dec 2021</span>
@@ -1395,13 +1665,14 @@
       <nav aria-label="Page index">
         <ol class="foot-index">
           <li><a href="#picks"><span>Work</span> <span>01</span></a></li>
-          <li><a href="#proof"><span>Results</span> <span>02</span></a></li>
-          <li><a href="#career"><span>Experience</span> <span>03</span></a></li>
-          <li><a href="#method"><span>How I work</span> <span>04</span></a></li>
-          <li><a href="#about"><span>About</span> <span>05</span></a></li>
-          <li><a href="#channels"><span>Outside work</span> <span>06</span></a></li>
-          <li><a href="#faq"><span>Questions</span> <span>07</span></a></li>
-          <li><a href="#contact"><span>Contact</span> <span>08</span></a></li>
+          <li><a href="#builds"><span>Builds</span> <span>02</span></a></li>
+          <li><a href="#proof"><span>Results</span> <span>03</span></a></li>
+          <li><a href="#career"><span>Experience</span> <span>04</span></a></li>
+          <li><a href="#method"><span>How I work</span> <span>05</span></a></li>
+          <li><a href="#about"><span>About</span> <span>06</span></a></li>
+          <li><a href="#channels"><span>Outside work</span> <span>07</span></a></li>
+          <li><a href="#faq"><span>Questions</span> <span>08</span></a></li>
+          <li><a href="#contact"><span>Contact</span> <span>09</span></a></li>
         </ol>
       </nav>
       <p class="foot-controls js-only">
@@ -1433,5 +1704,7 @@
   <script defer src="js/lead-record.js"></script>
   <script defer src="js/v2.js"></script>
   <script defer src="js/booth.js"></script>
+  <script defer src="js/builds.js"></script>
+  <script defer src="js/career.js"></script>
 </body>
 </html>
