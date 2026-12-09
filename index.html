@@ -23,6 +23,25 @@
   <link rel="canonical" href="https://harshkanojiya.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- v19 (9 Dec 2026): Google Analytics 4, on the live domain only (not localhost or previews). Ad signals off. -->
+  <script>
+    (function () {
+      if (location.hostname !== "harshkanojiya.com" && location.hostname !== "www.harshkanojiya.com") return;
+      var id = "G-46HLZMBV01", s = document.createElement("script");
+      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      /* contact clicks (Email me, Book a call, LinkedIn, Copy) and résumé opens count as leads */
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("[data-contact], [data-resume-link], a[href$=\".pdf\"]");
+        if (!a) return;
+        var kind = a.getAttribute("data-contact") || "resume";
+        gtag("event", "generate_lead", { method: kind, link_text: (a.textContent || "").trim().slice(0, 40) });
+      }, true);
+    })();
+  </script>
   <meta name="author" content="Harsh Kanojiya">
   <!-- v18 SEO (9 Dec 2026): one address for search engines; the old GitHub Pages copy forwards here -->
   <script>if (location.hostname === "mrjerryqwerty.github.io") location.replace("https://harshkanojiya.com/" + location.search + location.hash);</script>
@@ -182,7 +201,7 @@
         <div class="hero-copy hero-body">
           <p class="hero-role">Senior Deputy Manager – Marketing at Nutriventia. Mumbai.</p>
           <p class="hero-intro">I'm Harsh. I do B2B demand generation, and I spent two years as a graphic designer, so I build my own creative.</p>
-          <p class="hero-scoring js-only">This page scores you like a lead: +5 for every 15 seconds you stay. Nothing is sent unless you submit your details. <button type="button" class="btn btn--text" data-open-record>Why this score?</button></p>
+          <p class="hero-scoring js-only">This page scores you like a lead: +5 for every 15 seconds you stay. The score stays in this tab unless you submit your details. <button type="button" class="btn btn--text" data-open-record>Why this score?</button></p>
           <p class="hero-scoring no-js-only">With scripts on, this page scores you like a lead while you read. They're off, so nobody's counting.</p>
           <div class="hero-actions">
             <div class="hero-cta">
@@ -1263,7 +1282,7 @@
         <div class="split-body faq-list">
           <details id="faq-tracking" class="x-off">
             <summary><span>Is this site actually tracking me?</span><span class="plus" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>No. The score is a few lines of JavaScript running in this tab. No analytics, no pixels, no cookies, nothing stored and nothing sent anywhere. Refresh the page and your record is gone. The only outside request this page makes is for its fonts. It's a personal site and a demo: it isn't connected to any CRM, mine or my employer's. Tracking setups are part of the day job, so I know exactly what I left out.</p></div>
+            <div class="faq-a"><p>Lightly. Google Analytics counts visits (pages, rough location, device) so I can see what gets read. Ad signals and ad personalisation are switched off, and there are no ad pixels. The lead score is separate: a few lines of JavaScript running in this tab, never stored and never sent. Refresh the page and your record is gone. It's a personal site and a demo: it isn't connected to any CRM, mine or my employer's. Tracking setups are part of the day job, so I know exactly what I left out.</p></div>
           </details>
           <details id="faq-score" class="x-off">
             <summary><span>What's a lead score, in plain words?</span><span class="plus" aria-hidden="true"></span></summary>
@@ -1337,7 +1356,7 @@
 
         <div class="receipt js-only" role="group" aria-label="Visit report">
           <p class="receipt-title">Visit report</p>
-          <p class="receipt-sub">Counted in this tab. Sent nowhere.</p>
+          <p class="receipt-sub">Counted in this tab. The score is never sent.</p>
           <dl>
             <div><dt>Impressions</dt><dd>1 (you)</dd></div>
             <div><dt>Time on page</dt><dd data-rc="time">0 min 0 s</dd></div>
@@ -1356,7 +1375,7 @@
   <footer id="site-footer" class="on-ink">
     <div class="wrap">
       <div class="footer-lines">
-        <p>No cookies, no analytics, no tracking.</p>
+        <p>Google Analytics counts visits; no ad tracking. Your lead score never leaves this tab.</p>
         <p>A personal site. Nothing here speaks for my employer.</p>
       </div>
       <ul class="footer-links">
