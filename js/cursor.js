@@ -59,6 +59,9 @@
   d.addEventListener("pointermove", function (e) {
     if (e.pointerType && e.pointerType !== "mouse") return;
     mx = e.clientX; my = e.clientY;
+    /* a modal <dialog> (the lead record) sits in the browser's top layer, above this canvas:
+       hand back the normal cursor there, or no cursor shows at all (Harsh, 9 Dec 2026) */
+    if (e.target && e.target.closest && e.target.closest("dialog[open]")) { if (on) off(); return; }
     if (!on) { on = true; x = mx; y = my; pts = []; root.classList.add("has-ball"); }
     var t = e.target && e.target.closest ? e.target : null;
     if (t && t.closest("input, textarea, select")) goal = 0;
