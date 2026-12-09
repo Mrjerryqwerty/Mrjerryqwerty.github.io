@@ -463,7 +463,7 @@ html.can-flutter .hero-hint { display: inline; }
   .role:has(details[open]), .role summary:hover { background: var(--card); }
   .role summary { align-items: baseline; padding: var(--sp-5) var(--sp-4); border-radius: 0; }
   .role-headline { margin-top: 0; }
-  .role .plus { position: static; align-self: center; }
+  .role .plus { position: relative; align-self: center; }   /* relative, not static: the cross inside is positioned against it (9 Dec 2026 fix) */
   .role-body { row-gap: var(--sp-4); padding: 0 var(--sp-4) var(--sp-6); }
   .role-body > * { grid-column: 2 / 5; }
 }

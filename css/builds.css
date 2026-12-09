@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Marketing builds (9 Dec 2026, local until Harsh says to publish).
+   v3, same day: Harsh didn't like the four-colour version and picked "blueprint":
+   grid paper, thin cyan lines, spec-sheet labels, one colour only (the site's --hot cyan).
+   Rows draw their outline in as they arrive, the icon of the row on screen plays,
+   numbers count up when a row opens. Script: js/builds.js. Jerry acts out each kind
+   of build (js/jerry.js). The four-colour version is backed up in
+   Portfolio\_backup-builds-multicolour-2026-12-09.
+   ========================================================================== */
+
+#builds {
+  --bp: var(--hot);
+  --bp-dim: color-mix(in srgb, var(--bp) 38%, transparent);
+  --sheet: color-mix(in srgb, #0B2A55 45%, var(--paper));
+  position: relative; isolation: isolate;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--bp) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--bp) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--bp) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--bp) 7%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  border-block: 1px solid var(--bp-dim);
+}
+#builds .bx-grad { color: var(--bp); }
+/* Heading font for this section only: Archivo Expanded (Harsh picked it from five, 9 Dec 2026). The rest of the site stays Impact.
+   It is wider than Impact, so it is set smaller. Loaded in index.html's Google Fonts link (Archivo wdth 125, wght 800). */
+#builds { --bx-font: "Archivo", "Arial Black", "Segoe UI", Arial, sans-serif; }
+#builds .h2-line {
+  font-family: var(--bx-font); font-weight: 800; font-stretch: 125%; font-variation-settings: "wdth" 125;
+  font-size: max(1.75rem, calc(var(--fs-h2) * 0.62)); line-height: 1.05; letter-spacing: 0;
+}
+#builds .sec-intro { margin-bottom: var(--sp-5); color: var(--ink-2); }
+
+/* ---------- filter chips: dashed outlines, the chosen one filled ---------- */
+.bx-filter { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.bx-chip {
+  display: inline-flex; align-items: center; gap: 0.55em; min-height: 44px; padding: 0 1rem;
+  font: 500 0.8125rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); cursor: pointer;
+  background: var(--sheet); border: 1px dashed var(--bp-dim); border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.bx-chip span { color: var(--bp); }
+.bx-chip:hover { border-style: solid; border-color: var(--bp); }
+.bx-chip[aria-pressed="true"] { color: var(--paper); background: var(--bp); border: 1px solid var(--bp); }
+.bx-chip[aria-pressed="true"] span { color: var(--paper); opacity: 0.75; }
+.bx-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- the rows: spec sheets ---------- */
+.builds { display: grid; margin: 0; padding: 0; list-style: none; }
+.build { padding-bottom: var(--sp-3); }   /* rows touch (the space sits inside each li), so Jerry's "row on screen" never falls in a gap */
+.build > details {
+  position: relative; border-radius: 6px; background: color-mix(in srgb, var(--sheet) 92%, transparent);
+  border: 1px dashed var(--bp-dim);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.build > details[open] { border-style: solid; border-color: var(--bp); background: color-mix(in srgb, var(--paper) 70%, var(--sheet)); }
+.build.is-now > details { border-style: solid; border-color: var(--bp); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp) 14%, transparent); }
+@media (hover: hover) {
+  .build > details:hover { border-style: solid; border-color: var(--bp); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp) 14%, transparent); }
+}
+/* corner ticks, like a drawing sheet */
+.build > details::before {
+  content: ""; position: absolute; inset: -5px; pointer-events: none;
+  background:
+    linear-gradient(var(--bp), var(--bp)) 0 0 / 10px 1px, linear-gradient(var(--bp), var(--bp)) 0 0 / 1px 10px,
+    linear-gradient(var(--bp), var(--bp)) 100% 0 / 10px 1px, linear-gradient(var(--bp), var(--bp)) 100% 0 / 1px 10px,
+    linear-gradient(var(--bp), var(--bp)) 0 100% / 10px 1px, linear-gradient(var(--bp), var(--bp)) 0 100% / 1px 10px,
+    linear-gradient(var(--bp), var(--bp)) 100% 100% / 10px 1px, linear-gradient(var(--bp), var(--bp)) 100% 100% / 1px 10px;
+  background-repeat: no-repeat; opacity: 0.8;
+}
+
+.build summary {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; column-gap: var(--sp-4); align-items: center;
+  padding: var(--sp-4); list-style: none; cursor: pointer;
+}
+.build summary::-webkit-details-marker { display: none; }
+.build summary:focus-visible { outline: 2px solid var(--bp); outline-offset: 2px; border-radius: 6px; }
+
+/* icon: a drawn circle */
+.build-ico {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--bp);
+  border: 1px solid var(--bp-dim); background: var(--sheet);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.build-ico svg { width: 30px; height: 30px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.build-ico svg * { transform-box: fill-box; transform-origin: center; }
+.build > details[open] .build-ico, .build.is-now .build-ico { border-color: var(--bp); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bp) 12%, transparent); }
+
+.build-head { display: grid; gap: 4px; min-width: 0; }
+.build-n { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bp); }
+.build-n::before { content: "Build "; }
+.build-name {
+  margin: 0; font: 800 clamp(1.05rem, 0.85rem + 0.9vw, 1.6rem)/1.1 var(--bx-font); font-stretch: 125%; font-variation-settings: "wdth" 125;
+  letter-spacing: 0; text-transform: uppercase;
+}
+.build-line { max-width: 60ch; margin-top: 2px; color: var(--ink-2); line-height: 1.45; }
+.build-tag {
+  grid-column: 2; justify-self: start; margin-top: var(--sp-2);
+  font: 500 0.6875rem/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2);
+}
+.build-tag::before { content: "/ "; color: var(--bp); }
+.build .plus { grid-column: 3; grid-row: 1; border: 1px solid var(--bp); border-radius: 50%; background: transparent; }
+.build .plus::before, .build .plus::after { background: var(--bp); }
+.build > details[open] > summary .plus { background: var(--bp); }
+.build > details[open] > summary .plus::before, .build > details[open] > summary .plus::after { background: var(--paper); }
+
+/* the story, once open */
+.build-body { display: grid; gap: var(--sp-5); padding: 0 var(--sp-4) var(--sp-6); }
+.build > details[open] .build-body { animation: bx-open 0.45s var(--ease-out) both; }
+@keyframes bx-open { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.build-col { display: grid; align-content: start; gap: var(--sp-3); }
+.build-col p { margin: 0; max-width: 62ch; line-height: 1.6; }
+.build-label { display: flex; align-items: center; gap: 10px; font: 500 var(--fs-mono)/1.35 var(--font-mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--bp); }
+.build-label::after { content: ""; flex: 1; min-width: 24px; border-top: 1px dashed var(--bp-dim); }
+.build-good { color: var(--ink-2); }
+.build-good strong { color: var(--ink); font-weight: 600; }
+.build-result { font-weight: 600; }
+.build-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.build-stats li { padding: var(--sp-3) var(--sp-4); font-size: var(--fs-small); line-height: 1.35; color: var(--ink-2); border: 1px dashed var(--bp-dim); border-radius: 6px; }
+.build-stats .num { display: block; margin-bottom: 4px; font: 400 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1 var(--font-display); color: var(--bp); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.build-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding-top: var(--sp-4); border-top: 1px dashed var(--bp-dim); font: 500 var(--fs-mono)/1.6 var(--font-mono); color: var(--ink-2); }
+.build-tools > span:first-child { margin-right: var(--sp-2); color: var(--bp); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.bx-pill { padding: 3px 10px; font: 500 0.75rem/1.4 var(--font-mono); color: var(--ink); border: 1px solid var(--bp-dim); border-radius: 4px; }
+
+@media (max-width: 599px) {
+  .build summary { grid-template-columns: 44px minmax(0, 1fr) 28px; column-gap: var(--sp-3); align-items: start; }
+  .build-ico { width: 44px; height: 44px; }
+  .build-ico svg { width: 26px; height: 26px; }
+}
+@media (min-width: 900px) {
+  .build summary { grid-template-columns: 60px minmax(0, 1fr) 11rem 28px; column-gap: var(--sp-5); padding: var(--sp-5); }
+  .build-ico { width: 60px; height: 60px; }
+  .build-ico svg { width: 34px; height: 34px; }
+  .build-tag { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+  .build .plus { grid-column: 4; }
+  .build-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-7); padding: 0 var(--sp-5) var(--sp-7) calc(var(--sp-5) + 60px + var(--sp-5)); }
+  .build-tools { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) { .build-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- motion ---------- */
+/* rows fade up and draw their outline (only once js/builds.js has switched it on with .bx-on) */
+#builds.bx-on .build { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+#builds.bx-on .build.is-in { opacity: 1; transform: none; }
+.build > details::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none; border-radius: 6px; opacity: 0;
+  background:
+    linear-gradient(var(--bp), var(--bp)) 0 0 / 0 2px, linear-gradient(var(--bp), var(--bp)) 100% 0 / 2px 0,
+    linear-gradient(var(--bp), var(--bp)) 100% 100% / 0 2px, linear-gradient(var(--bp), var(--bp)) 0 100% / 2px 0;
+  background-repeat: no-repeat;
+}
+#builds.bx-on .build.is-in > details::after { animation: bx-draw 1.1s ease-in-out both; animation-delay: calc(var(--i, 0) * 90ms + 0.1s); }
+@keyframes bx-draw {
+  0%   { opacity: 1; background-size: 0 2px, 2px 0, 0 2px, 2px 0; }
+  25%  { opacity: 1; background-size: 100% 2px, 2px 0, 0 2px, 2px 0; }
+  45%  { opacity: 1; background-size: 100% 2px, 2px 100%, 0 2px, 2px 0; }
+  70%  { opacity: 1; background-size: 100% 2px, 2px 100%, 100% 2px, 2px 0; }
+  85%  { opacity: 1; background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%; }
+  100% { opacity: 0; background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%; }
+}
+
+/* each icon plays while its row is hovered, open, or the one on screen */
+.build > details:hover .i-rot, .build > details[open] .i-rot, .build.is-now .i-rot { animation: bx-rot 2.2s linear infinite; }
+.build > details:hover .i-slow, .build > details[open] .i-slow, .build.is-now .i-slow { animation-duration: 5s; }
+.build > details:hover .i-pop, .build > details[open] .i-pop, .build.is-now .i-pop { animation: bx-blink 1.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.build > details:hover .i-flap, .build > details[open] .i-flap, .build.is-now .i-flap { transform-origin: 50% 0; animation: bx-flap 1.4s ease-in-out infinite alternate; }
+.build > details:hover .i-dot, .build > details[open] .i-dot, .build.is-now .i-dot { animation: bx-hop 1s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.build > details:hover .i-pulse, .build > details[open] .i-pulse, .build.is-now .i-pulse { animation: bx-pulse 1.2s ease-in-out infinite; }
+.build > details:hover .i-grow, .build > details[open] .i-grow, .build.is-now .i-grow { transform-origin: 50% 100%; animation: bx-grow 1.8s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.build > details:hover .i-slice, .build > details[open] .i-slice, .build.is-now .i-slice { animation: bx-slice 1.4s ease-in-out infinite alternate; }
+.build > details:hover .i-twinkle, .build > details[open] .i-twinkle, .build.is-now .i-twinkle { animation: bx-twinkle 1.6s ease-in-out infinite; }
+.build > details:hover .i-bar, .build > details[open] .i-bar, .build.is-now .i-bar { transform-origin: 50% 100%; animation: bx-bar 1.3s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes bx-rot { to { transform: rotate(360deg); } }
+@keyframes bx-blink { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.3); opacity: 0.3; } }
+@keyframes bx-flap { to { transform: scaleY(-1); } }
+@keyframes bx-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+@keyframes bx-pulse { 50% { transform: scale(1.3); } }
+@keyframes bx-grow { from { transform: scale(0.55); } to { transform: scale(1.05); } }
+@keyframes bx-slice { to { transform: translate(3px, -3px); } }
+@keyframes bx-twinkle { 0%, 100% { transform: scale(0.7) rotate(0deg); } 50% { transform: scale(1.2) rotate(45deg); } }
+@keyframes bx-bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .build-ico svg *, .build > details::after { animation: none !important; }
+  .build > details, .build-ico, .bx-chip { transition: none; }
+  .build > details[open] .build-body { animation: none; }
+}
+@media (forced-colors: active) {
+  #builds { background-image: none; }
+  .build > details, .bx-chip, .bx-pill, .build-stats li { border-color: CanvasText; }
+  .build > details::before { display: none; }
+}

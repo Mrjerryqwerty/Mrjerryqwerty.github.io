@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Experience as a train line (9 Dec 2026, local until Harsh says to publish).
+   Harsh picked option A, "station line": a rail down the left fills gold as you scroll,
+   each company is a stop with its real logo (taken from each company's own website,
+   saved in assets/logos), and the stop lights up once you reach it. Jerry's train
+   already rides into this section. Script: js/career.js (without it the whole line
+   simply shows as reached).
+   ========================================================================== */
+
+#career { --stop: 80px; --stop-h: 50px; --rail-x: 40px; --gutter: 100px; }
+#career .roles-head { display: none; }
+
+/* the line */
+#career .roles {
+  position: relative; display: grid; gap: var(--sp-4);
+  margin-top: var(--sp-6); padding-left: var(--gutter); border-top: 0;
+}
+#career .roles::before, #career .roles::after {
+  content: ""; position: absolute; z-index: 0; left: calc(var(--rail-x) - 3px); top: 34px; bottom: 34px; width: 6px; border-radius: 3px;
+}
+#career .role { z-index: 1; }   /* the stops sit on top of the line */
+#career .roles::before { background: repeating-linear-gradient(180deg, var(--line) 0 14px, transparent 14px 22px); }   /* sleepers */
+#career .roles::after {
+  bottom: auto; height: calc((100% - 68px) * var(--p, 1));
+  background: var(--pop); box-shadow: 0 0 14px color-mix(in srgb, var(--pop) 55%, transparent);
+}
+
+/* each company: a card beside its stop */
+#career .role {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+#career .role.is-now { border-color: color-mix(in srgb, var(--pop) 55%, transparent); }
+@media (hover: hover) {   /* same hover as every other tile on the page (v9) */
+  #career .role:hover { background-color: var(--hot-tint); border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot), 0 14px 36px rgba(0, 0, 0, 0.45); }
+}
+#career .role summary { position: relative; display: grid; gap: 4px; padding: var(--sp-4) calc(var(--sp-4) + 40px) var(--sp-4) var(--sp-5); border-radius: 18px; cursor: pointer; }
+#career .role .plus { position: absolute; right: var(--sp-4); top: var(--sp-4); }
+
+/* the stop: a white logo tile on the rail, and the year it starts */
+.role-stop {
+  position: absolute; left: calc(-1 * var(--gutter) + var(--rail-x) - var(--stop) / 2); top: 14px;
+  display: grid; justify-items: center; gap: 6px; width: var(--stop);
+}
+.role-logo {   /* landscape, because most of the six logos are wide wordmarks */
+  display: grid; place-items: center; width: var(--stop); height: var(--stop-h); padding: 7px 9px; box-sizing: border-box;
+  background: #FFFFFF; border: 3px solid var(--line); border-radius: 14px;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.5s var(--ease-out), filter 0.4s ease;
+  filter: grayscale(1) opacity(0.7);
+}
+.role-logo img { display: block; max-width: 100%; max-height: calc(var(--stop-h) - 20px); width: auto; height: auto; object-fit: contain; }
+.role-logo img[src$="youthbeat.png"] { max-height: calc(var(--stop-h) - 28px); }   /* a solid square mark: smaller, so it weighs the same as the wordmarks */
+.role-yr { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; color: var(--ink-2); padding: 3px 7px; background: var(--paper); border-radius: 999px; transition: color 0.4s ease; }
+#career .role:is(.is-reached, .is-now) .role-logo { filter: none; border-color: var(--pop); box-shadow: 0 0 0 5px color-mix(in srgb, var(--pop) 18%, transparent); }
+#career .role:is(.is-reached, .is-now) .role-yr { color: var(--pop); }
+#career .role.is-now .role-logo { transform: scale(1.08); }
+
+/* the words */
+#career .role-co { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); }
+#career .role-title { color: var(--ink); }
+#career .role-dates { margin-top: 2px; }
+#career .role-headline {
+  margin-top: var(--sp-3); padding-left: var(--sp-3); border-left: 3px solid var(--pop); color: var(--ink); max-width: 46ch;
+}
+#career .role-body { display: grid; gap: var(--sp-4); padding: 0 var(--sp-5) var(--sp-6); }
+#career .role-body > * { grid-column: auto; }
+#career .role > details[open] .role-body { animation: cr-open 0.4s var(--ease-out) both; }
+@keyframes cr-open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 1024px) {
+  #career { --stop: 124px; --stop-h: 72px; --rail-x: 62px; --gutter: 156px; }
+  #career .roles, #career .role summary, #career .role-body { column-gap: var(--sp-6); }
+  #career .role summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px; grid-template-rows: auto auto 1fr; align-items: start;
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-6);
+  }
+  #career .role-co { grid-column: 1; grid-row: 1; }
+  #career .role-title { grid-column: 1; grid-row: 2; }
+  #career .role-dates { grid-column: 1; grid-row: 3; }
+  #career .role-headline { grid-column: 2; grid-row: 1 / 4; align-self: center; margin-top: 0; font-size: 1.125rem; }
+  #career .role .plus { position: relative; right: auto; top: auto; grid-column: 3; grid-row: 1 / 4; align-self: center; }
+  #career .role-body { grid-template-columns: minmax(0, 1fr); padding: 0 var(--sp-6) var(--sp-7); }
+  #career .role-stop { top: 18px; }
+}
+@media (max-width: 599px) {
+  #career { --stop: 64px; --stop-h: 40px; --rail-x: 32px; --gutter: 76px; }
+  .role-logo { padding: 5px 6px; border-radius: 10px; border-width: 2px; }
+  #career .role summary { padding-left: var(--sp-4); }
+  #career .role-body { padding: 0 var(--sp-4) var(--sp-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-logo, .role-yr, #career .role { transition: none; }
+  #career .role.is-now .role-logo { transform: none; }
+  #career .role > details[open] .role-body { animation: none; }
+}
+@media (forced-colors: active) {
+  #career .roles::after { background: Highlight; }
+  .role-logo { border-color: CanvasText; filter: none; }
+}
