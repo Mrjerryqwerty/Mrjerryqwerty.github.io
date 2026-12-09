@@ -204,13 +204,13 @@ html.has-ball input, html.has-ball textarea, html.has-ball select { cursor: auto
 @keyframes cs-hit { 0% { transform: scale(1); } 30% { transform: scale(1.12) rotate(-2deg); } 100% { transform: scale(1); } }
 
 /* phones and small windows: the character has its own tall track above the contact details */
-#contact.has-story .cs-track { height: 300vh; height: 300svh; }
+#contact.has-story .cs-track { height: 170vh; height: 170svh; }
 #contact.has-story .cs-stage { position: sticky; top: 76px; height: calc(100vh - 190px); height: calc(100svh - 190px); overflow: hidden; }
 
 
 /* desktop: the whole section pins, character on the left, contact details on the right */
 @media (min-width: 900px) and (min-height: 560px) {
-  #contact.has-story { height: 380vh; padding: 0; }
+  #contact.has-story { height: 260vh; padding: 0; }
   #contact.has-story .contact-grid { position: sticky; top: 0; height: 100vh; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) !important; grid-template-rows: minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 60px; overflow: hidden; }
   #contact.has-story .cs-track { align-self: stretch; height: auto; }
   #contact.has-story .cs-stage { position: relative; top: auto; height: calc(100% - 24px); overflow: visible; }
@@ -231,41 +231,25 @@ html.has-ball input, html.has-ball textarea, html.has-ball select { cursor: auto
 
 @media (prefers-reduced-motion: reduce) { #jerry { display: none; } }
 
-/* v18 (8 Dec 2026): Jerry gels with the palette (Harsh: "Jerry is not gelling up with the overall colour theme").
-   His clothes and rides are recoloured in js/jerry.js; here: a soft light rim so his dark hair and jeans read on the dark page,
-   and speech bubbles drawn as site cards (dark card, accent border) instead of white stickers. */
-#jerry .j-svg, .cs-svg { filter: drop-shadow(0 0 1.2px color-mix(in srgb, var(--ink) 70%, transparent)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
-#jerry .j-bubble, .cs-bubble { color: var(--ink); background: var(--card); border: 1.5px solid var(--pop); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pop) 25%, transparent), 0 10px 26px rgba(0, 0, 0, 0.5); }
-#jerry .j-bubble { transition: opacity 0.2s, transform 0.32s cubic-bezier(0.3, 1.5, 0.6, 1); }
-.cs-bubble::after { border-right: 1.5px solid var(--pop); border-bottom: 1.5px solid var(--pop); }
-.cs-bubble.is-last { color: var(--on-ink); background: var(--pop); }
-.cs-plane path { fill: var(--pop); }
-.cs-plane path[fill="none"] { fill: none; }
-
-/* v19 (8 Dec 2026): the two channel cards wear their platform's colours and a large logo
-   (Harsh: "it doesn't look like it's for YouTube... colour it in a YouTube colour and give a huge YouTube icon"). */
-#channels .channel { position: relative; isolation: isolate; }
-#channels .channel--yt { --brand: #FF0000; --brand-ink: #FF4D45; --brand-bar: #FF0000; }
-#channels .channel--ig { --brand: #E1306C; --brand-ink: #FF6BA8; --brand-bar: linear-gradient(45deg, #F58529 0%, #DD2A7B 45%, #8134AF 75%, #515BD4 100%); }
-#channels .channel[class*="channel--"] { border-color: var(--brand-ink); }
-#channels .channel[class*="channel--"] .channel-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--sp-4); row-gap: 2px; padding: var(--sp-4) var(--sp-5); color: #fff; background: var(--brand-bar); }
-#channels .channel-ico { grid-row: 1 / span 2; }
-#channels .channel-ico { flex: none; width: clamp(54px, 7vw, 78px); height: auto; color: #fff; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3)); }
-#channels .channel-ico .yt-play { fill: #FF0000; }
-/* v20: the handle is the headline of the bar; the platform name is the small label above it (Harsh: "my username is not looking very prominent") */
-#channels .channel-name { align-self: end; font: 600 var(--fs-mono)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; opacity: 0.92; }
-#channels .channel[class*="channel--"] .channel-bar .channel-handle { align-self: start; min-width: 0; font: 400 clamp(1.6rem, 1rem + 2.6vw, 2.75rem)/1.05 var(--font-display); letter-spacing: 0.01em; text-transform: none; color: #fff; overflow-wrap: anywhere; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
-#channels .channel-mark { position: absolute; right: -34px; bottom: -30px; z-index: -1; width: min(62%, 300px); height: auto; color: var(--brand); opacity: 0.13; transform: rotate(-12deg); pointer-events: none; }
-#channels .channel-mark .yt-play { fill: var(--card); }
-#channels .channel[class*="channel--"] .channel-big .num { color: var(--brand-ink); }
-#channels .channel[class*="channel--"] .channel-stats { border-top-color: var(--brand-ink); }
-#channels .channel[class*="channel--"] .channel-stats strong { color: var(--ink); }
-#channels .channel[class*="channel--"] .channel-link { color: #fff; background: var(--brand-bar); border-color: transparent; box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 40%, transparent); }
-@media (hover: hover) {
-  #channels .channel[class*="channel--"]:hover { background-color: color-mix(in srgb, var(--brand) 9%, var(--card)); border-color: var(--brand-ink); box-shadow: 0 0 0 1px var(--brand-ink), 0 14px 40px color-mix(in srgb, var(--brand) 28%, transparent); }
-  #channels .channel[class*="channel--"]:hover .channel-mark { opacity: 0.22; }
+/* ===== v18 QA fixes (9 Dec 2026) ===== */
+/* phones: the email and buttons come first, Jerry's scene after (QA: "Let's talk" landed on 3 screens of animation) */
+@media not all and (min-width: 900px) and (min-height: 560px) {
+  #contact .contact-main { order: -1; }
+  #contact .cs-plane { order: 0; }
 }
-#channels .channel-mark { transition: opacity 0.2s ease; }
-
-/* v21 (8 Dec 2026): the line above the headline is Geist bold caps, not the mono font (Harsh chose option 2). */
-.hero-meta .mono-label { font: 600 0.95rem/1.2 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+/* "What I do": same blur list, less empty scroll around it */
+@media (min-width: 720px) { #person .blur-list { padding-block: 22vh 26vh; } }
+/* small text links: comfortable thumb targets */
+.proof-cap .link, #about dd .link, .faq-a .link { display: inline-flex; align-items: center; min-height: 44px; }
+/* "Current" tag in Experience: at least 12px */
+.role-co .tag { font-size: max(0.75rem, 12px); }
+/* phone section menu in the bottom bar */
+.nav-menu { display: none; }
+@media (max-width: 719px) {
+  #site-nav li:first-child { display: none; }
+  .nav-menu { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; padding: 0 1rem; font: 600 1rem/1 var(--font-body); color: inherit; background: none; border: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  #site-nav.is-open ul { position: fixed; left: 10px; right: 10px; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 10px); z-index: 60; display: grid; gap: 2px; margin: 0; padding: 8px; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+  #site-nav.is-open li { display: block !important; }
+  #site-nav.is-open ul a { display: flex; min-height: 48px; padding: 0 1rem; font-size: 1.0625rem; text-decoration: none; border-radius: 12px; }
+  #site-nav.is-open ul a:hover, #site-nav.is-open ul a:focus-visible { background: rgba(127, 127, 127, 0.15); }
+}
