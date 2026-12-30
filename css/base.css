@@ -409,6 +409,16 @@ html.can-flutter .hero-hint { display: inline; }
 .audit-tiles .num { display: block; font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem); line-height: 1; color: var(--hot); white-space: nowrap; }
 .audit-tiles li:last-child { color: var(--on-ink); background: var(--ink); }
 .audit-tiles li:last-child .num { color: var(--marigold); }
+/* Before and after, with dates (30 Dec 2026) */
+.gains { margin-top: var(--sp-8); }
+.gains-list { margin: var(--sp-4) 0 0; padding: 0; list-style: none; border-top: var(--bw) solid var(--ink); }
+.gains-list li { display: grid; gap: var(--sp-2); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.gains-list strong { display: block; font-weight: 700; line-height: 1.3; }
+.gains-how { display: block; max-width: 52ch; margin-top: 4px; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
+.gains-n { margin: 0; font: 400 clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem)/1.05 var(--font-display); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.gains-n b { font-weight: 400; color: var(--hot); }
+.gains-t { margin: 0; font: 500 var(--fs-mono)/1.4 var(--font-mono); color: var(--ink-2); }
+@media (min-width: 900px) { .gains-list li { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--sp-6); align-items: center; } }
 .motion { margin-top: var(--sp-8); }
 .motion-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-3); border-bottom: var(--bw) solid var(--ink); }
 .motion-head .mono-label { display: inline-flex; align-items: center; gap: var(--sp-2); }

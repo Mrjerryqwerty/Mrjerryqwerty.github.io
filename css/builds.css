@@ -138,7 +138,7 @@
   .build-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-7); padding: 0 var(--sp-5) var(--sp-7) calc(var(--sp-5) + 60px + var(--sp-5)); }
   .build-tools { grid-column: 1 / -1; }
 }
-@media (min-width: 1200px) { .build-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* stats stay two across at every width: four across cut the bigger numbers off (30 Dec 2026) */
 
 /* ---------- motion ---------- */
 /* rows fade up and draw their outline (only once js/builds.js has switched it on with .bx-on) */
