@@ -362,7 +362,7 @@
     ["work-simpleworks", "cheer", "balloon", "Up here: an award, too. Not bad."],
     /* builds (9 Dec 2026): a flying carpet brings him in, then he acts out each kind of build as its row passes:
        spins a prize wheel (events), snaps a clapperboard (content), waves an envelope (CRM and email), types (AI and data) */
-    ["builds", "spin", "carpet", "Ten things he built. Open any row."],
+    ["builds", "spin", "carpet", "Thirteen things he built. Open any row."],
     ["build-01", "spin", "", "Booth quiz wheel: a prize wheel that makes leads."],
     ["build-02", "spin", "", "Event meeting hub: one live schedule for the team."],
     ["build-03", "spin", "", "An invite that opens like an envelope."],
@@ -373,6 +373,9 @@
     ["build-08", "type", "", "Does AI name your brand? This tracker checks."],
     ["build-09", "type", "", "Dashboards that refresh every morning."],
     ["build-10", "type", "", "Marketing ops on autopilot."],
+    ["build-11", "film", "", "Gaps in AI answers, turned into pages."],
+    ["build-12", "type", "", "Search ads that look for buyers, not clicks."],
+    ["build-13", "mail", "", "Every lead shows where it came from."],
     ["proof", "hips", "horse", "The numbers, company by company."],
     ["career", "think", "train", "All aboard: six roles since 2020."],
     ["method", "write", "jet", "Five rules he works by."],
