@@ -21,6 +21,10 @@
      white sneakers, steel watch), both chosen by Harsh.
      Same joints as before (hips 182/218,332 · waist 200,345 · neck 200,190 · shoulders 152/248,220 · elbows 152/248,282),
      so every pose keeps working. Ids are prefixed per drawing so two Jerrys on one page never share gradients. */
+  function legPath(x, k) {
+    var a = k * PI / 180, dx = -Math.sin(a), dy = Math.cos(a);
+    return "M" + x + " 341 V382 Q" + x + " 398 " + (x + dx * 16).toFixed(1) + " " + (398 + dy * 16).toFixed(1) + " L" + (x + dx * 56).toFixed(1) + " " + (398 + dy * 56).toFixed(1);
+  }
   var uid = 0;
   function art() {
     var P = "jy" + (++uid) + "-", u = function (n) { return "url(#" + P + n + ")"; };
@@ -29,6 +33,8 @@
       return '<path d="M' + x + ' 468 q0 -15 ' + (19 * dir) + ' -15 h' + (15 * dir) + ' q' + (11 * dir) + ' 0 ' + (11 * dir) + ' 12 v9 q0 6 ' + (-6 * dir) + ' 6 h' + (-33 * dir) + ' q' + (-6 * dir) + ' 0 ' + (-6 * dir) + ' -6z" fill="#F4F5F7"/>' +
         '<path d="M' + x + ' 474 h' + (45 * dir) + '" stroke="#9AA3AE" stroke-width="2"/>';
     };
+    /* a leg is one line drawn twice (outline, then denim), so the knee bends without a seam (30 Dec 2026) */
+    var leg = function (x) { var p = legPath(x, 0); return '<path class="j-lp" d="' + p + '" fill="none" stroke-width="35"/><path class="j-lp" d="' + p + '" fill="none" stroke="#232A38" stroke-width="29"/><path class="j-lp" d="' + p + '" fill="none" stroke="#343E52" stroke-width="3"/>'; };
     var hand = function (x) { return '<path d="M' + (x - 13) + ' 340 C' + (x - 13) + ' 326 ' + (x + 13) + ' 326 ' + (x + 13) + ' 340 C' + (x + 13) + ' 352 ' + (x - 13) + ' 352 ' + (x - 13) + ' 340Z" fill="' + u("limb") + '"/>'; };
     var fore = function (x) { return '<rect x="' + (x - 11) + '" y="276" width="22" height="56" rx="11" fill="' + u("limb") + '"/>'; };
     var cuff = function (x) { return '<rect x="' + (x - 15) + '" y="270" width="30" height="14" rx="7" fill="' + GOLD + '"/>'; };
@@ -67,8 +73,8 @@
       '<g class="j-fig"><g class="j-face" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' +
         /* legs: black jeans, white sneakers */
         '<g class="j-skate" opacity="0"><rect x="132" y="479" width="136" height="11" rx="5.5" fill="#E0A93A"/><circle cx="158" cy="497" r="7.5" fill="#2B1B14"/><circle cx="242" cy="497" r="7.5" fill="#2B1B14"/></g>' +
-        '<g class="j-leg-l"><rect x="166" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M174 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(156, 1) + '</g>' +
-        '<g class="j-leg-r"><rect x="202" y="325" width="32" height="140" rx="14" fill="' + u("jeans") + '"/><path d="M226 360 v90" fill="none" stroke="#3A4458" stroke-width="2"/>' + sneaker(244, -1) + '</g>' +
+        '<g class="j-leg-l">' + leg(182) + '<g class="j-foot-l">' + sneaker(156, 1) + '</g></g>' +
+        '<g class="j-leg-r">' + leg(218) + '<g class="j-foot-r">' + sneaker(244, -1) + '</g></g>' +
         /* prize wheel on a stand at his right, for the "spin" gesture (builds, 9 Dec 2026) */
         '<g class="j-wheel" opacity="0"><path d="M300 350 V484 M270 486 H330" fill="none" stroke="#9AA3AE" stroke-width="7"/>' +
           '<g class="j-wheel-spin">' + wedges() + '</g>' +
@@ -91,18 +97,18 @@
             '<ellipse cx="166" cy="146" rx="11" ry="6" fill="#E07A5F" opacity="0.22" stroke="none"/><ellipse cx="234" cy="146" rx="11" ry="6" fill="#E07A5F" opacity="0.22" stroke="none"/>' +
             '<path d="M145 130 C143 196 172 216 200 216 C228 216 257 196 255 130 C250 154 240 162 230 160 C218 157 208 160 200 160 C192 160 182 157 170 160 C160 162 150 154 145 130Z" fill="' + u("beard") + '"/>' +
             '<path d="M176 160 C184 150 195 151 200 156 C205 151 216 150 224 160 C216 161 207 162 200 165 C193 162 184 161 176 160Z" fill="#15100D"/>' +
-            '<ellipse cx="181" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/><ellipse cx="219" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/>' +
+            '<g class="j-blink"><ellipse cx="181" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/><ellipse cx="219" cy="123" rx="10.5" ry="11.5" fill="#FFFFFF" stroke-width="2"/>' +
             '<g clip-path="' + u("eyes") + '"><g class="j-eyes" stroke="none">' +
               '<circle cx="182" cy="124" r="7.5" fill="#5A3720"/><circle cx="182" cy="124" r="4" fill="#120C0A"/><circle cx="185" cy="120.5" r="2.4" fill="#FFFFFF"/>' +
               '<circle cx="218" cy="124" r="7.5" fill="#5A3720"/><circle cx="218" cy="124" r="4" fill="#120C0A"/><circle cx="221" cy="120.5" r="2.4" fill="#FFFFFF"/>' +
             '</g></g>' +
-            '<path d="M169 117 Q181 107 193 116 M207 116 Q219 107 231 117" fill="none" stroke="#120C0A" stroke-width="3.5"/>' +
+            '<path d="M169 117 Q181 107 193 116 M207 116 Q219 107 231 117" fill="none" stroke="#120C0A" stroke-width="3.5"/></g>' +
             '<path class="j-brows" d="M166 104 C174 96 188 96 195 102 C188 104 177 105 168 109Z M205 102 C212 96 226 96 234 104 C223 105 212 104 205 102Z" fill="#17110E" stroke="none"/>' +
             '<path d="M201 126 C199 136 195 142 196 146 C199 150 205 150 208 146" fill="none" stroke="#8E5434" stroke-width="2.6"/>' +
             '<path class="j-mouth" d="M186 168 Q200 176 214 168 Q200 172 186 168Z" fill="#FFFFFF" stroke="#4A1F14" stroke-width="2"/>' +
             /* curly hair */
-            '<path d="M136 128 C120 112 126 92 138 86 C128 70 142 50 160 52 C164 34 186 26 200 34 C214 24 238 30 242 46 C262 46 278 64 270 84 C284 96 280 118 264 128 C262 108 254 96 244 92 C248 104 244 114 238 118 C236 100 226 88 210 84 C198 92 180 94 168 88 C160 96 154 106 154 122 C148 114 142 118 136 128Z" fill="' + u("hair") + '"/>' +
-            '<path d="M168 46 C176 40 186 40 192 46 M208 42 C218 36 230 40 234 48 M146 72 C152 64 160 62 166 66 M244 64 C254 62 262 68 264 78" fill="none" stroke="#6E5444" stroke-width="3.5" opacity="0.75"/>' +
+            '<g class="j-hair"><path d="M136 128 C120 112 126 92 138 86 C128 70 142 50 160 52 C164 34 186 26 200 34 C214 24 238 30 242 46 C262 46 278 64 270 84 C284 96 280 118 264 128 C262 108 254 96 244 92 C248 104 244 114 238 118 C236 100 226 88 210 84 C198 92 180 94 168 88 C160 96 154 106 154 122 C148 114 142 118 136 128Z" fill="' + u("hair") + '"/>' +
+            '<path d="M168 46 C176 40 186 40 192 46 M208 42 C218 36 230 40 234 48 M146 72 C152 64 160 62 166 66 M244 64 C254 62 262 68 264 78" fill="none" stroke="#6E5444" stroke-width="3.5" opacity="0.75"/></g>' +
           '</g>' +
           /* laptop for the "type" gesture (builds section, 9 Dec 2026): the lid's back faces us, his hands rest on the keys */
           '<g class="j-laptop" opacity="0"><rect x="158" y="214" width="84" height="46" rx="6" fill="#C9D0D8" stroke="#2B1B14" stroke-width="3"/><circle cx="200" cy="237" r="6" fill="#FFC857" stroke="none"/><rect x="146" y="258" width="108" height="10" rx="4" fill="#9AA3AE" stroke="#2B1B14" stroke-width="3"/></g>' +
@@ -177,7 +183,9 @@
       armL: q("arm-l"), foreL: q("fore-l"), armR: q("arm-r"), foreR: q("fore-r"), paper: q("paper"), lines: q("lines"),
       pen: q("pen"), mouth: q("mouth"), eyes: q("eyes"), brows: q("brows"), shadow: q("shadow"), chute: q("chute"), hand: q("hand"), chest: q("chest"),
       skate: q("skate"), bar: q("bar"), jet: q("jet"), flame: q("flame"), phone: q("phone"), laptop: q("laptop"),
-      wheel: q("wheel"), wheelSpin: q("wheel-spin"), clap: q("clap"), clapTop: q("clap-top"), env: q("env"), envFlap: q("env-flap") };
+      wheel: q("wheel"), wheelSpin: q("wheel-spin"), clap: q("clap"), clapTop: q("clap-top"), env: q("env"), envFlap: q("env-flap"),
+      blink: q("blink"), hair: q("hair"), footL: q("foot-l"), footR: q("foot-r"),
+      lpL: [].slice.call(q("leg-l").querySelectorAll(".j-lp")), lpR: [].slice.call(q("leg-r").querySelectorAll(".j-lp")) };
     var veh = this.veh = {};
     VEH_NAMES.forEach(function (n) {
       var els = [].slice.call(svg.querySelectorAll(".j-v-" + n));
@@ -187,20 +195,45 @@
     });
   }
   function rot(el, a, x, y) { el.setAttribute("transform", "rotate(" + a.toFixed(2) + " " + x + " " + y + ")"); }
+  function armSwing(k) { return k > 0 ? k * 9 : k * 24; }   /* wide outwards, small inwards, so his hands never bunch up */
+  function knee(lines, foot, x, l, k) {
+    var p = legPath(x, k);
+    lines.forEach(function (e) { e.setAttribute("d", p); });
+    foot.setAttribute("transform", "rotate(" + k.toFixed(2) + " " + x + " 398) rotate(" + (-(l + k) * 0.55).toFixed(2) + " " + x + " 458)");   /* the ankle keeps the sole near flat */
+  }
+  /* joints on springs (30 Dec 2026): each one chases its pose, so gestures start softly, overshoot a little and settle.
+     [ speed, damping ]: arms are loose, the head trails behind, legs are tight so the feet don't slide. */
+  var SPR = { aL: [20, 0.6], aR: [20, 0.6], fL: [24, 0.58], fR: [24, 0.58], hd: [13, 0.55], tilt: [14, 0.65], lL: [36, 0.95], lR: [36, 0.95], kL: [36, 0.95], kR: [36, 0.95], smile: [14, 1], brow: [16, 0.7], look: [16, 1], lookX: [12, 1], sq: [19, 0.36], turn: [16, 0.95] };
+  Rig.prototype.settle = function (s, dt) {
+    var st = this.st || (this.st = {}), n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (var key in SPR) {
+      var goal = s[key] || 0, c = st[key] || (st[key] = { x: goal, v: 0 }), W = SPR[key][0], Z = SPR[key][1];
+      for (var i = 0; i < n; i++) { c.v += (W * W * (goal - c.x) - 2 * Z * W * c.v) * h; c.x += c.v * h; }
+      s[key] = c.x;
+    }
+    s.smile = clamp(s.smile);
+    s.hair = Math.max(-5, Math.min(5, -st.hd.v * 0.035 - st.tilt.v * 0.03));   /* curls lag behind the head */
+  };
   var HL = [0, 0.9, PI, PI + 0.9];
   /* s: { x, y, bob, tilt, lL, lR, aL, fL, aR, fR, hd, smile, look, brow, paper, fold, lines, pen, phone, chute, flip,
           veh, vx, vy, vrot, vop, spin, gal, prop, puff, wave, oar } */
   Rig.prototype.pose = function (s) {
     var p = this.p, x = s.x || 0;
-    p.fig.setAttribute("transform", "translate(" + x.toFixed(1) + " " + ((s.bob || 0) + (s.y || 0)).toFixed(1) + ")" + (s.flip ? " translate(400 0) scale(-1 1)" : ""));
+    p.fig.setAttribute("transform", "translate(" + x.toFixed(1) + " " + ((s.bob || 0) + (s.y || 0)).toFixed(1) + ")" +
+      " translate(200 490) scale(" + ((s.turn == null ? (s.flip ? -1 : 1) : s.turn) * (1 - (s.sq || 0) * 0.6)).toFixed(3) + " " + (1 + (s.sq || 0)).toFixed(3) + ") translate(-200 -490)");
     rot(p.legL, s.lL || 0, 182, 332); rot(p.legR, s.lR || 0, 218, 332);
-    rot(p.body, s.tilt || 0, 200, 345); rot(p.head, s.hd || 0, 200, 190);
+    knee(p.lpL, p.footL, 182, s.lL || 0, s.kL || 0); knee(p.lpR, p.footR, 218, s.lR || 0, s.kR || 0);
+    var br = s.breath || 0;
+    p.body.setAttribute("transform", "rotate(" + (s.tilt || 0).toFixed(2) + " 200 345) translate(200 345) scale(" + (1 + br * 0.006).toFixed(4) + " " + (1 + br * 0.012).toFixed(4) + ") translate(-200 -345)");
+    var bk = 1 - 0.93 * (s.blink || 0);
+    p.blink.setAttribute("transform", "translate(0 " + (124 * (1 - bk)).toFixed(2) + ") scale(1 " + bk.toFixed(3) + ")");
+    rot(p.hair, s.hair || 0, 200, 120); rot(p.head, s.hd || 0, 200, 190);
     rot(p.armL, s.aL || 0, 152, 220); rot(p.foreL, s.fL || 0, 152, 282);
     rot(p.armR, s.aR || 0, 248, 220); rot(p.foreR, s.fR || 0, 248, 282);
     var grounded = !s.veh || s.veh === "skate" || s.veh === "pogo";
     p.shadow.setAttribute("transform", "translate(" + x.toFixed(1) + " 0)");
     p.shadow.setAttribute("opacity", (0.16 * (1 - (s.chute || 0)) * (grounded && !(s.y < -20) ? 1 : 0)).toFixed(3));
-    p.eyes.setAttribute("transform", "translate(0 " + ((s.look || 0) * 5).toFixed(1) + ")");
+    p.eyes.setAttribute("transform", "translate(" + ((s.lookX || 0) * 3.4).toFixed(1) + " " + ((s.look || 0) * 5).toFixed(1) + ")");
     p.brows.setAttribute("transform", "translate(0 " + (-(s.brow || 0) * 6).toFixed(1) + ")");
     var o = 3 + (s.smile || 0) * 13;
     p.mouth.setAttribute("d", "M184 166 Q200 " + (168 + o).toFixed(1) + " 216 166 Q200 " + (169 + o * 0.25).toFixed(1) + " 184 166Z");
@@ -266,7 +299,7 @@
     function pose(p) {
       var wt = seg(p, 0, 0.22), amp = 1 - ease(seg(p, 0.17, 0.22)), cyc = wt * PI * 7;
       var sw = Math.sin(cyc) * amp;
-      var s = { x: -(1 - ease(wt)) * 380, bob: -Math.abs(Math.sin(cyc)) * 9 * amp, tilt: sw * 4, lL: sw * 15, lR: -sw * 15, aL: -sw * 20, aR: -sw * 20, fL: 0, fR: 0, hd: -sw * 3, smile: 0.25, look: 0 };
+      var s = { x: -(1 - ease(wt)) * 380, bob: sw * sw * 5, tilt: 2 * amp + sw * 2, lL: sw * 16, lR: -sw * 16, kL: Math.max(0, -Math.cos(cyc)) * 40 * amp, kR: Math.max(0, Math.cos(cyc)) * 40 * amp, aL: -armSwing(sw), aR: armSwing(sw), fL: -6 * amp, fR: -4 * amp - Math.max(0, -sw) * 20, hd: -sw * 3, smile: 0.25, look: 0 };
       var wv = ease(seg(p, 0.22, 0.27)) * (1 - ease(seg(p, 0.37, 0.42)));
       s.aR = mix(s.aR, -152, wv); s.fR = mix(s.fR, -18 + Math.sin(seg(p, 0.24, 0.40) * PI * 6) * 30, wv); s.hd = mix(s.hd, 7, wv); s.smile = Math.max(s.smile, wv); s.brow = wv;
       var hold = ease(seg(p, 0.40, 0.46)) * (1 - ease(seg(p, 0.76, 0.80)));
@@ -387,9 +420,9 @@
 
   /* each ride: where it comes from, where Jerry sits on it (mx, my), and his riding pose */
   var RIDE = {
-    bike: { from: "left", mx: 0, my: -6, f: function (t) { var c = Math.sin(t * 9); return { p: { lL: c * 14, lR: -c * 14, aL: -35, fL: -25, aR: -55, fR: -15, tilt: 4, smile: 1 }, ry: -Math.abs(c) * 2 }; } },
+    bike: { from: "left", mx: 0, my: -6, f: function (t) { var c = Math.sin(t * 9); return { p: { lL: -35 + c * 14, kL: 60 - c * 20, lR: -35 - c * 14, kR: 60 + c * 20, aL: -35, fL: -25, aR: -55, fR: -15, tilt: 4, smile: 1 }, ry: -Math.abs(c) * 2 }; } },
     car: { from: "left", mx: -40, my: 25, f: function (t) { return { p: { aL: -30, fL: -50, aR: -35, fR: -25, smile: 1, brow: 1, hd: Math.sin(t * 2) * 3 }, ry: Math.sin(t * 13) * 1.5 }; } },
-    scooter: { from: "left", mx: -60, my: 10, f: function (t) { return { p: { lL: -30, lR: -30, aL: -45, fL: -40, aR: -40, fR: -40, tilt: -3, smile: 1 }, ry: Math.sin(t * 11) * 1.5 }; } },
+    scooter: { from: "left", mx: -60, my: 10, f: function (t) { return { p: { lL: -72, kL: 72, lR: -72, kR: 72, aL: -45, fL: -40, aR: -40, fR: -40, tilt: -3, smile: 1 }, ry: Math.sin(t * 11) * 1.5 }; } },
     skate: { from: "left", mx: 0, my: -14, f: function (t) { var c = Math.sin(t * 2.4); return { p: { aL: 70, fL: -20, aR: -70, fR: 20, lL: 6, lR: -6, tilt: c * 6, smile: 1, brow: 1 }, rx: c * 45 }; } },
     balloon: { from: "top", mx: 0, my: -22, f: function (t) { return { p: { aR: -165, fR: 0, aL: 40, fL: -20 + Math.sin(t * 6) * 25, smile: 1, brow: 1 }, ry: Math.sin(t * 1.6) * 10 }; } },
     horse: { from: "left", mx: 0, my: -12, f: function (t) { var g = t * 11; return { p: { aL: -35, fL: -55, aR: -45, fR: -35, lL: 8, lR: -8, smile: 1, brow: 1, tilt: Math.sin(g) * 3 }, ry: -Math.abs(Math.sin(g)) * 12, vrot: Math.sin(g) * 2.5 }; } },
@@ -405,6 +438,8 @@
   var T_A = 0.8, T_B = 1.05, T_C = 2.25, T_D = 2.5, T_E = 3.2;
 
   var lastY = w.scrollY, vel = 0, phase = 0, face = 1, beat = null, bubbleT = -1e9, t0 = w.performance.now(), raf = 0, prevNow = t0;
+  var ptr = null, nextBlink = t0 + 2500, blinkT = -1e9, wasAir = false;
+  w.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
   var trip = null, tIntro = -1, wasLanded = false, begun = false;                /* trip: { kind, t0 } */
 
   function current() {
@@ -468,8 +503,11 @@
 
     var s = { smile: 0.3 };
     var walk = trip ? 0 : Math.max(speed, out > 0 && out < 1 ? 1 : 0) * (1 - intro);
-    var sw = Math.sin(phase + (out > 0 && out < 1 ? t * 11 : 0)) * walk;
-    s.lL = sw * 16; s.lR = -sw * 16; s.aL = -sw * 22; s.aR = -sw * 22; s.bob = -Math.abs(sw) * 9; s.tilt = sw * 3;
+    var ph = phase + (out > 0 && out < 1 ? t * 11 : 0), sw = Math.sin(ph) * walk, cw = Math.cos(ph) * walk;
+    /* a real step: the foot coming forward lifts from the knee, arms swing against the legs, the body dips as the legs part */
+    s.lL = sw * 17; s.lR = -sw * 17; s.kL = Math.max(0, -cw) * 44; s.kR = Math.max(0, cw) * 44;
+    s.aL = -armSwing(sw); s.aR = armSwing(sw); s.fL = -6 * walk - Math.max(0, -sw) * 6; s.fR = -4 * walk - Math.max(0, -sw) * 20;
+    s.bob = sw * sw * 5.5; s.tilt = 3 * walk + sw * 1.5; s.hd = -2 * walk;
     s.flip = out > 0 && out < 1 ? true : (walk > 0.15 && face < 0);
 
     /* the plane: flies in on arrival, waits at the top, flies off when he jumps */
@@ -485,7 +523,7 @@
     if (intro > 0) {
       var cl = intro;
       s.aL = mix(s.aL, 150, cl); s.fL = mix(0, -10, cl); s.aR = mix(s.aR, -150, cl); s.fR = mix(0, 10, cl);
-      s.lL = mix(s.lL, 8 + Math.sin(t * 3) * 10, cl); s.lR = mix(s.lR, -6 - Math.sin(t * 3 + 1) * 10, cl); s.smile = mix(s.smile, 1, cl); s.brow = cl;
+      s.lL = mix(s.lL, 8 + Math.sin(t * 3) * 10, cl); s.lR = mix(s.lR, -6 - Math.sin(t * 3 + 1) * 10, cl); s.kL = mix(s.kL, 26 + Math.sin(t * 3) * 12, cl); s.kR = mix(s.kR, 18 + Math.sin(t * 3 + 1) * 12, cl); s.smile = mix(s.smile, 1, cl); s.brow = cl;
       s.tilt += Math.sin(now / 420) * 4 * cl; s.chute = cl;
     }
 
@@ -497,7 +535,7 @@
       var q = idle, wob = Math.sin(t * 7), k;
       if (act === "wave") { s.aR = mix(s.aR, -152, q); s.fR = mix(s.fR || 0, -18 + wob * 28, q); s.smile = mix(s.smile, 1, q); s.hd = 6 * q; s.brow = q; }
       else if (act === "point") { s.aR = mix(s.aR, -92 + Math.sin(t * 2) * 4, q); s.fR = mix(0, -8, q); s.aL = mix(s.aL, 12, q); s.fL = mix(0, -100, q); s.hd = -4 * q; s.smile = mix(s.smile, 0.8, q); }
-      else if (act === "cheer") { k = Math.abs(Math.sin(t * 5)); s.aL = mix(s.aL, 150, q); s.aR = mix(s.aR, -150, q); s.fL = -15 * q; s.fR = 15 * q; s.bob = mix(s.bob, -14 * k, q); s.lL = 6 * k * q; s.lR = -6 * k * q; s.smile = mix(s.smile, 1, q); s.brow = q; }
+      else if (act === "cheer") { k = Math.abs(Math.sin(t * 5)); s.aL = mix(s.aL, 150, q); s.aR = mix(s.aR, -150, q); s.fL = -15 * q; s.fR = 15 * q; s.bob = mix(s.bob, -14 * k, q); s.lL = 6 * k * q; s.lR = -6 * k * q; s.kL = 16 * k * q; s.kR = -16 * k * q; s.smile = mix(s.smile, 1, q); s.brow = q; }
       else if (act === "think") { s.aR = mix(s.aR, -18, q); s.fR = mix(0, 150 + Math.sin(t * 3) * 6, q); s.aL = mix(s.aL, -20, q); s.fL = mix(0, -70, q); s.hd = mix(0, -8 + Math.sin(t * 1.3) * 3, q); s.smile = mix(s.smile, 0, q); s.look = -0.6 * q; }
       else if (act === "read" || act === "write") {
         s.aL = mix(s.aL, -24, q); s.fL = mix(0, -96, q); s.aR = mix(s.aR, 26, q); s.fR = mix(0, 94 + (act === "write" ? Math.sin(t * 14) * 8 : 0), q);
@@ -547,6 +585,8 @@
       s.spin = t * 420; s.gal = t * 11; s.prop = t * 40; s.puff = t; s.wave = t * 50; s.oar = o.oar || 0; s.rip = t * 5;
       for (var key in o.p) s[key] = mix(s[key] || 0, o.p[key], m);
       s.x = (R.mx + (o.rx || 0)) * m; s.y = (R.my + (o.ry || 0) + (o.lift || 0)) * m - hop * 45;
+      s.kL = (s.kL || 0) + hop * 34; s.kR = (s.kR || 0) + hop * 26; s.lL = (s.lL || 0) - hop * 16; s.lR = (s.lR || 0) - hop * 8;   /* tucks his feet up in the hop */
+      s.sq = hop * 0.05;
       if (tr < T_A) s.hd = -6 * aK;
     }
     if (plane && inP > 0) {
@@ -558,6 +598,22 @@
     var px = -out * (Wd + 30);
     var py = boxY + Math.sin(now / 520) * 4 * intro;
     box.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
+    s.breath = Math.sin(t * 2.1);
+    if (idle > 0.01) { s.tilt += Math.sin(t * 0.9) * 1.1 * idle; s.hd = (s.hd || 0) + Math.sin(t * 0.7 + 1) * 1.6 * idle; }
+    /* blinks every few seconds, sometimes twice */
+    if (now > nextBlink) { blinkT = now; nextBlink = now + (Math.random() < 0.2 ? 260 : 2200 + Math.random() * 2800); }
+    var bl = (now - blinkT) / 170; s.blink = bl < 1 ? Math.sin(bl * PI) : 0;
+    /* his eyes follow the pointer, unless he is looking at something in his hands */
+    s.turn = s.flip ? -1 : 1;
+    if (ptr && !(s.look > 0.3)) {
+      var ex = ptr.x - (px + 6 + Wd / 2), ey = ptr.y - (py + H * 0.12), el = Math.sqrt(ex * ex + ey * ey) || 1, near = Math.min(1, el / 160);
+      s.lookX = ex / el * near * s.turn; s.look = (s.look || 0) + ey / el * near * 0.6;
+    }
+    /* lands with a little squash: off the parachute, onto a ride, off a ride */
+    var air = trip ? (tr > T_A && tr < T_B) || (tr > T_C && tr < T_D) : intro > 0.5;
+    if (wasAir && !air && rig.st) rig.st.sq.v -= 1.7;
+    wasAir = air;
+    rig.settle(s, dt);
     rig.pose(s);
     box.style.opacity = (1 - seg(out, 0.6, 1)).toFixed(2);
     var ready = drop < 0.02 ? now - tIntro > 1800 : landed;
