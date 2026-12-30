@@ -31,6 +31,8 @@
   transition: transform var(--dur-2) var(--ease-out);
 }
 #work .reel-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+#work #nutriventia-ads .reel-item img { aspect-ratio: 1.91; }   /* LinkedIn's ad shape, so the logo is not cut */
+#work .reel-item--fit img { object-fit: contain; }   /* square ads: shown whole, on their own background colour */
 #work .reel-item a:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
 #work .reel-item a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 #work .reel-item figcaption { display: flex; gap: var(--sp-2); align-items: baseline; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
