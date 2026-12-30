@@ -99,3 +99,7 @@
 @media (prefers-reduced-motion: reduce) {
   #work .reel-item a, #work .reel-item a:hover { transition: none; transform: none; }
 }
+
+/* Selected work: four Nutriventia ads on one card */
+#picks .pick-four { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+@media (min-width: 1040px) { #picks .picks-scroller .picks-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* nine cards: three even rows */
