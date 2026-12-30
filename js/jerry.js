@@ -388,7 +388,7 @@
   var BEATS = [
     ["top", "wave", "", "Hi, I'm Jerry! Scroll and I'll show you around."],
     ["person", "point", "", "First stop: Harsh finds where the money leaks."],
-    ["picks", "clap", "bike", "Pedalled over: eight projects, one result each."],
+    ["picks", "clap", "bike", "Pedalled over: nine projects, one result each."],
     ["work", "read", "car", "Next stop, the real campaigns. Real numbers."],
     ["work-audit", "look", "scooter", "An audit. Can you spot the leak?"],
     ["work-booth", "present", "skate", "Booths in 3D! Drag them around."],
